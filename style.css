@@ -14,7 +14,7 @@ a:hover { color:var(--signal) }
 a:focus-visible,button:focus-visible,.theme-switch:has(:focus-visible) { outline:3px solid var(--focus); outline-offset:3px }
 .skip { position:absolute; left:12px; top:-96px; padding:10px; background:var(--paper); z-index:3 }
 .skip:focus { top:6px }
-header { border-bottom:1px solid var(--rule) }
+header { background:var(--header); border-bottom:1px solid var(--rule) }
 header .page, nav, .brand, .links, .case-links, .theme-switch, .menu-switch, .contact { display:flex; align-items:center }
 header .page { min-height:76px; gap:var(--s8) }
 .brand { gap:var(--s3); font-weight:750; letter-spacing:-.045em; font-size:22px; text-decoration:none }
@@ -25,7 +25,7 @@ nav a, .menu-switch, .theme-switch { font:600 14px/1.2 var(--sans); text-decorat
 nav a:hover,.brand:hover { text-decoration:underline }
 .theme-switch,.menu-switch { min-height:44px; color:var(--ink); cursor:pointer; background:transparent; gap:var(--s2) }
 .theme-switch input { accent-color:var(--signal); width:18px; height:18px; margin:0; cursor:pointer }
-.menu-switch { padding:0 8px; border:1px solid var(--rule); border-radius:3px }
+.menu-switch { padding:0 8px; border:1px solid var(--control-line); border-radius:3px }
 .hero { display:grid; grid-template-columns:1fr 1fr; gap:var(--s12); align-items:center; padding:var(--s12) 0 }
 .intro .role, .over, .card small, .row small, figcaption,.chips,.back { color:var(--muted); font:12px/1.5 var(--mono) }
 .role span { color:var(--accent) }
@@ -136,7 +136,7 @@ nav a[aria-current] { color:var(--signal); text-decoration:underline; text-decor
 .profile-status,.profile-team { grid-column:1/-1; display:flex; align-items:center; }
 .profile-status {
   justify-content:space-between; gap:var(--s3); padding:var(--s3) var(--s6);
-  color:var(--dex-status-text); background:var(--dex-case); border-bottom:3px solid var(--dex-line);
+  color:var(--dex-status-text); background:var(--dex-status); border-bottom:3px solid var(--dex-line);
   font:700 13px/1.3 var(--mono); text-transform:uppercase; letter-spacing:.08em;
 }
 .profile-status > span > span { margin:0 var(--s1); }
@@ -148,7 +148,7 @@ nav a[aria-current] { color:var(--signal); text-decoration:underline; text-decor
 .hero .bench-plate { margin:var(--s4) var(--s4) var(--s4) 0; padding:0 var(--s3) var(--s2); }
 .hero .bench-plate figcaption { font-size:11px; justify-content:flex-start; padding-top:var(--s1); }
 .profile-team {
-  color:#e3f5f8; background:var(--dex-team); border-top:2px solid var(--dex-line);
+  color:var(--dex-team-ink); background:var(--dex-team); border-top:2px solid var(--dex-line);
   gap:var(--s6); padding:var(--s2) var(--s6);
 }
 .profile-team h2 { font:700 12px/1.25 var(--mono); text-transform:uppercase; letter-spacing:.08em; }
