@@ -18,7 +18,12 @@ function syncMenu() {
 
 menu.addEventListener('click', () => setMenu(menu.getAttribute('aria-expanded') !== 'true'));
 navigation.addEventListener('click', event => {
-  if (narrow.matches && event.target.closest('a')) setMenu(false);
+  const link = event.target.closest('a');
+  if (!narrow.matches || !link || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+  setMenu(false);
+  if (link.getAttribute('href').startsWith('#')) {
+    document.getElementById(link.hash.slice(1))?.focus({ preventScroll: true });
+  }
 });
 document.addEventListener('keydown', event => {
   if (event.key === 'Escape' && menu.getAttribute('aria-expanded') === 'true') {
