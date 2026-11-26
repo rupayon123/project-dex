@@ -12,3 +12,12 @@
   --display:#29454a; --legend:#dfefde; --sheet:#233439;
   --workspace:#30494e; --directory:#444438; --focus:#ffa690;
 }
+
+:root {
+  --dex-case:#a03237; --dex-status-text:#fff4eb; --dex-line:#59d8e9;
+  --dex-panel:#e4f3f5; --dex-team:#233b53; --display:#d4ebee;
+}
+:root[data-theme=dark] {
+  --dex-case:#943337; --dex-status-text:#fff1ea; --dex-line:#5cdbed;
+  --dex-panel:#192f3c; --dex-team:#132534; --display:#29434e;
+}

@@ -69,27 +69,46 @@ function workbench(canvas, elapsed = 3200) {
  iso(73,101,52,7,2,"#e2e8cd","#8fa79c","#769084");
  for(let row=0;row<2;row++)for(let i=0;i<11;i++)box(78+i*4+row*2,97+row*2,3,1,"#73918c");
 
- // A shallow, wide pot sits fully inside the tabletop, on a small saucer.
- poly([[38,100],[53,100],[62,95],[47,95]],"#c69570");
- poly([[39,97],[54,97],[56,98],[54,100],[39,100],[37,99]],"#795744");
- poly([[39,90],[56,90],[53,98],[42,98]],"#a66b52");
- poly([[40,91],[53,91],[51,97],[43,97]],"#c5876b");
- poly([[40,86],[54,86],[58,89],[55,92],[39,92],[36,89]],"#ddaa88");
- poly([[40,87],[53,87],[55,89],[52,90],[41,90],[39,89]],"#725a46");
- line(46,89,47,74,"#654d41",2);
- line(47,82,41,74,"#765847",2);
- line(47,80,54,71,"#765847",2);
- for (const [x,y] of [[37,72],[41,70],[45,66],[51,68],[54,72],[47,73]]) {
-   box(x,y,5,4,"#c3848d");
-   box(x+1,y-1,4,3,"#eab0a9");
-   box(x+1,y,2,1,"#ffd3c9");
+ // The sakura branches spread out from a woody trunk planted in a glazed bowl.
+ poly([[38,101],[55,101],[64,96],[47,96]],"#ba8b68");
+ poly([[38,98],[55,98],[58,99],[55,101],[39,101],[36,99]],"#765346");
+ poly([[38,89],[57,89],[54,98],[41,98]],"#a55e56");
+ poly([[40,90],[54,90],[52,96],[43,96]],"#d38c7d");
+ poly([[39,85],[55,85],[59,88],[56,91],[39,91],[35,88]],"#e5b4a2");
+ poly([[40,86],[54,86],[56,88],[53,89],[41,89],[38,88]],"#655041");
+ for (const [ax,ay,bx,by,weight] of [
+   [46,87,45,77,3],[45,78,40,68,3],[41,70,34,63,2],[35,64,29,63,2],
+   [34,63,30,56,1],[41,70,44,60,2],[44,61,46,53,2],[45,59,51,54,1],
+   [45,76,51,69,2],[50,70,55,63,2],[51,69,56,69,1],[36,65,26,70,2],
+ ]) line(ax,ay,bx,by,"#684e43",weight);
+ line(47,84,43,73,"#a07861");
+ function blossom(x,y,light,dark) {
+   // Five separate tips and a small stamen keep the flower readable at 1×.
+   box(x-1,y-3,3,2,light);
+   box(x-3,y-1,2,3,light);
+   box(x+2,y-1,2,3,light);
+   box(x-2,y+1,2,3,dark);
+   box(x+1,y+1,2,3,dark);
+   box(x-1,y-1,3,3,light);
+   box(x,y,1,1,"#b35672");
  }
- for(let [y,col] of [[98,"#ab694b"],[95,"#718ca5"],[92,"#ba855f"]])
-   iso(213,y,15,7,3,"#e3d8b6",col,"#8f927d");
+ for (const [x,y] of [[25,68],[29,62],[31,55],[36,58],[38,65],[44,53],[48,49],
+                    [52,54],[47,59],[55,61],[56,67],[50,66],[34,69],[43,64]]) {
+   blossom(x,y,"#f7c2cd","#e78ca6");
+ }
+ for (const [x,y] of [[27,54],[37,52],[48,56],[57,57],[22,64],[55,72]])
+   box(x,y,2,2,"#e5a0b8");
+
+ // The books sit behind the rover with room between the stack and the desk edge.
+ poly([[198,101],[219,101],[227,97],[206,97]],"#b88b69");
+ for (const [y,color] of [[97,"#a45d4c"],[94,"#6886a3"],[91,"#aa7b49"]]) {
+   iso(199,y,17,6,3,"#e6d3a7",color,"#75664e");
+   box(201,y+1,12,1,"#f2e4bc");
+ }
 
  // The rover rolls to the board. Its indicator changes as the trace completes.
  const travel=progress(380,1480) * (1-progress(5200,6450));
- const rx=163+Math.round(13*travel), ry=88;
+ const rx=150+Math.round(13*travel), ry=88;
  const moving=travel>0 && travel<1;
  const asleep=elapsed<300 || elapsed>=6900;
  const blink=asleep || (elapsed>=2700 && elapsed<2850) || (elapsed>=4530 && elapsed<4680);
@@ -97,7 +116,7 @@ function workbench(canvas, elapsed = 3200) {
  poly([[rx,104],[rx+26,104],[rx+34,100],[rx+8,100]],"#ac8666");
  for(const wheel of [rx+3,rx+21]){
    box(wheel,100,7,5,ink);
-   box(wheel+1+Math.floor((rx-163)/2)%4,103,1,1,"#879899");
+   box(wheel+1+Math.floor((rx-150)/2)%4,103,1,1,"#879899");
  }
  iso(rx,ry,27,5,13,"#87cbd0",aqua,"#468990");
  box(rx+3,ry+3,21,7,ink);
@@ -116,25 +135,12 @@ function workbench(canvas, elapsed = 3200) {
  c.restore();
 }
 const display = document.querySelector("#workbench");
-const motion = document.querySelector("#workbench-motion");
 const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
-const preferenceKey = "project-dex-workbench-motion";
-let motionEnabled = true;
-try {
-  motionEnabled = localStorage.getItem(preferenceKey) !== "off";
-} catch {
-  // The checkbox still controls motion for the current visit.
-}
-
 let visible = false;
 let frame = 0;
 
 function syncMotion() {
-  const permitted = !reducedMotion.matches;
-  motion.checked = permitted && motionEnabled;
-  motion.closest("label").hidden = !permitted;
-  const shouldAnimate = motion.checked && visible && !document.hidden;
-  if (!shouldAnimate) {
+  if (reducedMotion.matches || !visible || document.hidden) {
     cancelAnimationFrame(frame);
     frame = 0;
     workbench(display);
@@ -154,15 +160,6 @@ function syncMotion() {
   frame = requestAnimationFrame(draw);
 }
 
-motion.addEventListener("change", () => {
-  motionEnabled = motion.checked;
-  try {
-    localStorage.setItem(preferenceKey,motionEnabled ? "on" : "off");
-  } catch {
-    // The current page's selection stays in effect.
-  }
-  syncMotion();
-});
 reducedMotion.addEventListener("change",syncMotion);
 document.addEventListener("visibilitychange",syncMotion);
 document.addEventListener("dexthemechange", () => { if (!frame) workbench(display); });
