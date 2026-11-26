@@ -106,9 +106,17 @@ function workbench(canvas, elapsed = 3200) {
    box(201,y+1,12,1,"#f2e4bc");
  }
 
- // The rover rolls to the board. Its indicator changes as the trace completes.
+ // The fixed board ends at x=149. The book stack starts at x=199.
+ const pinLight=ready?"#a8efd1":"#ffd086";
+ iso(127,102,16,6,2,"#68968e","#48726e","#375b59");
+ box(133,99,5,3,ink);
+ const activePin=Math.floor(elapsed/180)%3;
+ for(let i=0;i<3;i++)box(130+i*4,102,2,1,ready||sampling>0&&i===activePin?pinLight:"#a7a982");
+
+ // The rover rolls in a clear lane beside the fixed circuit board.
  const travel=progress(380,1480) * (1-progress(5200,6450));
- const rx=150+Math.round(13*travel), ry=88;
+ const laneStart=154, laneEnd=164;
+ const rx=laneStart+Math.round((laneEnd-laneStart)*travel), ry=88;
  const moving=travel>0 && travel<1;
  const asleep=elapsed<300 || elapsed>=6900;
  const blink=asleep || (elapsed>=2700 && elapsed<2850) || (elapsed>=4530 && elapsed<4680);
@@ -116,7 +124,7 @@ function workbench(canvas, elapsed = 3200) {
  poly([[rx,104],[rx+26,104],[rx+34,100],[rx+8,100]],"#ac8666");
  for(const wheel of [rx+3,rx+21]){
    box(wheel,100,7,5,ink);
-   box(wheel+1+Math.floor((rx-150)/2)%4,103,1,1,"#879899");
+   box(wheel+1+Math.floor((rx-laneStart)/2)%4,103,1,1,"#879899");
  }
  iso(rx,ry,27,5,13,"#87cbd0",aqua,"#468990");
  box(rx+3,ry+3,21,7,ink);
@@ -127,11 +135,6 @@ function workbench(canvas, elapsed = 3200) {
  const antenna=rx+13+(moving?2:0);
  line(rx+12,ry-2,antenna,ry-9,ink);
  box(antenna-1,ry-11,3,3,indicator);
-
- iso(133,102,19,6,2,"#68968e","#48726e","#375b59");
- box(140,99,5,3,ink);
- const activePin=Math.floor(elapsed/180)%3;
- for(let i=0;i<3;i++)box(136+i*5,102,2,1,ready||sampling>0&&i===activePin?indicator:"#a7a982");
  c.restore();
 }
 const display = document.querySelector("#workbench");
