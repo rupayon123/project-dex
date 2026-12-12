@@ -18,7 +18,7 @@
 <link rel="icon" href="assets/dex.svg" type="image/svg+xml">
 <script src="theme.js"></script>
 <link rel="stylesheet" href="theme.css">
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css?v=5">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -56,7 +56,7 @@
  <aside class="rig" aria-label="Project viewer">
  <figure class="console">
   <div class="lamps"><i></i><i></i><i></i><i></i>
-    <a id="screen-prompt" href="#stem" data-goto="1">Press screen to view entries</a>
+    <a id="screen-prompt" href="#stem" data-goto="1">Open project entries</a>
     <a class="home-key" href="#profile" data-goto="0" title="Back to profile" aria-label="Back to profile">
      <svg aria-hidden="true" viewBox="0 0 24 24" width="26" height="26" shape-rendering="crispEdges"><path fill="#25213b" d="M10 1h4v2h3v2h3v2h3v6h-2v9H3v-9H1V7h3V5h3V3h3Z"/><path fill="#ff515a" d="M10 3h4v2h3v2h3v2h1v2H3V9h1V7h3V5h3Z"/><path fill="#fff7dd" d="M5 13h14v7H5Z"/><path fill="#125477" d="M10 15h4v5h-4ZM7 15h2v2H7Zm8 0h2v2h-2Z"/><path fill="white" d="M11 5h2v2h2v2h-2v2h-2V9H9V7h2Z"/></svg>
     </a>
@@ -68,7 +68,7 @@
 <div class="scene meal" data-name="MealMirror" hidden><div class="meal-pics"><img class="" decoding="async" src="assets/projects/meal-prototype-markers.webp" alt="Tablet prototype · Point out individual foods in a practice breakfast."><img class="" decoding="async" src="assets/projects/meal-native-sample.webp" alt="iPhone simulator · Choose a practice meal photo."></div><button type="button" class="screen-hit" data-zoom="2" aria-label="View all 6 screens for MealMirror" hidden></button></div>
 <div class="scene pip" data-name="PipHackLup" hidden><img class="" decoding="async" src="assets/projects/pip-home.webp" alt="Local preview of PipHackLup’s new bot website."><button type="button" class="screen-hit" data-zoom="3" aria-label="View all 4 screens for PipHackLup" hidden></button></div>
 <div class="scene arduino" data-name="Arduino Blocks Lab" hidden><img class="" decoding="async" src="assets/projects/lab-beacon.webp" alt="Local preview of the timing challenge with an LED trace and the block editor."><button type="button" class="screen-hit" data-zoom="4" aria-label="View all 4 screens for Arduino Blocks Lab" hidden></button></div>
-<div class="scene week" data-name="WeekZer0" hidden><div class="wip"><span>Work in progress</span><img src="assets/pokemon/lickilicky.png" alt="Lickilicky"><strong>Lickilicky ate the schedule.</strong></div><button type="button" class="screen-hit" data-zoom="5" aria-label="View all 3 screens for WeekZer0" hidden></button></div>
+<div class="scene week" data-name="WeekZer0" hidden><div class="wip"><span>Work in progress</span><picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/pokemon/lickilicky.png"><img src="assets/pokemon/lickilicky.gif" width="71" height="78" alt="Lickilicky"></picture><strong>Lickilicky ate the schedule.</strong></div><button type="button" class="screen-hit" data-zoom="5" aria-label="View all 3 screens for WeekZer0" hidden></button></div>
 <div class="scene research" data-name="Research &amp; Field Work" hidden><div class="archive"><span>York University</span><strong>SARIT</strong><b>2 abstracts · 5 field projects</b><em>Open field notes →</em></div><a class="screen-hit" href="research.html" aria-label="Open research and field work"></a></div>
   </div>
   <figcaption>
@@ -84,30 +84,71 @@
   <section class="profile-team" aria-labelledby="team-title">
    <h2 id="team-title"><span aria-hidden="true"></span>My team</h2>
    <ul aria-label="Rupayon’s Pokémon team">
-<li><picture>
+    <li>
+      <picture>
         <source media="(prefers-reduced-motion: reduce)" srcset="assets/pokemon/gible.png">
         <img src="assets/pokemon/gible.gif" alt="Gible" width="57" height="54" title="Gible" decoding="async">
-      </picture></li>
-<li><picture>
+      </picture>
+      <picture hidden>
+        <source media="(prefers-reduced-motion: reduce)" srcset="assets/pokemon/gabite.png">
+        <img src="assets/pokemon/gabite.gif" alt="Gabite" width="71" height="61" title="Gabite" decoding="async">
+      </picture>
+      <picture hidden>
+        <source media="(prefers-reduced-motion: reduce)" srcset="assets/pokemon/garchomp.png">
+        <img src="assets/pokemon/garchomp.gif" alt="Garchomp" width="82" height="80" title="Garchomp" decoding="async">
+      </picture>
+    </li>
+    <li>
+      <picture>
         <source media="(prefers-reduced-motion: reduce)" srcset="assets/pokemon/luxray.png">
         <img src="assets/pokemon/luxray.gif" alt="Luxray" width="77" height="62" title="Luxray" decoding="async">
-      </picture></li>
-<li><picture>
+      </picture>
+      <picture hidden>
+        <source media="(prefers-reduced-motion: reduce)" srcset="assets/pokemon/shinx.png">
+        <img src="assets/pokemon/shinx.gif" alt="Shinx" width="51" height="38" title="Shinx" decoding="async">
+      </picture>
+      <picture hidden>
+        <source media="(prefers-reduced-motion: reduce)" srcset="assets/pokemon/luxio.png">
+        <img src="assets/pokemon/luxio.gif" alt="Luxio" width="67" height="49" title="Luxio" decoding="async">
+      </picture>
+    </li>
+    <li>
+      <picture>
         <source media="(prefers-reduced-motion: reduce)" srcset="assets/pokemon/piplup.png">
         <img src="assets/pokemon/piplup.gif" alt="Piplup" width="30" height="41" title="Piplup" decoding="async">
-      </picture></li>
-<li><picture>
+      </picture>
+    </li>
+    <li>
+      <picture>
         <source media="(prefers-reduced-motion: reduce)" srcset="assets/pokemon/pikachu-f.png">
         <img src="assets/pokemon/pikachu-f.gif" alt="Female Pikachu" width="51" height="46" title="Pikachu" decoding="async">
-      </picture></li>
-<li><picture>
+      </picture>
+    </li>
+    <li>
+      <picture>
         <source media="(prefers-reduced-motion: reduce)" srcset="assets/pokemon/glaceon.png">
         <img src="assets/pokemon/glaceon.gif" alt="Glaceon" width="77" height="53" title="Glaceon" decoding="async">
-      </picture></li>
-<li><picture>
+      </picture>
+      <picture hidden>
+        <source media="(prefers-reduced-motion: reduce)" srcset="assets/pokemon/eevee.png">
+        <img src="assets/pokemon/eevee.gif" alt="Eevee" width="49" height="47" title="Eevee" decoding="async">
+      </picture>
+    </li>
+    <li>
+      <picture>
         <source media="(prefers-reduced-motion: reduce)" srcset="assets/pokemon/metagross.png">
-        <img src="assets/pokemon/metagross.gif" alt="Metagross" width="83" height="57" title="Metagross" decoding="async">
-      </picture></li></ul><span class="sr" aria-live="polite" id="team-status"></span></section>
+        <img src="assets/pokemon/metagross.gif" alt="Shiny Metagross" width="83" height="57" title="Shiny Metagross" decoding="async">
+      </picture>
+      <picture hidden>
+        <source media="(prefers-reduced-motion: reduce)" srcset="assets/pokemon/beldum.png">
+        <img src="assets/pokemon/beldum.gif" alt="Shiny Beldum" width="48" height="46" title="Shiny Beldum" decoding="async">
+      </picture>
+      <picture hidden>
+        <source media="(prefers-reduced-motion: reduce)" srcset="assets/pokemon/metang.png">
+        <img src="assets/pokemon/metang.gif" alt="Shiny Metang" width="82" height="64" title="Shiny Metang" decoding="async">
+      </picture>
+    </li>
+   </ul><span class="sr" aria-live="polite" id="team-status"></span></section>
  <h1 class="entry-heading sr">Rupayon Haldar’s Project Dex</h1>
  <section class="feed" aria-labelledby="projects" id="project-list">
   <div class="section"><h2 id="projects">Project entries</h2><a href="projects.html">Gallery ↗</a></div>
@@ -201,6 +242,7 @@
   <button type="button" id="next-shot" aria-label="Next screenshot">→</button>
  </div>
 </dialog>
-<script src="projects.js"></script>
+<script src="projects.js?v=5"></script>
+<script src="team.js"></script>
 <script src="navigation.js"></script>
 </body></html>

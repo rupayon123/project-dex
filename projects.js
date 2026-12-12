@@ -264,6 +264,27 @@ const hint = byId('screen-prompt');
 const arrows = rig.querySelector('.selectors');
 const short = matchMedia('(max-height:490px)');
 arrows.hidden = false;
+// Let the small position markers preview their destination immediately,
+// without changing the selected project or announcing a false page change.
+const preview = document.createElement('span');
+preview.className = 'rail-preview';
+preview.setAttribute('aria-hidden', 'true');
+preview.hidden = true;
+rig.querySelector('.readout').append(preview);
+rail.forEach((link,i) => {
+  link.removeAttribute('title');
+  const show = () => {
+    preview.textContent = String(i).padStart(2,'0')+' · '+scenes[i].dataset.name;
+    preview.hidden = false;
+  };
+  const hide = () => { preview.hidden = true; };
+  link.addEventListener('pointerenter', event => {
+    if (event.pointerType==='mouse') show();
+  });
+  link.addEventListener('focus', () => { if (link.matches(':focus-visible')) show(); });
+  for (const event of ['pointerleave','blur','click']) link.addEventListener(event, hide);
+});
+
 let active = -1;
 let pinHeight = 0;
 let frame = 0;
@@ -273,7 +294,7 @@ let reveal;
 function updateHint() {
   const current = catalog[active-1];
   const total = current?.images.length;
-  hint.textContent = !active ? 'Press screen to view entries' : total ? 'View ' + total + ' screens' : 'Open field notes';
+  hint.textContent = !active ? 'Open project entries' : total ? 'View ' + total + ' screens' : 'Open field notes';
   if (active) {
     hint.removeAttribute('data-goto');
     hint.href = total ? '#viewer' : 'research.html';
@@ -290,12 +311,75 @@ hint.addEventListener('click', event => {
   }
 });
 
+// Drive both the light and the unfolding sheet from the live LCD rectangle.
+// The light is attached to the rig so it travels with the sliding device.
+let beam;
+function clearProjection() {
+  reveal?.cancel();
+  beam?.remove();
+  beam = null;
+}
+function project(entry, wide, delay = 0) {
+  clearProjection();
+  if (reduced.matches || !rig.animate) return;
+  const device = rig.getBoundingClientRect();
+  const lcd = byId('project-display').getBoundingClientRect();
+  const x = lcd.left+lcd.width/2;
+  const y = lcd.top+lcd.height/2;
+  const panel = entry.getBoundingClientRect();
+  const dx = panel.left-x;
+  const dy = y-(panel.top+panel.height/2);
+  const light = document.createElement('div');
+  light.className = 'projection';
+  light.setAttribute('aria-hidden','true');
+  light.style.setProperty('--light', getComputedStyle(entry).getPropertyValue('--foil'));
+  const width = wide ? dx+6 : lcd.width;
+  const height = wide ? Math.min(panel.height*.94,lcd.height*1.7) : device.bottom-y+60;
+  Object.assign(light.style, {
+    left:(wide ? x-device.left : lcd.left-device.left)+'px',
+    top:(wide ? y-device.top-height/2 : y-device.top)+'px',
+    width:width+'px',height:height+'px'
+  });
+  rig.append(light);
+  beam = light;
+  const timing = {duration:wide ? 530 : 395,delay,fill:'backwards'};
+  const wave = light.animate([
+    {transform:'scale(.05)',opacity:0},
+    {transform:wide ? 'scale(.85,.18)' : 'scale(.18,.85)',opacity:1,offset:.21},
+    {transform:'scale(1)',opacity:.82,offset:.49},
+    {transform:wide ? 'scale(1,.18)' : 'scale(.18,1)',opacity:0}
+  ],timing);
+  wave.onfinish = () => {
+    light.remove();
+    if (beam===light) beam = null;
+  };
+  // Start with the left edge at the emitter. The light and the card travel
+  // together, with the layer remaining transparent to pointer input in flight.
+  const emerge = (offset,scale) => 'translate('+(-dx*offset)+'px,'+dy*offset+'px) scale('+scale+')';
+  const frames = wide ? [
+    {transform:emerge(1,.035),opacity:0,filter:'brightness(3)',pointerEvents:'none'},
+    {transform:emerge(.67,.32),opacity:1,filter:'brightness(1.85)',pointerEvents:'none',offset:.2},
+    {transform:emerge(.22,.78),opacity:1,filter:'brightness(1.09)',pointerEvents:'none',offset:.57},
+    {transform:'none',opacity:1,filter:'brightness(1)',pointerEvents:'auto'}
+  ] : [
+    {clipPath:'inset(0 0 93%)',opacity:.5},
+    {clipPath:'inset(-2%)',opacity:1}
+  ];
+  reveal = entry.animate(frames,{...timing,
+    easing:wide ? 'cubic-bezier(.33,.05,.28,1)' : 'ease-out'});
+}
+reduced.addEventListener('change', () => {
+  clearProjection();
+  slide?.cancel();
+});
+
 function select(index) {
   if (active === index) return;
   if (scenes[active]?.contains(document.activeElement)) {
     arrows.querySelector('button').focus({preventScroll:true});
   }
   active = index;
+  preview.hidden = true;
   stage.classList.toggle('reading', index !== 0);
   scenes.forEach((scene, i) => {
     scene.hidden = i !== index;
@@ -310,12 +394,8 @@ function select(index) {
     : landingTitle;
   byId('current-number').textContent = String(index).padStart(2,'0');
   stage.dataset.entry = index ? entries[index-1].id : 'profile';
-  if (index && !entryLayout.matches && !reduced.matches && rig.animate) {
-    const panel = entries[index-1].querySelector('.entry-copy');
-    panel.getAnimations().forEach(a => a.cancel());
-    panel.animate([{transform:'translateY(-24px)',opacity:0.15},{transform:'none',opacity:1}],
-      {duration:280,easing:'ease-out'});
-  }
+  if (index && !entryLayout.matches) project(entries[index-1],false);
+  if (!index) clearProjection();
   updateHint();
 }
 
@@ -326,25 +406,26 @@ function openEntry(index, animate) {
   const first = rig.getBoundingClientRect();
   const fromCard = entries[active - 1]?.contains(document.activeElement);
   if (swap) slide?.cancel();
-  reveal?.cancel();
+  else if (slide?.playState === 'running') slide.finish();
+  clearProjection();
   select(index);
   if (fromCard || (index === 0 && feed.contains(document.activeElement))) {
     (entries[index - 1] || byId('profile')).focus({preventScroll:true});
   }
   if (!animate || reduced.matches || !rig.animate) return;
+  // Measure the destination before the device starts moving, so the
+  // emerging entry follows its final position even on a narrow desktop.
+  if (index) project(entries[index-1],true,swap ? 170 : 0);
   if (swap) {
     const last = rig.getBoundingClientRect();
     const delta = 'translate(' + (first.left - last.left) + 'px,' + (first.top - last.top) + 'px)';
     slide = rig.animate([{transform:delta}, {transform:'none'}],
       {duration:480, easing:'cubic-bezier(.22,.85,.28,1)'});
   }
-  const target = index ? entries[index-1] : intro;
-  const frames = index ? [
-    {opacity:0, transform:'translateX(-64%) scale(.66,.22)', clipPath:'inset(0 0 0 65%)'},
-    {opacity:1, transform:'translateX(-16%) scale(.94,.96)', clipPath:'inset(0 0 0 14%)', offset:.58},
-    {opacity:1, transform:'none', clipPath:'inset(-15%)'}
-  ] : [{opacity:0,transform:'translateX(24px)'},{opacity:1,transform:'none'}];
-  reveal = target.animate(frames,{duration:swap?410:340,delay:swap?195:0,fill:'backwards',easing:'cubic-bezier(.2,.75,.25,1)'});
+  if (!index) {
+    reveal = intro.animate([{opacity:0,transform:'translateX(24px)'},{opacity:1,transform:'none'}],
+      {duration:340,delay:145,fill:'backwards',easing:'ease-out'});
+  }
 }
 
 // Only the stacked mobile layout tracks the natural document scroll.
@@ -460,7 +541,7 @@ function setMode() {
 }
 function syncLayout() {
   slide?.cancel();
-  reveal?.cancel();
+  clearProjection();
   const index = Math.max(0, active);
   setMode();
   measure();
@@ -488,67 +569,4 @@ if (!entryLayout.matches && active) {
 }
 new ResizeObserver(measure).observe(rig);
 measure();
-
-// Team slots are manual selectors. Keep the original GIFs and their reduced-
-// motion sources intact. Other stages use the original still sprite sheets.
-const stages = [
-  ['Gible','Gabite','Garchomp'],
-  ['Luxray','Shinx','Luxio'],
-  ['Piplup'],
-  ['Pikachu'],
-  ['Glaceon','Eevee'],
-  ['Metagross','Beldum','Metang']
-];
-const artSize = {Shinx:1.93, Luxio:1.5, Gabite:1.28, Garchomp:1.05, Eevee:1.95, Beldum:1.75, Metang:1.22};
-const team = document.querySelector('.profile-team');
-team.querySelectorAll('li').forEach((slot,i) => {
-  const names = stages[i];
-  const original = slot.querySelector('picture');
-  const button = document.createElement('button');
-  button.type = 'button';
-  button.className = 'slot';
-  const name = document.createElement('span');
-  name.className = 'slot-label';
-  const spark = document.createElement('span');
-  spark.setAttribute('aria-hidden','true');
-  spark.className = 'slot-spark';
-  const change = document.createElement('span');
-  change.className = 'cycle';
-  change.setAttribute('aria-hidden','true');
-  change.textContent = names.length>1 ? '↻' : '★';
-  const preview = document.createElement('picture');
-  const still = new Image();
-  still.alt = '';
-  preview.append(still);
-  preview.hidden = true;
-  button.append(original,preview,name,spark,change);
-  slot.append(button);
-  let at=0;
-  function updateName() {
-    const current=names[at],next=names[(at+1)%names.length];
-    name.textContent = current;
-    button.setAttribute('aria-label', names.length>1 ? current+' · Show '+next : 'Cheer for '+current);
-    button.title = button.getAttribute('aria-label');
-  }
-  updateName();
-  button.addEventListener('click', () => {
-    at=(at+1)%names.length;
-    if (at) {
-      still.src='assets/pokemon/'+names[at].toLowerCase()+'.png';
-      still.alt=names[at];
-      still.style.width=still.style.height=(artSize[names[at]]*76)+'%';
-    }
-    original.hidden = at!==0;
-    preview.hidden = !at;
-    updateName();
-    team.querySelector('.chosen')?.classList.remove('chosen');
-    button.classList.add('chosen');
-    byId('team-status').textContent = names.length>1 ? names[at]+' selected' : 'Go, '+names[at]+'!';
-    if (!reduced.matches && spark.animate) {
-      spark.animate([{opacity:0,transform:'scale(.4)'},{opacity:1,transform:'scale(.9)',offset:.36},{opacity:0,transform:'scale(1.3)'}],{duration:480,easing:'ease-out'});
-      change.animate([{transform:'rotate(0)'},{transform:'rotate(1turn)'}],{duration:385,easing:'ease-out'});
-    }
-  });
-});
-
 })();
