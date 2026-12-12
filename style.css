@@ -32,7 +32,7 @@ header .page {gap:clamp(20px,3vw,48px);min-height:82px}
 .brand {gap:10px;font:400 36px/.9 var(--pixel);text-decoration:none;white-space:nowrap;margin-right:auto}
 nav {gap:clamp(20px,3vw,42px)}
 nav a,footer .page>div a {font-size:16px;text-decoration:none;display:flex;min-height:44px;align-items:center;gap:5px}
-nav a[aria-current] {color:var(--accent);position:relative}
+nav a[aria-current] {color:var(--cue,var(--accent));position:relative}
 nav a[aria-current]::after {content:"";height:4px;background:currentColor;position:absolute;bottom:0;inset-inline:0}
 .theme-switch,.menu-switch,.links a,.button {
   display:inline-flex;align-items:center;justify-content:center;gap:12px;
@@ -586,22 +586,83 @@ html:has(dialog[open]) {overflow:hidden}
   content:'';position:absolute;inset:0;
   background:linear-gradient(var(--from),#fff 0 10%,transparent 30% 40%,#fffb 48% 49%,transparent 51% 76%,#fffb 78% 79%,transparent 79%);
 }
-@media(hover:hover) {
-  .rail a:hover::before {background:#fff8d1;box-shadow:0 0 10px #fff7c1}
-}
 .scene,.capture {container-type:inline-size}
 .screen-hit {position:absolute;inset:0;width:100%;height:100%;border:0;padding:0;cursor:zoom-in;z-index:1;border-radius:2px}
 .bench .screen-hit,.research .screen-hit {cursor:pointer}
 .screen-hit:focus-visible {outline:4px solid #fc4;outline-offset:-6px}
 .scene:has(.screen-hit:hover)::after,.capture:has(.screen-hit:hover)::after {content:'';position:absolute;inset:0;box-shadow:inset 0 0 0 4px #ffda62;pointer-events:none}
 .stage-note {color:var(--muted)}
-.rail .mark-stem::before {background:#5edce2}
-.rail .mark-meal::before {background:#ffc3ec}
-.rail .mark-research::before,.rail .mark-research.past::before {background:#ffdb49;box-shadow:0 0 12px #fff4a9,inset 0 2px #fff8c9}
-.rail .mark-research {position:relative}
-.rail .mark-research::after {content:'✦';position:absolute;color:#4c2737;font:bold 14px/1 var(--mono)}
-.rail a[aria-current=step]::before {background:white;box-shadow:inset 0 -4px #ffca38,0 0 0 1px #24223a}
+/* A marker keeps its own colors, even after passing or selecting it. */
+:is(.stem,.mark-stem,[data-entry=stem]) {
+  --band:#104955;--foil:#82f6df;--rim-light:#46efef;--icon:'♛';
+}
+:is(.meal,.mark-meal,[data-entry=meal]) {
+  --band:#572e6e;--foil:#ffcff4;--rim-light:#ff9eef;--icon:'✦';
+}
+:is(.research,.mark-research,[data-entry=research]) {
+  --band:#382552;--foil:#ffdc67;--rim-light:#ffd158;--icon:'✧';
+}
+.rail a {position:relative}
+.rail a::before {box-sizing:border-box}
+.rail a[aria-current=step]::before {background:white;box-shadow:inset 0 -3px #ffca38,0 0 0 1px #24223a}
 .rail a.start[aria-current]::before {height:10px}
+.rail a:is(.mark-stem,.mark-meal,.mark-research)::before {
+  height:18px;
+  background:linear-gradient(112deg,transparent 31%,var(--glint) 48%,transparent 62%) 110% 0/260% 100%,var(--band);
+  border-color:#221e35;
+  box-shadow:inset 0 2px #fffa,0 0 7px var(--rim-light);
+}
+.mark-stem {--glint:#22c9c79c}
+.mark-meal {--glint:#e975c59c}
+.mark-research {--glint:#eeaf509c}
+.rail a:is(.mark-stem,.mark-meal,.mark-research)::after {
+  content:var(--icon);color:var(--foil);position:absolute;pointer-events:none;
+  font:700 15px/1 var(--mono);text-shadow:0 0 5px var(--rim-light);
+}
+.rail a:is(.mark-stem,.mark-meal,.mark-research)[aria-current]::before {
+  height:21px;border-color:white;box-shadow:0 0 0 2px #272138,0 0 11px 3px var(--rim-light);
+}
+.rail a[aria-current] {z-index:1}
+@media(hover:hover) {
+  .rail a:hover::before {border-color:white;box-shadow:0 0 8px #fff7c1}
+}
+@media(max-width:800px),(max-height:490px) {
+  .rail a:is(.mark-stem,.mark-meal,.mark-research)::before {height:15px}
+  .rail a:is(.mark-stem,.mark-meal,.mark-research)::after {font-size:13px}
+  .rail a:is(.mark-stem,.mark-meal,.mark-research)[aria-current]::before {height:18px}
+}
+:is([data-entry=stem],[data-entry=meal],[data-entry=research]) .deck-action {
+  color:var(--foil);overflow:hidden;
+  background:linear-gradient(108deg,transparent 56%,#ffffff15 56% 60%,transparent 60% 62%,#ffffff12 62% 64%,transparent 64%),var(--band);
+  box-shadow:inset 0 2px #ffffff38,inset 0 -3px #090e253b,0 3px #981e3b;
+}
+:is([data-entry=stem],[data-entry=meal],[data-entry=research]) .deck-action:is(:hover,:focus-visible) {
+  color:white;background:var(--band);box-shadow:inset 0 0 0 2px var(--foil),0 0 9px var(--rim-light);
+}
+:is([data-entry=stem],[data-entry=meal],[data-entry=research]) .deck-action :is(.count,b) {color:inherit}
+:is([data-entry=stem],[data-entry=meal],[data-entry=research]) .deck-action::before {
+  content:'';position:absolute;inset:0;
+  background:linear-gradient(115deg,transparent 39%,#ffffff26 49%,transparent 57%) 120% 0/260% 100%;
+  pointer-events:none;
+}
+:root[data-theme=dark] nav a[aria-current] {color:var(--shine,var(--accent))}
+body:has([data-entry=stem]) nav a[aria-current] {--cue:#096b70;--shine:#69dfdd}
+body:has([data-entry=meal]) nav a[aria-current] {--cue:#99449b;--shine:#ffacf5}
+body:has([data-entry=research]) nav a[aria-current] {--cue:#8d5a1f;--shine:#ffce3b}
+body:has(.journey:is([data-entry=stem],[data-entry=meal],[data-entry=research])) nav a[aria-current]::after {
+  background:linear-gradient(112deg,var(--cue) 26%,var(--shine) 50%,var(--cue) 74%) 100% 0/230% 100%;
+}
+@media(prefers-reduced-motion:no-preference) {
+  .rail :is(.mark-stem,.mark-meal,.mark-research)::before,
+  :is([data-entry=stem],[data-entry=meal],[data-entry=research]) .deck-action::before,
+  body:has(.journey:is([data-entry=stem],[data-entry=meal],[data-entry=research])) nav a[aria-current]::after {
+    animation:foil-pass 3.6s ease-in-out infinite;
+  }
+  .rail .mark-stem::after {animation:ace-crown 3.6s ease-in-out infinite}
+  .rail .mark-meal::after {animation:shiny-twirl 3.6s ease-in-out infinite}
+  .rail .mark-research::after {animation:legendary-star 3.6s ease-in-out infinite}
+  @keyframes foil-pass {0% {background-position:125% 0} 82%,100% {background-position:-25% 0}}
+}
 .trio,.meal-pics {display:flex;align-items:center;justify-content:center;height:100%;gap:1.8%;background:linear-gradient(120deg,#d6ffec,#89d8de)}
 .trio>div {width:18%;display:flex;align-items:center;gap:1.8cqw;flex-direction:column}
 .trio>div:first-child {width:54%}
@@ -627,10 +688,7 @@ html:has(dialog[open]) {overflow:hidden}
 .archive b {font:650 3.1cqw var(--mono);color:white}
 .archive em {color:#261e33;background:#ffdb72;border-radius:1cqw;padding:.9cqw 2.4cqw;font:400 5cqw/1 var(--pixel)}
 /* Each special entry is also named so its distinction survives monochrome. */
-.entry,.listing {--band:#302e48;--foil:#fff3cd}
-.stem {--band:#104955;--foil:#82f6df}
-.meal {--band:#572e6e;--foil:#ffcff4}
-.research {--band:#382552;--foil:#ffdc67}
+:where(.entry,.listing) {--band:#302e48;--foil:#fff3cd}
 .week {--band:#67274b;--foil:#ffdcac}
 .entry-band,.wide .entry-band {
   background:linear-gradient(104deg,var(--band) 0 66%,#ffffff18 66% 69%,transparent 69% 70%,#ffffff13 70% 72%,transparent 72%),var(--band);
@@ -679,74 +737,79 @@ html:has(dialog[open]) {overflow:hidden}
 .journey:not(.wide) .entry .strip {margin-top:10px}
 .journey:not(.wide) .entry .actions {margin-top:4px}
 .journey:not(.wide) .entry .meta {font-size:13px}
-/* Small signature effects run once on selection, after the sheet opens. */
-.entry:is(.stem,.meal,.research) .entry-band {position:relative;overflow:hidden;isolation:isolate}
-.entry:is(.stem,.meal,.research) .ball {position:relative;flex:none}
-.entry:is(.stem,.meal,.research) .entry-band::before {
+/* Each special band repeats its marker’s motif. */
+:is(.entry,.listing):is(.stem,.meal,.research) .entry-band {position:relative;overflow:hidden;isolation:isolate}
+:is(.entry,.listing):is(.stem,.meal,.research) .ball {position:relative;flex:none}
+:is(.entry,.listing):is(.stem,.meal,.research) .entry-band::before {
   content:'';position:absolute;opacity:0;pointer-events:none;z-index:-1;
 }
-.entry.stem .entry-band::before {
+:is(.entry,.listing).stem .entry-band::before {
   height:48%;width:44px;left:50%;top:26%;
   background:repeating-linear-gradient(90deg,#73fff2 0 6px,transparent 6px 14px);
   transform:skew(-23deg);
 }
-.entry.meal .entry-band::before {
+:is(.entry,.listing).meal .entry-band::before {
   content:'✦';left:50%;top:50%;font:22px/1 var(--mono);color:white;
   text-shadow:16px -9px #ffdb8c, -25px 7px #9ffff8, 0 0 8px #ffdeff;
 }
-.entry.research .entry-band::before {
-  inset:0;background:repeating-conic-gradient(from 30deg at 12% 50%,#ffca52ab 0 4deg,transparent 4deg 13deg);
+:is(.entry,.listing).research .entry-band::before {
+  inset:0;transform-origin:12% 50%;background:repeating-conic-gradient(from 30deg at 12% 50%,#ffca52ab 0 4deg,transparent 4deg 13deg);
   mask-image:linear-gradient(90deg,#000,transparent 92%);
 }
 @media(prefers-reduced-motion:no-preference) {
-  .entry.stem.is-current .ball {animation:ace-crown .92s .45s ease-out}
-  .entry.stem.is-current .entry-band::before {animation:ace-trail 1s .52s ease-out}
-  .entry.meal.is-current .ball {animation:shiny-twirl 1s .5s ease-in-out}
-  .entry.meal.is-current .entry-band::before {animation:shiny-stars 1.2s .52s ease-out}
-  .entry.research.is-current .ball {animation:legendary-star 1.45s .45s ease-out}
-  .entry.research.is-current .entry-band::before {animation:legendary-rays 1.5s .45s ease-out}
+  :is(.entry.is-current,.listing).stem .ball {animation:ace-crown 3.6s ease-in-out infinite}
+  :is(.entry.is-current,.listing).stem .entry-band::before {animation:ace-trail 3.6s ease-in-out infinite}
+  :is(.entry.is-current,.listing).meal .ball {animation:shiny-twirl 3.6s ease-in-out infinite}
+  :is(.entry.is-current,.listing).meal .entry-band::before {animation:shiny-stars 3.6s ease-in-out infinite}
+  :is(.entry.is-current,.listing).research .ball {animation:legendary-star 3.6s ease-in-out infinite}
+  :is(.entry.is-current,.listing).research .entry-band::before {animation:legendary-rays 3.6s ease-in-out infinite}
   @keyframes ace-crown {
-    30% {transform:translateY(-5px) rotate(-14deg) scale(1.22);filter:drop-shadow(0 0 4px #67fff2)}
-    58% {transform:translateY(2px) rotate(7deg)}
-    80% {transform:translateY(-2px)}
+    22%,70% {transform:translateY(0)}
+    35% {transform:translateY(-1px) rotate(-9deg) scale(1.1);filter:drop-shadow(0 0 4px #67fff2)}
+    52% {transform:rotate(5deg)}
   }
-  @keyframes ace-trail {0% {left:22%} 36% {opacity:.48} 100% {left:78%}}
-  @keyframes shiny-twirl {46% {transform:rotate(180deg) scale(1.42);filter:drop-shadow(0 0 5px white)} to {transform:rotate(360deg)}}
+  @keyframes ace-trail {
+    from {transform:translateX(-230%) skew(-23deg)}
+    42% {opacity:.43}
+    88%,to {transform:translateX(230%) skew(-23deg);opacity:0}
+  }
+  @keyframes shiny-twirl {
+    20% {transform:rotate(0)}
+    44% {transform:rotate(90deg) scale(1.23);filter:drop-shadow(0 0 4px #ffbdfa)}
+    70%,to {transform:rotate(180deg)}
+  }
   @keyframes shiny-stars {
-    from {transform:translate(-18px,-50%) scale(.1)}
-    37% {opacity:1;transform:translate(-3px,-50%) scale(1)}
-    to {transform:translate(24px,-50%) scale(.2)}
+    0%,16% {transform:translate(-18px,-50%) scale(.1)}
+    43% {opacity:.95;transform:translate(-3px,-50%) scale(1)}
+    76%,to {opacity:0;transform:translate(24px,-50%) scale(.2)}
   }
   @keyframes legendary-star {
-    32% {transform:scale(1.55);filter:drop-shadow(0 0 5px #ffcf38);color:white}
-    72% {transform:rotate(90deg) scale(.9)}
+    50% {transform:scale(1.22);filter:drop-shadow(0 0 4px #ffcf38);color:white}
     to {transform:rotate(90deg)}
   }
   @keyframes legendary-rays {
-    from {transform:scale(.55);transform-origin:12% 50%}
-    36% {opacity:.7}
-    to {transform:scale(1.45);transform-origin:12% 50%}
+    from {opacity:.06;transform:scale(.85)}
+    50% {opacity:.55}
+    to {opacity:.06;transform:scale(1.23)}
   }
 }
 
-/* Each control owns a centered layer for the selection burst. */
+/* The feedback layer is measured against the tile, separate from the sprite. */
 .profile-team .slot {width:100%;display:block;position:relative;border:0;padding:0;border-radius:8px;isolation:isolate}
-.slot .cycle,.slot.shiny::before {position:absolute;right:4px;top:4px;display:grid;place-items:center;width:19px;height:19px;color:white;background:#252640e6;border-radius:4px;font:700 15px/1 var(--mono)}
-.slot.shiny::before {content:'✦';right:auto;left:4px;color:#ffdf60;box-shadow:0 0 6px #ffe460}
 .slot.shiny picture {background-color:#fff2c7}
-.slot .slot-label {opacity:0;position:absolute;bottom:-7px;left:50%;transform:translateX(-50%);background:#242239;color:#fff5d7;font:400 20px/1.05 var(--pixel);border-radius:5px;padding:0 6px;white-space:nowrap}
+.slot .slot-label {opacity:0;position:absolute;bottom:-9px;left:50%;z-index:3;transform:translateX(-50%);background:#242239;color:#fff5d7;font:400 20px/1.05 var(--pixel);border-radius:5px;padding:0 6px;white-space:nowrap}
 .slot.shiny .slot-label {color:#ffdf60}
 .slot:hover .slot-label,.slot:focus-visible .slot-label,.slot.chosen .slot-label {opacity:1}
 .slot:focus-visible {outline:3px solid #ffda62;outline-offset:2px}
 .slot.chosen {z-index:1}
-.slot-burst {position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:min(126%,158px);height:auto;max-width:none;pointer-events:none;z-index:2}
+.slot-burst {position:absolute;inset:0;width:100%;height:100%;image-rendering:auto;pointer-events:none;z-index:2}
 @media(prefers-reduced-motion:reduce) {
   .slot img {max-width:none;flex:none;width:calc(84% * 96 / var(--frame-w));height:calc(76% * 96 / var(--frame-h))}
   .wip picture img {transform:scale(1.22)}
   .slot-burst {display:none}
 }
 @media(prefers-reduced-motion:no-preference){
-  .mark-research::before,.home-key:hover {animation:glow 2.6s ease-in-out infinite}
+  .home-key:hover {animation:glow 2.6s ease-in-out infinite}
   :is(.entry,.listing).meal .entry-band::after {animation:shine 4s ease-in-out infinite}
   @keyframes glow {50% {box-shadow:0 0 16px 4px #ffe664,0 0 3px 1px #fff9c9}}
   @keyframes shine {0%,15%{background-position:120% 0}60%,100%{background-position:-20% 0}}
@@ -769,7 +832,6 @@ html:has(dialog[open]) {overflow:hidden}
  .rig .lamps i:first-child {margin-right:2px}
  .journey:not(.wide) .profile-team {margin-top:28px}
  .slot .slot-label {font-size:17px}
- .slot .cycle,.slot.shiny::before {width:16px;height:16px;font-size:13px;right:2px;top:2px}
 }
 @media(max-width:380px),(max-width:800px) and (max-height:490px){
  .rig .lamps i:not(:first-child){display:none}
@@ -785,11 +847,10 @@ html:has(dialog[open]) {overflow:hidden}
 }
 
 
-/* A star marks a member who cheers instead of changing stage. */
+/* Fixed members keep a selected background after the ripple fades. */
 .slot.piplup {--badge:#155fa0;--tint:#aee2ff}
 .slot.ditto {--badge:#6e3a9c;--tint:#dabfff}
 .slot.pikachu {--badge:#9e3267;--tint:#ffd0e6}
-.slot:is(.piplup,.ditto,.pikachu) .cycle {background:var(--badge)}
 .slot.chosen:is(.piplup,.ditto,.pikachu) picture {
   background-color:var(--tint);
   background-image:radial-gradient(ellipse 33% 6% at 50% 84%,#282d463d 98%,transparent),
@@ -799,17 +860,11 @@ html:has(dialog[open]) {overflow:hidden}
 }
 .slot.ditto {--left:#95d7ff;--right:#ffbede}
 .slot.chosen:is(.piplup,.pikachu,.ditto) .slot-label {background:var(--badge);color:white}
-.slot.chosen:is(.piplup,.pikachu,.ditto)::before {
-  position:absolute;top:18%;left:7%;font:700 17px/1 var(--mono);
-  content:"✿︎";color:var(--badge);text-shadow:5px 20px 0 #fff8ff;
-}
-.slot.chosen.piplup::before {content:"◌";font-size:19px;color:#2078bc}
 @media(max-width:590px) {
  .profile-team ul {grid-template-columns:repeat(8,minmax(0,1fr));row-gap:11px}
  .profile-team li {grid-column:span 2}
  .profile-team li:nth-child(5) {grid-column:2 / span 2}
  .profile-team .slot .slot-label {font-size:16px;padding:0 4px}
- .slot.chosen:is(.piplup,.pikachu,.ditto)::before {left:4%;font-size:13px}
 }
 
 /* Full-size gallery with a scrollable filmstrip and an optional detail view. */

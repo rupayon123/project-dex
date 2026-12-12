@@ -4,11 +4,11 @@
 
 ## Browse
 
-The top LCD shows the current entry. Press the screen or the gold forward key to see GTA Free STEM. The blue key goes back. Hover over or focus a bottom marker to preview the entry name. On desktop, scroll over the device or entry, use the arrows or select a marker. On phones, scroll down the page or swipe across the screen. Previous from the workbench opens the last entry. The arrows wrap between entries 01 and 06. The illuminated house returns to the workbench.
+The top LCD shows the current entry. Press the screen or the gold forward key to see GTA Free STEM. The blue key goes back. The crown, sparkle and diamond markers match the Ace, Shiny and Legendary headers. Hover over or focus a bottom marker to preview the entry name. On desktop, scroll over the device or entry, use the arrows or select a marker. On phones, scroll down the page or swipe across the screen. Previous from the workbench opens the last entry. The arrows wrap between entries 01 and 06. The illuminated house returns to the workbench.
 
 Press a project screen to open the image viewer. Select a thumbnail, swipe or use the arrow keys to change pictures. Select Zoom in to inspect a detail and Fit image to restore the overview. Escape closes the viewer or returns from a desktop entry to the workbench.
 
-Select a team slot to cycle through its stages. The final slot cycles through shiny Metagross, shiny Beldum and shiny Metang. Piplup, [Ditto](https://pokemondb.net/sprites/ditto) and Pikachu stay in place and light up blue, purple and pink. Each press triggers a pixel burst from the center of the control. Reduced motion uses matching stills and skips the burst and panel transitions.
+Select a team slot to cycle through its stages. The final slot cycles through shiny Metagross, shiny Beldum and shiny Metang. Piplup, [Ditto](https://pokemondb.net/sprites/ditto) and Pikachu stay in place and light up blue, purple and pink. An open ring travels from the center of each button to its edges. Piplup trails bubbles, Pikachu trails blossoms and Ditto mixes both. Reduced motion uses matching stills and disables the effects.
 
 ## Projects and images
 
