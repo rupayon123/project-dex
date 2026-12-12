@@ -16,7 +16,7 @@ Select a team slot to cycle through its stages. The final slot cycles through sh
 2. [MealMirror](https://github.com/rupayon123/MealMirror) is my planned submission for [Apple’s Swift Student Challenge](https://developer.apple.com/swift-student-challenge/) in February 2027. The gallery includes tablet prototype views and an iPhone simulator walkthrough. All label exercises use fictional practice data.
 3. [PipHackLup](https://piphacklup.vercel.app/) includes the local demo of its new website, mentor queue and team browser.
 4. [Arduino Blocks Lab](https://rupayon123.github.io/arduino-blocks-lab/) shows the local Blink debugger, simulator and generated C++.
-5. [WeekZer0](https://rupayon123.github.io/weekzer0/) presents the York and Lassonde preview with fictional events. The public demo uses Northfield.
+5. [RallyRibbon](https://github.com/rupayon123/weekzer0/tree/pilot/weekzer0-school-guide) is an open-source event platform for orientations, proms, graduations and community events. The [pilot tour](https://github.com/rupayon123/weekzer0/blob/pilot/weekzer0-school-guide/docs/TOUR.md) covers invitation design, schedules and QR ticket check-in. Screens show fictional examples from the public pilot.
 6. [Research and field work](https://rupayon123.github.io/project-dex/research.html) links to York University’s conference abstracts and the public field project log.
 
 ## Local use

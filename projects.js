@@ -121,22 +121,32 @@ const catalog = [
     ]
   },
   {
-    "title": "WeekZer0",
+    "title": "RallyRibbon",
     "images": [
       [
-        "york-home-web",
-        "York homepage",
-        "Local WeekZer0 preview for Lassonde at York. The events are fictional."
+        "rally-web",
+        "Prom guide",
+        "Midnight Bloom, a fictional prom at Juniper High School, with the evening’s schedule and ticket options."
       ],
       [
-        "york-home-phone",
-        "Phone layout",
-        "The York sample on a phone-sized browser."
+        "rally-studio",
+        "Invitation studio",
+        "Edit the event details and see the sample prom invitation update beside them."
       ],
       [
-        "york-schedule-phone",
-        "Event schedule",
-        "Sample events and day filters in the mobile web preview."
+        "rally-graduation",
+        "Graduation",
+        "The graduation template changes the invitation artwork, colours and schedule."
+      ],
+      [
+        "rally-phone",
+        "Phone guide",
+        "The prom guide in a phone-sized browser, with shortcuts to the schedule and tickets."
+      ],
+      [
+        "rally-schedule",
+        "Schedule",
+        "A guest can bookmark activities from doors and portraits through the last dance and pickup."
       ]
     ]
   },
@@ -637,7 +647,7 @@ display.addEventListener('touchend', event => {
 display.addEventListener('touchcancel', () => { touch = null; });
 
 function initialIndex() {
-  if (location.hash === '#lassonde') return 5;
+  if (['#lassonde','#week','#weekzer0'].includes(location.hash.toLowerCase())) return 5;
   if (location.hash === '#projects' || location.hash === '#project-list') return 1;
   return Math.max(0, rail.findIndex(a => a.hash === location.hash));
 }
