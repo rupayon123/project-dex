@@ -4,9 +4,10 @@ const catalog = [
     "title": "GTA Free STEM",
     "images": [
       [
-        "web-local-redesign",
-        "Web redesign",
-        "Local preview of the new React homepage and illustrated topic picker."
+        "gta-web-home",
+        "Web · Home",
+        "Public website · Pick one of eight illustrated topics or find activities by city and age.",
+        [0.28, 0.29]
       ],
       [
         "ios-details",
@@ -19,9 +20,10 @@ const catalog = [
         "Searching for a library activity in the Android emulator."
       ],
       [
-        "web-live",
-        "Live website",
-        "The public GTA Free STEM directory with city and age filters."
+        "gta-web-browse-dark",
+        "Web · Map",
+        "Public website · Explore the map in dark mode and save a search in this browser.",
+        [0.63, 0.82]
       ],
       [
         "ios-home",
@@ -39,34 +41,36 @@ const catalog = [
     "title": "MealMirror",
     "images": [
       [
-        "meal-prototype-markers",
-        "Mark foods",
-        "Tablet prototype · Point out individual foods in a practice breakfast."
+        "meal-design-ipad-practice",
+        "Point out foods",
+        "iPad design preview · Marking toast and berries in the practice meal leaves carb amounts unchanged.",
+        [0.30, 0.54]
+      ],
+      [
+        "meal-design-day-night",
+        "Day & night",
+        "iPhone design preview · The light and dark kitchens offer a photo, a typed name or a practice meal.",
+        [0.26, 0.30]
+      ],
+      [
+        "meal-design-iphone-home",
+        "Photo first",
+        "iPhone design preview · Start with the camera, choose from Photos or enter a food name on the Home screen."
       ],
       [
         "meal-native-sample",
         "Meal photo",
-        "iPhone simulator · Choose a practice meal photo."
+        "Earlier build · iPhone Simulator · Choose a practice meal photo."
       ],
       [
         "meal-native-names",
         "Review foods",
-        "iPhone simulator · Check and edit food names."
+        "Earlier build · iPhone Simulator · Check and edit food names."
       ],
       [
         "meal-native-source",
         "Example label",
-        "iPhone simulator · Enter an amount from a fictional nutrition label."
-      ],
-      [
-        "meal-prototype-label",
-        "Label exercise",
-        "Tablet prototype · Practice reading a sample toast label."
-      ],
-      [
-        "meal-native-welcome",
-        "Welcome",
-        "iPhone simulator · Choose a photo or try a practice meal."
+        "Earlier build · iPhone Simulator · Enter an amount from a fictional nutrition label."
       ]
     ]
   },
@@ -164,12 +168,28 @@ const magnify = byId('magnify');
 let selected, shot = 0, enlarged = false;
 const source = file => 'assets/projects/' + file + '.webp';
 
-function scaleImage(zoom) {
+// The fourth field optionally centres the Zoom button on the subject.
+// A direct tap chooses its own point inside the fitted image, excluding margins.
+function zoomPoint(event) {
+  if (event?.detail && image.naturalWidth) {
+    const box = image.getBoundingClientRect();
+    const fit = Math.min(box.width / image.naturalWidth, box.height / image.naturalHeight);
+    const x = 0.5 + (event.clientX - box.left - box.width / 2) / (image.naturalWidth * fit);
+    const y = 0.5 + (event.clientY - box.top - box.height / 2) / (image.naturalHeight * fit);
+    if (x >= 0 && x <= 1 && y >= 0 && y <= 1) return [x, y];
+  }
+  return selected.images[shot][3] || [0, 0];
+}
+function scaleImage(zoom, event) {
+  const [x, y] = zoom ? zoomPoint(event) : [0, 0];
   enlarged = zoom;
   pan.classList.toggle('inspect',zoom);
   magnify.setAttribute('aria-pressed',String(zoom));
   magnify.textContent = zoom ? 'Fit image' : 'Zoom in';
-  pan.scrollTo(0,0);
+  pan.scrollTo(
+    (pan.scrollWidth - pan.clientWidth) / 2 + (x - 0.5) * image.clientWidth,
+    (pan.scrollHeight - pan.clientHeight) / 2 + (y - 0.5) * image.clientHeight
+  );
 }
 function showShot(index) {
   const {images, title} = selected;
@@ -218,7 +238,7 @@ if (viewer.showModal) {
   byId('back-shot').addEventListener('click', () => showShot(shot - 1));
   byId('next-shot').addEventListener('click', () => showShot(shot + 1));
   magnify.addEventListener('click', () => scaleImage(!enlarged));
-  image.addEventListener('click', () => scaleImage(!enlarged));
+  image.addEventListener('click', event => scaleImage(!enlarged, event));
   viewer.addEventListener('click', event => {
     if (event.target !== viewer) return;
     const r = viewer.getBoundingClientRect();

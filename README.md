@@ -14,8 +14,8 @@ Select a team slot to cycle through its stages. The final slot cycles through sh
 
 ## Projects and images
 
-1. [GTA Free STEM](https://gta-free-stem.pages.dev/) combines the web directory, native [iOS](https://github.com/rupayon123/gta-free-stem-ios) and [Android](https://github.com/rupayon123/gta-free-stem-android) apps. The gallery distinguishes the local React redesign from the public website and simulator and emulator captures.
-2. [MealMirror](https://github.com/rupayon123/MealMirror) is my planned submission for [Apple’s Swift Student Challenge](https://developer.apple.com/swift-student-challenge/) in February 2027. The gallery includes tablet prototype views and an iPhone simulator walkthrough. All label exercises use fictional practice data.
+1. [GTA Free STEM](https://gta-free-stem.pages.dev/) combines the web directory, native [iOS](https://github.com/rupayon123/gta-free-stem-ios) and [Android](https://github.com/rupayon123/gta-free-stem-android) apps. The gallery shows the public homepage and dark mode map alongside iPhone Simulator and Android Emulator captures.
+2. [MealMirror](https://github.com/rupayon123/MealMirror) is my planned submission for [Apple’s Swift Student Challenge](https://developer.apple.com/swift-student-challenge/) in February 2027. The first three images are iPad and iPhone design previews. The next three are iPhone Simulator captures from an earlier build. All label exercises use fictional practice data.
 3. [PipHackLup](https://piphacklup.vercel.app/) includes the local demo of its new website, mentor queue and team browser.
 4. [Arduino Blocks Lab](https://rupayon123.github.io/arduino-blocks-lab/) shows the local Blink debugger, simulator and generated C++.
 5. [RallyRibbon](https://github.com/rupayon123/weekzer0/tree/pilot/weekzer0-school-guide) is an open-source event platform for orientations, proms, graduations and community events. The [pilot tour](https://github.com/rupayon123/weekzer0/blob/pilot/weekzer0-school-guide/docs/TOUR.md) covers invitation design, schedules and QR ticket check-in. Screens show fictional examples from the public pilot.

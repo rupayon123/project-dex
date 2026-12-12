@@ -667,8 +667,8 @@ html:has(dialog[open]) {overflow:hidden}
 .trio img,.meal-pics img {width:100%;border:2px solid #242239;border-radius:1cqw;box-shadow:.6cqw .7cqw #1924444d;max-height:41cqw;object-fit:contain;background:white}
 .trio>div:not(:first-child) img {border-radius:1.8cqw}
 .meal-pics {gap:2%;background:linear-gradient(132deg,#c2aff8,#ffe0f0 48%,#ff99c4)}
-.meal-pics img {width:70%;max-height:93%;border-radius:1.7cqw}
-.meal-pics img+img {width:22%;border-radius:2cqw}
+.meal-pics img {width:auto;height:min(49cqw,93%);max-height:none;border-radius:1.7cqw}
+.meal-pics img+img {border-radius:2cqw}
 .scene.pip>img,.capture.pip>img,.scene.arduino>img,.capture.arduino>img {object-fit:cover;object-position:center top}
 .wip,.archive {display:flex;flex-direction:column;justify-content:center;align-items:center;height:100%;text-align:center}
 .wip {background:radial-gradient(#dc99a752 .8px,transparent 1.1px) 0 0 / 10px 10px,#fff0dc;color:#411e42;gap:1%}
@@ -883,7 +883,7 @@ html:has(dialog[open]) {overflow:hidden}
 #pan:focus-visible {outline-offset:-4px}
 #full-image {width:100%;height:100%;max-width:none;object-fit:contain;cursor:zoom-in}
 #pan.inspect {display:block;touch-action:auto}
-#pan.inspect #full-image {width:auto;height:auto;min-width:100%;cursor:zoom-out;margin-inline:auto}
+#pan.inspect #full-image {width:auto;height:auto;min-width:100%;max-width:225%;cursor:zoom-out;margin-inline:auto}
 #shots {display:flex;flex-direction:column;gap:10px;padding:14px;overflow:auto;overscroll-behavior:contain}
 #shots button {padding:6px;display:flex;align-items:center;gap:10px;text-align:left;font:670 14px/1.3 system-ui;min-height:78px;flex:none;background:var(--header);border-color:var(--rule)}
 #shots button img {width:56px;height:58px;object-fit:cover;object-position:top center;background:#fff;border-radius:4px;flex:none}
