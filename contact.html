@@ -18,7 +18,7 @@
 <link rel="icon" href="assets/dex.svg" type="image/svg+xml">
 <script src="theme.js"></script>
 <link rel="stylesheet" href="theme.css">
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css?v=8">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -36,7 +36,7 @@
  <path fill="#4c3537" d="M33 22h2v2h2v2h-2v2h-2v-2h-2v-2h2z"/><path fill="#ffbd88" d="M27 24h3v2h-3z"/>
 </svg><span>Project Dex</span></a>
   <button type="button" hidden class="menu-switch" aria-expanded="false" aria-controls="primary-navigation">Menu <span aria-hidden="true" class="menu-symbol">+</span></button>
-  <nav id="primary-navigation" aria-label="Main"><a href="index.html">Home</a><a href="projects.html">Projects</a><a href="research.html">Research</a><a href="contact.html" aria-current="page">Contact</a></nav>
+  <nav id="primary-navigation" aria-label="Main"><a href="index.html"><span aria-hidden="true" class="icon-well"><svg class="key-icon" aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" shape-rendering="crispEdges"><path fill="#242139" d="M1 5h3v2h2v2h2V6h2V3h4v3h2v3h2V7h2V5h3v8h-2v7H3v-7H1z"/><path fill="#39d5c9" d="M3 8h1v2h2v2h4V8h1V6h2v2h1v4h4v-2h2V8h1v4h-2v3H5v-3H3zM5 17h14v1H5z"/><path fill="#fcffdc" d="M11 10h2v3h-2z"/></svg></span>Home</a><a href="projects.html"><span aria-hidden="true" class="icon-well"><svg class="key-icon" aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" shape-rendering="crispEdges"><g class="star"><path fill="#2a2146" d="M7 4h4v4h2v2h4v5h-4v2h-2v5H7v-5H5v-2H1v-5h4V8h2z"/><path fill="#dc85ef" d="M9 7h1v3h1v2h4v1h-4v2h-1v4H8v-4H7v-2H3v-1h4v-2h1V7z"/></g><path fill="#d3469d" d="M18 1h2v3h3v2h-3v3h-2V6h-3V4h3zM18 16h2v2h2v2h-2v2h-2v-2h-2v-2h2z"/></svg></span>Projects</a><a href="research.html"><span aria-hidden="true" class="icon-well"><svg class="key-icon" aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" shape-rendering="crispEdges"><g class="gem"><path fill="#302042" d="M10 1h4v3h2v3h3v2h3v5h-3v2h-3v3h-2v3h-4v-3H8v-3H5v-2H2V9h3V7h3V4h2z"/><path fill="#ffbc2b" d="M11 4h2v3h2v2h3v2h2v1h-2v2h-3v2h-2v3h-2v-3H9v-2H6v-2H4v-1h2V9h3V7h2z"/><path fill="#fff4ac" d="M11 4h2v7H5V9h4V7h2zM13 12h4v2h-2v2h-2z"/></g></svg></span>Research</a><a href="contact.html" aria-current="page"><span aria-hidden="true" class="icon-well"><svg class="key-icon" aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" shape-rendering="crispEdges"><path fill="#372344" d="M1 7h4V5h3V3h8v2h3v2h4v14H1z"/><g class="flap"><path fill="#372344" d="M5 4h14v12H5z"/><path fill="#fff5ec" d="M7 6h10v9H7z"/><path fill="#f45083" d="M9 7h2v1h2V7h2v3h-2v2h-2v-2H9z"/></g><path fill="#ff92b0" d="M3 9h2v2h3v2h2v2h4v-2h2v-2h3V9h2v10H3z"/><path fill="#ba4265" d="M3 17h2v-2h3v-2h2v3H7v2H5v1H3zM14 13h2v2h3v2h2v2h-2v-1h-2v-2h-3z"/></svg></span>Contact</a></nav>
   <label class="theme-switch" hidden title="Dark mode">
     <input id="dark-mode" type="checkbox" role="switch" aria-label="Dark mode">
     <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="currentColor">
@@ -52,8 +52,81 @@
   <p>Message me on LinkedIn about a project, my research or a software development opportunity.</p>
   <div class="links"><a href="https://www.linkedin.com/in/rupayonhaldar/" class="primary">LinkedIn <span aria-hidden="true">↗</span></a><a href="https://github.com/rupayon123">GitHub <span aria-hidden="true">↗</span></a></div>
  </div>
- <figure class="console"><div class="lamps" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><span></span></div><div class="screen"><canvas id="workbench" width="260" height="148" role="img" aria-label="A pixel art workbench with a rover and signal monitor overlooking the Toronto skyline."></canvas>
-    <noscript><style>#workbench{display:none}</style><img class="still" width="260" height="148" src="assets/desk.png" alt="A pixel-art workbench with a signal monitor and small rover."></noscript></div><figcaption><a class="readout" href="index.html">Back to the workbench →</a></figcaption></figure>
+ <figure class="console mail-console">
+  <div class="lamps">
+   <i></i><i></i><i></i><i></i><span></span>
+   <a class="mail-home" href="index.html" aria-label="Back to the workbench" title="Back to the workbench">
+    <svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" shape-rendering="crispEdges">
+     <path fill="currentColor" d="M10 2h4v2h2v2h2v2h2v2h2v4h-3v8h-5v-7h-4v7H5v-8H2v-4h2V8h2V6h2V4h2z"/>
+    </svg>
+   </a>
+  </div>
+  <a class="mail-link" href="https://www.linkedin.com/in/rupayonhaldar/">
+   <span class="screen">
+    <svg class="mail-sky" viewBox="0 0 180 100" preserveAspectRatio="xMidYMid slice" shape-rendering="crispEdges" aria-hidden="true" focusable="false">
+     <defs>
+      <path id="mail-star" d="M-1-4h2v3h3v2H1v3h-2V1h-3v-2h3z"/>
+      <pattern id="mail-windows" width="8" height="9" patternUnits="userSpaceOnUse">
+       <path fill="#9586d5" d="M1 0h1v2H1zM5 6h2v1H5z"/>
+       <path fill="#ffc48e" d="M4 0h2v2H4zM1 4h1v1H1z"/>
+      </pattern>
+      <g id="mail-wing" stroke="#292143" stroke-width="2" stroke-linejoin="miter">
+       <path fill="#d9d8fa" d="M63 51h-9v-3h-8v-4h-7v-4h-5v8h3v4h4v3h-3v5h4v3h6v4h4v3h10z"/>
+       <path fill="#fffdf1" stroke="none" d="M61 53h-9v-3h-8v-4h-7v-4h-2v5h3v4h5v3h5v2h7v2H43v1h2v2h6v3h5v2h5z"/>
+       <path fill="#8585c0" stroke="none" d="M42 54h4v2h8v2h-8v-1h-4zM48 62h8v2h-8z"/>
+      </g>
+     </defs>
+     <!-- Bands of dusk over the Toronto waterfront. -->
+     <path fill="#414379" d="M0 0h180v100H0z"/>
+     <path fill="#5d579a" d="M0 9h180v68H0z"/>
+     <path fill="#8467ae" d="M0 22h180v55H0z"/>
+     <path fill="#bb78ac" d="M0 33h180v44H0z"/>
+     <path fill="#e88f9b" d="M0 43h180v34H0z"/>
+     <path fill="#ffb68d" d="M0 54h180v23H0z"/>
+     <path fill="#ffdb96" d="M0 65h180v12H0z"/>
+     <path fill="#ffefb6" d="M145 42h10v2h4v3h3v5h2v8h-2v4h-3v4h-18v-3h-3v-5h-2v-8h2v-5h3v-3h4z"/>
+     <path fill="#f5b1b3" d="M0 28h8v-2h9v-2h13v2h3v2h9v2H0zM116 34h14v-2h12v-2h18v-3h9v3h11v5h-64z"/>
+     <path fill="#ffe2c6" d="M4 31h18v1H4zM34 36h16v1H34zM118 37h14v1h-14zM147 37h23v1h-23zM0 47h15v-2h7v4H0zM151 52h29v2h-29zM129 59h31v1h-31z"/>
+     <path fill="#fff6cd" d="M7 8h2v2H7zM32 16h1v1h-1zM56 6h2v1h-2zM106 10h1v1h-1zM145 15h2v2h-2zM159 6h1v1h-1zM167 22h1v1h-1z"/>
+     <!-- Skyline and the tower's illuminated observation deck. -->
+     <path fill="#8e6691" d="M0 59h16v6h9V51h6v9h11v-4h6v-6h7v14h86v-4h6v4h4v-8h6v7h7V50h9v10h7v18H0z"/>
+     <path fill="#483867" d="M16 70v-7h2V43h-3v-2h-2v-4h3v-2h3V20h1v-7h1v7h1v15h3v2h3v4h-2v2h-3v20h2v7z"/>
+     <path fill="#fe9492" d="M20 13h1v4h-1zM15 38h11v2H15zM19 43h1v19h-1z"/>
+     <g fill="#3c345e"><path id="mail-city" d="M0 49h8v11h6v9h10v-4h6v-7h8v11h9v-4h6v7h79v-9h8v6h4v-4h9v2h6v-9h4v-4h5v11h4V47h8v32H0z"/></g>
+     <use href="#mail-city" fill="url(#mail-windows)"/>
+     <path fill="#332c57" d="M0 74h180v5H0z"/>
+     <path fill="#6f62a0" d="M0 79h180v21H0z"/>
+     <path fill="#4a477d" d="M0 82h36v1H0zM10 86h49v2H10zM0 91h180v9H0zM121 85h59v2h-59zM149 80h31v2h-31z"/>
+     <path fill="#ffb997" d="M15 81h14v1H15zM18 85h6v1h-6zM27 90h9v1h-9zM132 81h22v1h-22zM140 84h19v1h-19zM147 87h6v1h-6zM135 90h22v1h-22zM145 94h14v1h-14z"/>
+     <path fill="#29294d" d="M0 76h5v3h4v5h7v4h7v4h15v3h15v3h74v-2h17v-2h19v-4h6v-7h6v-4h5v21H0z"/>
+     <path fill="#342d5e" opacity=".7" d="M64 89h52v1h7v2h-7v1H64v-1h-7v-2h7z"/>
+     <!-- Wings, flap, letter, then the front folds. -->
+     <g class="mail-parcel">
+      <use href="#mail-wing"/><use href="#mail-wing" transform="translate(180 0) scale(-1 1)"/>
+      <path fill="#28223e" d="M56 43h4v-3h5v-4h5v-4h6v-4h6v-4h5v-3h6v3h5v4h6v4h6v4h5v4h5v3h4v37h-3v3H59v-3h-3z"/>
+      <path fill="#cc6b40" d="M59 45h3v-3h6v-4h6v-4h32v4h6v4h6v3h3v30H59z"/>
+      <g class="mail-letter">
+       <path fill="#31233d" d="M65 17h3v-3h44v3h3v50H65z"/>
+       <path fill="#fff5da" d="M68 19h2v-2h40v2h2v48H68z"/>
+       <path fill="#fffdf1" d="M68 19h42v4H68zM68 23h3v31h-3z"/>
+       <path fill="#e5c5a6" d="M109 20h3v36h-3zM74 47h32v2H74zM78 52h24v2H78z"/>
+       <path fill="#5f2c45" d="M79 27h3v-3h6v3h4v-3h6v3h3v7h-3v3h-3v3h-3v3h-4v-3h-3v-3h-3v-3h-3z"/>
+       <path fill="#ed3a52" d="M81 29h3v-3h3v3h6v-3h3v3h3v4h-3v3h-3v2h-2v3h-2v-3h-2v-2h-3v-3h-3z"/>
+       <path fill="#ffafb0" d="M83 29h3v2h-3z"/>
+      </g>
+      <path fill="#783c44" d="M58 44h5v3h5v3h5v3h5v3h5v3h14v-3h5v-3h5v-3h5v-3h5v-3h5v34H58z"/>
+      <path fill="#ffcc61" d="M59 47h3v3h5v3h5v3h5v3h5v3h16v-3h5v-3h5v-3h5v-3h5v-3h3v31H59z"/>
+      <path fill="#e18a40" d="M59 75h4v-3h5v-3h5v-3h5v-3h5v-3h14v3h5v3h5v3h5v3h5v3h4v3h-2v2H61v-2h-2z"/>
+      <path fill="#ffdf79" d="M62 76h5v-3h5v-3h5v-3h5v-3h5v-2h6v2h5v3h5v3h5v3h5v3h5v1H62z"/>
+      <path fill="#fff7b9" d="M61 51h2v16h-2zM79 68h5v-2h-5zM84 65h12v-2H84zM74 71h5v-2h-5z"/>
+     </g>
+     <g class="mail-glint" fill="#fff9cd"><use href="#mail-star" x="46" y="20"/><use href="#mail-star" x="134" y="68"/></g>
+     <g class="mail-glint mail-glint-alt" fill="#ffeb78"><use href="#mail-star" x="129" y="18"/><use href="#mail-star" x="44" y="77"/></g>
+    </svg>
+   </span>
+   <span class="readout">Connect on LinkedIn <span aria-hidden="true">↗</span></span>
+  </a>
+ </figure>
 </section>
 </main>
 <footer><div class="page">
@@ -61,6 +134,5 @@
   <span>Built by Rupayon Haldar · <a href="https://github.com/rupayon123/project-dex">Site source</a></span>
   <div><a href="https://github.com/rupayon123">GitHub <span aria-hidden="true">↗</span></a><a href="https://www.linkedin.com/in/rupayonhaldar/">LinkedIn <span aria-hidden="true">↗</span></a></div>
 </div></footer>
-<script src="desk.js"></script>
 <script src="navigation.js"></script>
 </body></html>

@@ -8,12 +8,12 @@ The top LCD shows the current entry. Press the screen or the gold forward key to
 
 Press a project screen to open the image viewer. Select a thumbnail, swipe or use the arrow keys to change pictures. Select Zoom in to inspect a detail and Fit image to restore the overview. Escape closes the viewer or returns from a desktop entry to the workbench.
 
-Select a team slot to cycle through its stages. The final slot cycles through shiny Metagross, shiny Beldum and shiny Metang. Piplup, [Ditto](https://pokemondb.net/sprites/ditto) and Pikachu stay in place and light up blue, purple and pink. An open ring travels from the center of each button to its edges. Piplup trails bubbles, Pikachu trails blossoms and Ditto mixes both. Reduced motion uses matching stills and disables the effects.
+Select a team slot to cycle through its stages. The final slot cycles through shiny Metagross, shiny Beldum and shiny Metang. Piplup, [Ditto](https://pokemondb.net/sprites/ditto) and Pikachu stay in place and light up blue, purple and pink. Each stage has a themed selection effect. Piplup trails bubbles, Pikachu combines pink cherry blossoms with sparks and Ditto mixes bubbles with purple flowers. Reduced motion uses matching stills and disables the effects.
 
 ## Projects and images
 
 1. [GTA Free STEM](https://gta-free-stem.pages.dev/) combines the web directory, native [iOS](https://github.com/rupayon123/gta-free-stem-ios) and [Android](https://github.com/rupayon123/gta-free-stem-android) apps. The gallery distinguishes the local React redesign from the public website and simulator and emulator captures.
-2. [MealMirror](https://github.com/rupayon123/MealMirror) includes tablet prototype views and an iPhone simulator walkthrough. All label exercises use fictional practice data.
+2. [MealMirror](https://github.com/rupayon123/MealMirror) is my planned submission for [Apple’s Swift Student Challenge](https://developer.apple.com/swift-student-challenge/) in February 2027. The gallery includes tablet prototype views and an iPhone simulator walkthrough. All label exercises use fictional practice data.
 3. [PipHackLup](https://piphacklup.vercel.app/) includes the local demo of its new website, mentor queue and team browser.
 4. [Arduino Blocks Lab](https://rupayon123.github.io/arduino-blocks-lab/) shows the local Blink debugger, simulator and generated C++.
 5. [WeekZer0](https://rupayon123.github.io/weekzer0/) presents the York and Lassonde preview with fictional events. The public demo uses Northfield.

@@ -32,8 +32,6 @@ header .page {gap:clamp(20px,3vw,48px);min-height:82px}
 .brand {gap:10px;font:400 36px/.9 var(--pixel);text-decoration:none;white-space:nowrap;margin-right:auto}
 nav {gap:clamp(20px,3vw,42px)}
 nav a,footer .page>div a {font-size:16px;text-decoration:none;display:flex;min-height:44px;align-items:center;gap:5px}
-nav a[aria-current] {color:var(--cue,var(--accent));position:relative}
-nav a[aria-current]::after {content:"";height:4px;background:currentColor;position:absolute;bottom:0;inset-inline:0}
 .theme-switch,.menu-switch,.links a,.button {
   display:inline-flex;align-items:center;justify-content:center;gap:12px;
   min-height:44px;padding:0 16px;border:2px solid var(--rim);border-radius:8px;
@@ -310,8 +308,8 @@ footer .page>div {margin-left:auto;gap:24px}
 html:has(dialog[open]) {overflow:hidden}
 #viewer::backdrop {background:#101326db}
 @media(prefers-reduced-motion:no-preference){
-  .scene:not(.bench,.week)>:first-child {animation:reveal .22s ease-out}
-  @keyframes reveal {from {opacity:.3;transform:translateY(5px)}}
+  .scene:not(.bench) {animation:reveal .26s ease-out}
+  @keyframes reveal {from {opacity:.72}}
 }
 @media(max-width:1100px){
   .journey .links {gap:10px}
@@ -457,10 +455,14 @@ html:has(dialog[open]) {overflow:hidden}
 /* Wide screens have two distinct views. Without JS the full index remains. */
 .wide {--copy:minmax(0,.91fr);--device:minmax(0,1.09fr);grid-template-columns:var(--copy) var(--device);width:100%;overflow-anchor:none}
 .wide.reading {grid-template-columns:var(--device) var(--copy)}
-.wide:not(.reading) .feed,.wide.reading :is(.intro,.profile-team),.wide .entry:not(.is-current),.wide .serial {display:none}
+.wide:not(.reading) .feed,.wide.reading :is(.intro,.profile-team),.wide .serial {display:none}
 .wide .profile-team {grid-row:2}
 .wide.reading .rig {grid-area:1/1}
-.wide .feed {grid-area:1/2;align-self:stretch;padding:0;min-width:0;display:flex;flex-direction:column}
+/* Stacking the sheets reserves the largest natural size without hard-coding heights. */
+.wide .feed {grid-area:1/2;align-self:stretch;padding:0;min-width:0;display:grid;grid-template-columns:minmax(0,1fr)}
+.wide .feed .entry {grid-area:1/1;min-width:0}
+.wide .feed .entry:not(.is-current) {visibility:hidden;pointer-events:none}
+.wide .feed .entry.is-current {z-index:1}
 .wide .feed .section {position:absolute;width:1px;height:1px;clip-path:inset(50%);overflow:hidden}
 .wide .feed .section a {display:none}
 .wide .entry {
@@ -574,9 +576,10 @@ html:has(dialog[open]) {overflow:hidden}
   --from:to right;--stripes:0deg;
   position:absolute;pointer-events:none;z-index:4;transform-origin:0 50%;
   clip-path:polygon(0 50%,100% 0,100% 100%);
+  mask-image:linear-gradient(var(--from),#000 0 68%,transparent 100%);
   background:
-    repeating-linear-gradient(var(--stripes),#fff8 0 2px,transparent 2px 7px),
-    linear-gradient(var(--from),#fff 1%,var(--light) 20%,#9ffbf6ab 87%,#fff);
+    repeating-linear-gradient(var(--stripes),#fff6 0 1px,transparent 1px 5px),
+    linear-gradient(var(--from),#fff 0%,var(--light) 24%,color-mix(in srgb,var(--light),transparent 50%) 94%,#fff);
 }
 .journey:not(.wide) .projection {
   --from:to bottom;--stripes:90deg;
@@ -584,7 +587,7 @@ html:has(dialog[open]) {overflow:hidden}
 }
 .projection::before {
   content:'';position:absolute;inset:0;
-  background:linear-gradient(var(--from),#fff 0 10%,transparent 30% 40%,#fffb 48% 49%,transparent 51% 76%,#fffb 78% 79%,transparent 79%);
+  background:linear-gradient(var(--from),#fff,transparent 35%,#fff5 54%,transparent 76%);
 }
 .scene,.capture {container-type:inline-size}
 .screen-hit {position:absolute;inset:0;width:100%;height:100%;border:0;padding:0;cursor:zoom-in;z-index:1;border-radius:2px}
@@ -605,7 +608,15 @@ html:has(dialog[open]) {overflow:hidden}
 .rail a {position:relative}
 .rail a::before {box-sizing:border-box}
 .rail a[aria-current=step]::before {background:white;box-shadow:inset 0 -3px #ffca38,0 0 0 1px #24223a}
-.rail a.start[aria-current]::before {height:10px}
+.rail .start svg {position:absolute;width:15px;height:15px}
+.rail .start::before,.rail .start.past::before {
+  width:100%;height:19px;border-radius:5px;background:#ffe7ad;box-shadow:inset 0 2px #fff9;
+}
+.rail .start[aria-current]::before {height:21px;background:#ffedb7;box-shadow:0 0 9px #ffe275,inset 0 2px white}
+@media(max-width:800px) {
+  .rail .start::before,.rail .start.past::before {height:16px}
+  .rail .start svg {width:13px;height:13px}
+}
 .rail a:is(.mark-stem,.mark-meal,.mark-research)::before {
   height:18px;
   background:linear-gradient(112deg,transparent 31%,var(--glint) 48%,transparent 62%) 110% 0/260% 100%,var(--band);
@@ -645,17 +656,9 @@ html:has(dialog[open]) {overflow:hidden}
   background:linear-gradient(115deg,transparent 39%,#ffffff26 49%,transparent 57%) 120% 0/260% 100%;
   pointer-events:none;
 }
-:root[data-theme=dark] nav a[aria-current] {color:var(--shine,var(--accent))}
-body:has([data-entry=stem]) nav a[aria-current] {--cue:#096b70;--shine:#69dfdd}
-body:has([data-entry=meal]) nav a[aria-current] {--cue:#99449b;--shine:#ffacf5}
-body:has([data-entry=research]) nav a[aria-current] {--cue:#8d5a1f;--shine:#ffce3b}
-body:has(.journey:is([data-entry=stem],[data-entry=meal],[data-entry=research])) nav a[aria-current]::after {
-  background:linear-gradient(112deg,var(--cue) 26%,var(--shine) 50%,var(--cue) 74%) 100% 0/230% 100%;
-}
 @media(prefers-reduced-motion:no-preference) {
   .rail :is(.mark-stem,.mark-meal,.mark-research)::before,
-  :is([data-entry=stem],[data-entry=meal],[data-entry=research]) .deck-action::before,
-  body:has(.journey:is([data-entry=stem],[data-entry=meal],[data-entry=research])) nav a[aria-current]::after {
+  :is([data-entry=stem],[data-entry=meal],[data-entry=research]) .deck-action::before {
     animation:foil-pass 3.6s ease-in-out infinite;
   }
   .rail .mark-stem::after {animation:ace-crown 3.6s ease-in-out infinite}
@@ -802,7 +805,7 @@ body:has(.journey:is([data-entry=stem],[data-entry=meal],[data-entry=research]))
 .slot:hover .slot-label,.slot:focus-visible .slot-label,.slot.chosen .slot-label {opacity:1}
 .slot:focus-visible {outline:3px solid #ffda62;outline-offset:2px}
 .slot.chosen {z-index:1}
-.slot-burst {position:absolute;inset:0;width:100%;height:100%;image-rendering:auto;pointer-events:none;z-index:2}
+.slot-burst {position:absolute;inset:-18px;width:calc(100% + 36px);height:calc(100% + 36px);max-width:none;image-rendering:auto;pointer-events:none;z-index:2}
 @media(prefers-reduced-motion:reduce) {
   .slot img {max-width:none;flex:none;width:calc(84% * 96 / var(--frame-w));height:calc(76% * 96 / var(--frame-h))}
   .wip picture img {transform:scale(1.22)}
@@ -810,7 +813,7 @@ body:has(.journey:is([data-entry=stem],[data-entry=meal],[data-entry=research]))
 }
 @media(prefers-reduced-motion:no-preference){
   .home-key:hover {animation:glow 2.6s ease-in-out infinite}
-  :is(.entry,.listing).meal .entry-band::after {animation:shine 4s ease-in-out infinite}
+  :is(.entry.is-current,.listing).meal .entry-band::after {animation:shine 4s ease-in-out infinite}
   @keyframes glow {50% {box-shadow:0 0 16px 4px #ffe664,0 0 3px 1px #fff9c9}}
   @keyframes shine {0%,15%{background-position:120% 0}60%,100%{background-position:-20% 0}}
 }
@@ -856,7 +859,7 @@ body:has(.journey:is([data-entry=stem],[data-entry=meal],[data-entry=research]))
   background-image:radial-gradient(ellipse 33% 6% at 50% 84%,#282d463d 98%,transparent),
     radial-gradient(ellipse at 50% 60%,#ffffff97,transparent 70%),
     linear-gradient(120deg,var(--left,transparent),transparent 48%,var(--right,transparent));
-  box-shadow:inset 0 4px #20244526,inset 0 0 0 2px var(--badge);
+  box-shadow:inset 0 4px #20244526;
 }
 .slot.ditto {--left:#95d7ff;--right:#ffbede}
 .slot.chosen:is(.piplup,.pikachu,.ditto) .slot-label {background:var(--badge);color:white}
@@ -918,4 +921,124 @@ body:has(.journey:is([data-entry=stem],[data-entry=meal],[data-entry=research]))
  .viewerhead h2 {font-size:26px}
  #page-no {display:inline;margin-right:6px}
  .caption {font-size:13px}
+}
+
+/* The site links share the case, colors and markings of the entry keys. */
+header .page {gap:clamp(14px,2vw,30px)}
+header nav {gap:clamp(8px,1.15vw,16px)}
+nav a {
+  position:relative;justify-content:center;flex:none;gap:8px;isolation:isolate;overflow:hidden;
+  padding:0 clamp(11px,1.25vw,19px);line-height:1;
+  border:2px solid var(--rim);border-radius:9px;color:var(--ink);background:var(--header);
+  box-shadow:inset 0 -4px var(--sheet),0 3px var(--shadow);
+}
+nav a[href="index.html"] {--key:#96f1e6;--base:#46c6c4}
+nav a[href="projects.html"] {--key:#eacfff;--base:#c291ee}
+nav a[href="research.html"] {--key:#ffe287;--base:#f3b539}
+nav a[href="contact.html"] {--key:#ffcfdf;--base:#ff94b1}
+nav a:is(:hover,:focus-visible,[aria-current]) {
+  color:#242139;border-color:#25223b;background:var(--key);
+  box-shadow:inset 0 3px #fff8,inset 0 -4px var(--base),0 3px var(--shadow);
+}
+nav a:active {transform:translateY(2px);box-shadow:inset 0 2px var(--base),0 1px var(--shadow)}
+nav a::after {
+  content:'';z-index:-1;position:absolute;inset:0;pointer-events:none;
+  background:linear-gradient(112deg,transparent 39%,#ffffff5e 45% 49%,transparent 50% 51%,#ffffff38 52% 54%,transparent 55%) 110% 0/270% 100%;
+}
+nav .key-icon {width:23px;height:23px;flex:none;overflow:visible}
+@media(prefers-reduced-motion:no-preference) {
+  nav a:is([aria-current],:hover,:focus-visible)::after {animation:foil-pass 3.6s ease-in-out infinite}
+  nav a[href="index.html"] svg {animation:ace-crown 3.6s ease-in-out infinite}
+  nav a[href="projects.html"] .star {transform-origin:9px 13px;animation:shiny-twirl 3.6s ease-in-out infinite}
+  nav a[href="research.html"] .gem {transform-origin:center;animation:gem-light 3.6s ease-in-out infinite}
+  nav a[href="contact.html"] .flap {animation:letter-lift 3.6s ease-in-out infinite}
+  @keyframes gem-light {50% {transform:scale(1.1);filter:drop-shadow(0 0 3px #ffba28)}}
+  @keyframes letter-lift {22%,72% {transform:translateY(0)} 42%,54% {transform:translateY(-3px)}}
+}
+@media(min-width:751px) and (max-width:960px) {
+ header .page {gap:11px}
+ header .brand {font-size:29px;gap:6px}
+ header .dex-mark {width:33px}
+ header nav {gap:7px}
+ nav a {font-size:14px;gap:5px;padding-inline:9px}
+ nav .key-icon {width:19px;height:19px}
+}
+@media(max-width:750px) {
+  header .page {gap:10px}
+  header nav {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px 12px;padding:13px 0 6px}
+  header nav a {padding-inline:5px;font-size:15px}
+  header nav .key-icon {width:20px;height:20px}
+}
+
+/* Contact · A winged letter over Toronto. */
+.mail-console .mail-home {
+  display:grid;place-items:center;flex:none;width:44px;height:44px;
+  border:3px solid var(--line);border-radius:11px;color:var(--line);
+  background:#ffdf65;box-shadow:inset 0 3px #fff7aa,inset 0 -4px #eca234,0 2px #942137;
+}
+.mail-console .mail-home:hover {background:#fff3ad}
+.mail-console .mail-home:active {transform:translateY(2px)}
+.mail-console .mail-link {display:block;text-decoration:none;border-radius:10px}
+.mail-console .screen {display:block}
+.mail-console .mail-sky {display:block;width:100%;height:100%}
+.mail-console .readout {
+  margin-top:clamp(16px,2vw,22px);padding:7px 14px;min-height:48px;
+  box-shadow:inset 0 3px #dcfff3,inset 0 -4px #81b3ad,0 3px #92233d;
+}
+.mail-console .readout span {font:800 22px/1 system-ui}
+.mail-console a:focus-visible {outline:3px solid #fff8d2;outline-offset:4px}
+.mail-console .mail-link:is(:hover,:focus-visible) .readout {background:#d6ffea;text-decoration:underline;text-underline-offset:3px}
+.mail-console .mail-link:active .readout {transform:translateY(2px)}
+@media(prefers-reduced-motion:no-preference) {
+  .mail-console .mail-parcel {animation:dex-mail-float 2.3s steps(4,end) 2}
+  .mail-console .mail-letter {transition:transform .24s steps(4,end)}
+  .mail-console .mail-link:is(:hover,:focus-visible) .mail-letter {transform:translateY(-5px)}
+  .mail-console .mail-glint {animation:dex-mail-glint 1.9s steps(5,end) 2}
+  .mail-console .mail-glint-alt {animation-delay:-.95s}
+  @keyframes dex-mail-float {50% {transform:translateY(-3px)}}
+  @keyframes dex-mail-glint {50% {transform:translateY(-4px);opacity:.25}}
+}
+
+/* A colored icon well and a moving reflection around each enamel key. */
+header nav a {
+  display:grid;grid-template-columns:41px auto;gap:11px;justify-content:normal;
+  padding:0 15px 0 0;align-items:center;
+}
+header nav a .icon-well {
+  display:grid;place-items:center;align-self:stretch;background:var(--key);
+  border-right:2px solid #282641;box-shadow:inset 0 -4px var(--base),inset 0 3px #ffffff91;
+}
+header nav a[aria-current] {color:white;background:#2b2945;box-shadow:inset 0 -4px #15182e,0 3px var(--shadow)}
+header nav a[aria-current]:hover {color:var(--key);background:#3a395b}
+header nav a[href="projects.html"] {--lag:-1.2s}
+header nav a[href="research.html"] {--lag:-2.4s}
+header nav a[href="contact.html"] {--lag:-3.6s}
+@media(prefers-reduced-motion:no-preference) {
+  @supports(offset-path:inset(1px round 7px)) {
+    header nav a::before {
+      content:'';pointer-events:none;position:absolute;top:0;left:0;
+      width:16px;height:2px;border-radius:50%;z-index:2;
+      background:var(--key);box-shadow:0 0 4px 1px var(--base),0 0 7px 1px var(--base);
+      offset-path:inset(1px round 7px);offset-anchor:center;
+      animation:key-reflection 4.8s linear var(--lag,0s) infinite;
+    }
+    @keyframes key-reflection {to {offset-distance:100%}}
+  }
+}
+@media(min-width:751px) and (max-width:960px) {
+  header nav a {grid-template-columns:32px auto;gap:6px;padding-right:9px}
+}
+@media(max-width:750px) {
+  header nav a {grid-template-columns:40px 1fr;gap:0;text-align:center;padding:0}
+}
+
+.challenge {
+  display:grid;gap:2px;align-self:start;border-left:3px solid #da7ccc;
+  margin:0 0 13px;padding:1px 0 1px 12px;
+  color:var(--ink);font:700 15px/1.3 system-ui,sans-serif;
+}
+.challenge span {font:600 13px/1.4 system-ui,sans-serif;color:var(--muted)}
+@media(max-width:920px) {
+  .challenge {font-size:14px;padding-left:9px}
+  .challenge span {font-size:12px}
 }

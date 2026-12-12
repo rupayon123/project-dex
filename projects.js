@@ -311,66 +311,76 @@ hint.addEventListener('click', event => {
   }
 });
 
-// Drive both the light and the unfolding sheet from the live LCD rectangle.
-// The light is attached to the rig so it travels with the sliding device.
+// The screen emits a short sweep of light. It stays attached to the console
+// while the console slides, and never intercepts input.
 let beam;
+let outgoing;
 function clearProjection() {
   reveal?.cancel();
+  outgoing?.cancel();
   beam?.remove();
   beam = null;
 }
-function project(entry, wide, delay = 0) {
-  clearProjection();
+function project(entry,wide,previous=null) {
   if (reduced.matches || !rig.animate) return;
+  const opening = wide && !previous;
+  const duration = opening ? 555 : wide ? 490 : 405;
+  const delay = opening ? 140 : 0;
   const device = rig.getBoundingClientRect();
-  const lcd = byId('project-display').getBoundingClientRect();
-  const x = lcd.left+lcd.width/2;
-  const y = lcd.top+lcd.height/2;
+  const screen = byId('project-display').getBoundingClientRect();
+  const x = screen.left+screen.width/2;
+  const y = screen.top+screen.height/2;
   const panel = entry.getBoundingClientRect();
   const dx = panel.left-x;
-  const dy = y-(panel.top+panel.height/2);
+  const dy = panel.top+panel.height/2-y;
   const light = document.createElement('div');
   light.className = 'projection';
   light.setAttribute('aria-hidden','true');
-  light.style.setProperty('--light', getComputedStyle(entry).getPropertyValue('--foil'));
-  const width = wide ? dx+6 : lcd.width;
-  const height = wide ? Math.min(panel.height*.94,lcd.height*1.7) : device.bottom-y+60;
+  light.style.setProperty('--light',getComputedStyle(entry).getPropertyValue('--foil'));
+  const height = wide ? Math.min(panel.height*.87,screen.height*1.55) : device.bottom-y+50;
   Object.assign(light.style, {
-    left:(wide ? x-device.left : lcd.left-device.left)+'px',
+    left:(wide ? x-device.left : screen.left-device.left)+'px',
     top:(wide ? y-device.top-height/2 : y-device.top)+'px',
-    width:width+'px',height:height+'px'
+    width:(wide ? dx+3 : screen.width)+'px',height:height+'px'
   });
   rig.append(light);
   beam = light;
-  const timing = {duration:wide ? 530 : 395,delay,fill:'backwards'};
+  const timing = {duration,delay,fill:'backwards'};
   const wave = light.animate([
-    {transform:'scale(.05)',opacity:0},
-    {transform:wide ? 'scale(.85,.18)' : 'scale(.18,.85)',opacity:1,offset:.21},
-    {transform:'scale(1)',opacity:.82,offset:.49},
-    {transform:wide ? 'scale(1,.18)' : 'scale(.18,1)',opacity:0}
-  ],timing);
+    {transform:wide ? 'scale(.04,.01)' : 'scale(.01,.04)',opacity:0,easing:'ease-out'},
+    {transform:'scale(1)',opacity:wide ? .67 : .44,offset:.43,easing:'ease-in-out'},
+    {transform:wide ? 'scale(1,.36)' : 'scale(.36,1)',opacity:0}
+  ],{...timing,fill:'both'});
   wave.onfinish = () => {
     light.remove();
     if (beam===light) beam = null;
   };
-  // Start with the left edge at the emitter. The light and the card travel
-  // together, with the layer remaining transparent to pointer input in flight.
-  const emerge = (offset,scale) => 'translate('+(-dx*offset)+'px,'+dy*offset+'px) scale('+scale+')';
+
+  // Carry the old sheet through the beginning of the handoff. Both sheets
+  // share a grid cell, so a taller description cannot shift the arrow keys.
+  if (previous) {
+    outgoing = previous.animate([
+      {opacity:1,transform:'none',visibility:'visible'},
+      {opacity:0,transform:'scale(.965)',visibility:'visible'}
+    ], {duration:215,easing:'ease-out'});
+  }
+  const origin = 'translate('+(-dx)+'px,'+(-dy)+'px) scale(.22)';
   const frames = wide ? [
-    {transform:emerge(1,.035),opacity:0,filter:'brightness(3)',pointerEvents:'none'},
-    {transform:emerge(.67,.32),opacity:1,filter:'brightness(1.85)',pointerEvents:'none',offset:.2},
-    {transform:emerge(.22,.78),opacity:1,filter:'brightness(1.09)',pointerEvents:'none',offset:.57},
-    {transform:'none',opacity:1,filter:'brightness(1)',pointerEvents:'auto'}
+    {transform:origin,opacity:0,pointerEvents:'none'},
+    {transform:'translate(0px,0px) scale(1)',opacity:1,pointerEvents:'none'}
   ] : [
-    {clipPath:'inset(0 0 93%)',opacity:.5},
-    {clipPath:'inset(-2%)',opacity:1}
+    {transform:'translateY(-25px) scale(.97)',opacity:.35},
+    {transform:'none',opacity:1}
   ];
-  reveal = entry.animate(frames,{...timing,
-    easing:wide ? 'cubic-bezier(.33,.05,.28,1)' : 'ease-out'});
+  // The mobile article itself is the scroll marker. Animate its contents
+  // so its measured position remains stable throughout the reveal.
+  const surface = wide ? entry : entry.querySelector('.entry-copy');
+  reveal = surface.animate(frames,{...timing,easing:'cubic-bezier(.25,.62,.24,1)'});
 }
 reduced.addEventListener('change', () => {
   clearProjection();
   slide?.cancel();
+  byId('current-title').getAnimations().forEach(a=>a.cancel());
 });
 
 function select(index) {
@@ -392,15 +402,18 @@ function select(index) {
   lcd.textContent = scenes[index].dataset.name;
   if (!reduced.matches && lcd.animate) {
     lcd.getAnimations().forEach(animation => animation.cancel());
-    lcd.animate([{transform:'translateY(90%)',opacity:.2},{transform:'none',opacity:1}],
-      {duration:240,easing:'steps(7,end)'});
+    lcd.animate([{transform:'translateY(30%)',opacity:.55},{transform:'none',opacity:1}],
+      {duration:220,easing:'ease-out'});
   }
   document.title = entryLayout.matches && index
     ? scenes[index].dataset.name + ' | Rupayon Haldar · Project Dex'
     : landingTitle;
   byId('current-number').textContent = String(index).padStart(2,'0');
   stage.dataset.entry = index ? entries[index-1].id : 'profile';
-  if (index && !entryLayout.matches) project(entries[index-1],false);
+  if (index && !entryLayout.matches) {
+    clearProjection();
+    project(entries[index-1],false);
+  }
   if (!index) clearProjection();
   updateHint();
 }
@@ -408,29 +421,36 @@ function select(index) {
 // Both positions use the same device. Measure the real locations so the slide
 // works at intermediate widths, in either direction, and after an interruption.
 function openEntry(index, animate) {
+  const previous = entries[active-1];
   const swap = (active === 0) !== (index === 0);
   const first = rig.getBoundingClientRect();
-  const fromCard = entries[active - 1]?.contains(document.activeElement);
+  const fromCard = previous?.contains(document.activeElement);
+  // On rapid presses pass the current motion to the new sheet, keeping
+  // its exact position and velocity. Never jump the console to its end.
+  const continuing = animate && index && !swap && reveal?.playState==='running';
   if (swap) slide?.cancel();
-  else if (slide?.playState === 'running') slide.finish();
-  clearProjection();
+  if (!continuing) clearProjection();
   select(index);
-  if (fromCard || (index === 0 && feed.contains(document.activeElement))) {
-    (entries[index - 1] || byId('profile')).focus({preventScroll:true});
+  if (fromCard || (!index && feed.contains(document.activeElement))) {
+    (entries[index-1] || byId('profile')).focus({preventScroll:true});
   }
   if (!animate || reduced.matches || !rig.animate) return;
-  // Measure the destination before the device starts moving, so the
-  // emerging entry follows its final position even on a narrow desktop.
-  if (index) project(entries[index-1],true,swap ? 170 : 0);
+  if (continuing) {
+    outgoing?.cancel();
+    reveal.effect.target = entries[index-1];
+    beam?.style.setProperty('--light',getComputedStyle(entries[index-1]).getPropertyValue('--foil'));
+    return;
+  }
+  if (index) project(entries[index-1],true,previous);
   if (swap) {
     const last = rig.getBoundingClientRect();
-    const delta = 'translate(' + (first.left - last.left) + 'px,' + (first.top - last.top) + 'px)';
-    slide = rig.animate([{transform:delta}, {transform:'none'}],
-      {duration:480, easing:'cubic-bezier(.22,.85,.28,1)'});
+    const delta = 'translate('+(first.left-last.left)+'px,'+(first.top-last.top)+'px)';
+    slide = rig.animate([{transform:delta},{transform:'none'}],
+      {duration:510,easing:'cubic-bezier(.22,.76,.23,1)'});
   }
   if (!index) {
     reveal = intro.animate([{opacity:0,transform:'translateX(24px)'},{opacity:1,transform:'none'}],
-      {duration:340,delay:145,fill:'backwards',easing:'ease-out'});
+      {duration:360,delay:135,fill:'backwards',easing:'ease-out'});
   }
 }
 
@@ -445,6 +465,11 @@ function follow() {
   const line = marker();
   const index = entries.findIndex(entry => entry.getBoundingClientRect().top > line);
   const next = index < 0 ? entries.length : index;
+  // Small reversals near a boundary should not toggle adjacent entries.
+  if (next!==active && Math.abs(next-active)===1) {
+    const boundary = entries[Math.min(next,active)].getBoundingClientRect().top;
+    if (Math.abs(boundary-line)<12) return;
+  }
   if (next !== active && rail[active]?.hash === location.hash) saveEntryAddress(next, false);
   select(next);
 }
@@ -471,7 +496,7 @@ function jump(index, focusEntry = false, record = true) {
   const fromHome = active === 0;
   if (entryLayout.matches) {
     if (index !== active) openEntry(index, record);
-    if (scrollY > 0) window.scrollTo({top:0, behavior:'instant'});
+    if ((fromHome || !index) && scrollY > 0) window.scrollTo({top:0, behavior:'instant'});
   } else showMobile(index);
   if (record) saveEntryAddress(index, fromHome && index);
   if (focusEntry) (entries[index - 1] || byId('profile')).focus({preventScroll:true});
@@ -486,10 +511,10 @@ for (const button of arrows.querySelectorAll('button')) {
 }
 // A wheel gesture on the desktop display advances one entry. Elsewhere the
 // page scrolls normally. Native touch scrolling drives the stacked layout.
-let wheelSum = 0, lastWheel = -Infinity, lockedUntil = 0;
+let wheelSum = 0, lastWheel = -Infinity, consumed = false;
 byId('main').addEventListener('wheel', event => {
   if (!entryLayout.matches || viewer.open || event.ctrlKey || event.metaKey ||
-      !event.target.closest('.rig, .entry.is-current') ||
+      (!event.target.closest('.rig, .feed') && !(consumed && performance.now()-lastWheel<155)) ||
       Math.abs(event.deltaX) > Math.abs(event.deltaY) || !event.deltaY) return;
   if (!event.cancelable) return;
   event.preventDefault();
@@ -497,12 +522,16 @@ byId('main').addEventListener('wheel', event => {
   const delta = event.deltaY * (event.deltaMode === 1 ? 16 : event.deltaMode === 2 ? innerHeight : 1);
   const gap = now - lastWheel;
   lastWheel = now;
-  if (gap > 160 || delta * wheelSum < 0) wheelSum = 0;
-  if (now < lockedUntil || (gap < 80 && now - lockedUntil < 250 && Math.abs(delta)<8)) return;
+  if (gap > 155) {
+    consumed = false;
+    wheelSum = 0;
+  }
+  if (consumed) return;
+  if (delta*wheelSum < 0) wheelSum = 0;
   wheelSum += delta;
   if (Math.abs(wheelSum) < 45) return;
   move(Math.sign(wheelSum));
-  lockedUntil = now + (reduced.matches ? 150 : 500);
+  consumed = true;
   wheelSum = 0;
 }, {passive:false});
 
