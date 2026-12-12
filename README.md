@@ -4,11 +4,11 @@
 
 ## Browse
 
-Press the screen or the gold forward key to see GTA Free STEM. The blue key goes back. Hover over or focus a bottom marker to preview the entry name. On desktop, scroll over the device or entry, use the arrows or select a marker. On phones, scroll down the page or swipe across the screen. Previous from the workbench opens the last entry. The arrows wrap between entries 01 and 06. The illuminated house returns to the workbench.
+The top LCD shows the current entry. Press the screen or the gold forward key to see GTA Free STEM. The blue key goes back. Hover over or focus a bottom marker to preview the entry name. On desktop, scroll over the device or entry, use the arrows or select a marker. On phones, scroll down the page or swipe across the screen. Previous from the workbench opens the last entry. The arrows wrap between entries 01 and 06. The illuminated house returns to the workbench.
 
 Press a project screen to open the image viewer. Select a thumbnail, swipe or use the arrow keys to change pictures. Select Zoom in to inspect a detail and Fit image to restore the overview. Escape closes the viewer or returns from a desktop entry to the workbench.
 
-Select a team slot to cycle through its stages. The final slot cycles through shiny Metagross, shiny Beldum and shiny Metang. Piplup and Pikachu stay in place. Each press triggers a pixel burst from the center of the control. Reduced motion uses matching stills and skips the burst and panel transitions.
+Select a team slot to cycle through its stages. The final slot cycles through shiny Metagross, shiny Beldum and shiny Metang. Piplup, [Ditto](https://pokemondb.net/sprites/ditto) and Pikachu stay in place and light up blue, purple and pink. Each press triggers a pixel burst from the center of the control. Reduced motion uses matching stills and skips the burst and panel transitions.
 
 ## Projects and images
 
@@ -27,6 +27,6 @@ Keep the entries in `index.html`, `projects.html` and the image catalog in `proj
 
 ## Credits
 
-[Pokémon Database](https://pokemondb.net/sprites) supplies the Black and White GIFs and still images for all 13 team stages and [Lickilicky](https://pokemondb.net/sprites/lickilicky). The final slot uses [shiny Metagross](https://img.pokemondb.net/sprites/black-white/anim/shiny/metagross.gif), [shiny Beldum](https://img.pokemondb.net/sprites/black-white/anim/shiny/beldum.gif) and [shiny Metang](https://img.pokemondb.net/sprites/black-white/anim/shiny/metang.gif). [Pikachu](https://img.pokemondb.net/sprites/black-white/anim/normal/pikachu-f.gif) uses the female Black and White sprite.
+[Pokémon Database](https://pokemondb.net/sprites) supplies the Black and White GIFs and still images for all 14 team stages and [Lickilicky](https://pokemondb.net/sprites/lickilicky). The final slot uses [shiny Metagross](https://img.pokemondb.net/sprites/black-white/anim/shiny/metagross.gif), [shiny Beldum](https://img.pokemondb.net/sprites/black-white/anim/shiny/beldum.gif) and [shiny Metang](https://img.pokemondb.net/sprites/black-white/anim/shiny/metang.gif). [Pikachu](https://img.pokemondb.net/sprites/black-white/anim/normal/pikachu-f.gif) uses the female Black and White sprite.
 
 Jersey 10 by the Soft Type Project Authors is bundled under the [SIL Open Font License](assets/type/OFL.txt). Pokémon and the sprites belong to their respective owners. This independent portfolio has no affiliation with Pokémon.

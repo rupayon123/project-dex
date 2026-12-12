@@ -18,7 +18,7 @@
 <link rel="icon" href="assets/dex.svg" type="image/svg+xml">
 <script src="theme.js"></script>
 <link rel="stylesheet" href="theme.css">
-<link rel="stylesheet" href="style.css?v=5">
+<link rel="stylesheet" href="style.css?v=6">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -56,7 +56,7 @@
  <aside class="rig" aria-label="Project viewer">
  <figure class="console">
   <div class="lamps"><i></i><i></i><i></i><i></i>
-    <a id="screen-prompt" href="#stem" data-goto="1">Open project entries</a>
+    <div class="readout" aria-live="polite" aria-atomic="true"><div id="current-title">My workbench</div></div>
     <a class="home-key" href="#profile" data-goto="0" title="Back to profile" aria-label="Back to profile">
      <svg aria-hidden="true" viewBox="0 0 24 24" width="26" height="26" shape-rendering="crispEdges"><path fill="#25213b" d="M10 1h4v2h3v2h3v2h3v6h-2v9H3v-9H1V7h3V5h3V3h3Z"/><path fill="#ff515a" d="M10 3h4v2h3v2h3v2h1v2H3V9h1V7h3V5h3Z"/><path fill="#fff7dd" d="M5 13h14v7H5Z"/><path fill="#125477" d="M10 15h4v5h-4ZM7 15h2v2H7Zm8 0h2v2h-2Z"/><path fill="white" d="M11 5h2v2h2v2h-2v2h-2V9H9V7h2Z"/></svg>
     </a>
@@ -72,7 +72,10 @@
 <div class="scene research" data-name="Research &amp; Field Work" hidden><div class="archive"><span>York University</span><strong>SARIT</strong><b>2 abstracts · 5 field projects</b><em>Open field notes →</em></div><a class="screen-hit" href="research.html" aria-label="Open research and field work"></a></div>
   </div>
   <figcaption>
-   <div class="readout" aria-live="polite" aria-atomic="true"><span id="current-title">My workbench</span><span class="count"><b id="current-number">00</b>/06</span></div>
+   <a id="screen-prompt" class="deck-action" href="#stem" data-goto="1">
+     <svg aria-hidden="true" width="22" height="20" viewBox="0 0 22 20" fill="currentColor" shape-rendering="crispEdges"><path d="M1 1h17v2H3v12H1zM5 5h16v14H5zm2 2v10h12V7z" fill-rule="evenodd"/><path d="M11 9h2v2h2v2h-2v2h-2z"/></svg>
+     <span id="action-title">View entries</span><span class="count"><b id="current-number">00</b>/06</span>
+   </a>
    <span class="selectors" hidden>
       <button type="button" aria-label="Previous project" title="Previous project" aria-controls="project-display" data-step="-1"><svg aria-hidden="true" viewBox="0 0 16 16"><path d="M10 2h3v12h-3v-2H7v-2H4V6h3V4h3z"/></svg></button>
       <button type="button" aria-label="Next project" title="Next project" aria-controls="project-display" data-step="1"><svg aria-hidden="true" viewBox="0 0 16 16"><path d="M6 2H3v12h3v-2h3v-2h3V6H9V4H6z"/></svg></button>
@@ -116,6 +119,12 @@
       <picture>
         <source media="(prefers-reduced-motion: reduce)" srcset="assets/pokemon/piplup.png">
         <img src="assets/pokemon/piplup.gif" alt="Piplup" width="30" height="41" title="Piplup" decoding="async">
+      </picture>
+    </li>
+    <li>
+      <picture>
+        <source media="(prefers-reduced-motion: reduce)" srcset="assets/pokemon/ditto.png">
+        <img src="assets/pokemon/ditto.gif" alt="Ditto" width="47" height="32" title="Ditto" decoding="async">
       </picture>
     </li>
     <li>
@@ -242,7 +251,7 @@
   <button type="button" id="next-shot" aria-label="Next screenshot">→</button>
  </div>
 </dialog>
-<script src="projects.js?v=5"></script>
-<script src="team.js"></script>
+<script src="projects.js?v=6"></script>
+<script src="team.js?v=6"></script>
 <script src="navigation.js"></script>
 </body></html>

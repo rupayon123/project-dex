@@ -270,7 +270,7 @@ const preview = document.createElement('span');
 preview.className = 'rail-preview';
 preview.setAttribute('aria-hidden', 'true');
 preview.hidden = true;
-rig.querySelector('.readout').append(preview);
+hint.append(preview);
 rail.forEach((link,i) => {
   link.removeAttribute('title');
   const show = () => {
@@ -294,7 +294,7 @@ let reveal;
 function updateHint() {
   const current = catalog[active-1];
   const total = current?.images.length;
-  hint.textContent = !active ? 'Open project entries' : total ? 'View ' + total + ' screens' : 'Open field notes';
+  byId('action-title').textContent = !active ? 'View entries' : total ? 'View ' + total + ' screens' : 'Field notes';
   if (active) {
     hint.removeAttribute('data-goto');
     hint.href = total ? '#viewer' : 'research.html';
@@ -388,7 +388,13 @@ function select(index) {
     rail[i].classList.toggle('past', i < index);
     if (i) entries[i - 1].classList.toggle('is-current', i === index);
   });
-  byId('current-title').textContent = scenes[index].dataset.name;
+  const lcd = byId('current-title');
+  lcd.textContent = scenes[index].dataset.name;
+  if (!reduced.matches && lcd.animate) {
+    lcd.getAnimations().forEach(animation => animation.cancel());
+    lcd.animate([{transform:'translateY(90%)',opacity:.2},{transform:'none',opacity:1}],
+      {duration:240,easing:'steps(7,end)'});
+  }
   document.title = entryLayout.matches && index
     ? scenes[index].dataset.name + ' | Rupayon Haldar · Project Dex'
     : landingTitle;
