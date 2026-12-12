@@ -674,7 +674,7 @@ html:has(dialog[open]) {overflow:hidden}
 .wip span {background:#632d55;color:#ffedf3;font-size:2.6cqw;padding:.6cqw 2.4cqw;border-radius:1cqw}
 .wip strong {font:400 6.4cqw/1 var(--pixel)}
 .archive {gap:5%;background:radial-gradient(ellipse at 50% 120%,#855414,transparent 63%),radial-gradient(ellipse at 45% 40%,#373465,#161930 88%);color:#fff2b3}
-.archive strong {font:400 21cqw/.68 var(--pixel);letter-spacing:.045em;color:#ffe287;text-shadow:0 .7cqw #9d5d2c,0 0 4cqw #ffc43d62}
+.archive strong {font:400 14cqw/.88 var(--pixel);letter-spacing:.045em;color:#ffe287;text-shadow:0 .7cqw #9d5d2c,0 0 4cqw #ffc43d62}
 .archive strong::before,.archive strong::after {content:'✦';font:5cqw/1 var(--mono);vertical-align:middle;color:#fff1ad}
 .archive strong::before {margin-right:4cqw}
 .archive strong::after {margin-left:4cqw}
