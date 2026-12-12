@@ -461,7 +461,8 @@ html:has(dialog[open]) {overflow:hidden}
 .wide.reading .rig {grid-area:1/1}
 /* Stacking the sheets reserves the largest natural size without hard-coding heights. */
 .wide .feed {grid-area:1/2;align-self:stretch;padding:0;min-width:0;display:grid;grid-template-columns:minmax(0,1fr)}
-.wide .feed .entry {grid-area:1/1;min-width:0}
+/* A direct entry link opens the whole desktop viewer, including its header. */
+.wide .feed .entry {grid-area:1/1;min-width:0;scroll-margin-top:50vh}
 .wide .feed .entry:not(.is-current) {visibility:hidden;pointer-events:none}
 .wide .feed .entry.is-current {z-index:1}
 .wide .feed .section {position:absolute;width:1px;height:1px;clip-path:inset(50%);overflow:hidden}
