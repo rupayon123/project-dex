@@ -1,15 +1,72 @@
 (() => {
 const catalog = [
   {
+    "title": "GTA Free STEM",
+    "images": [
+      [
+        "web-local-redesign",
+        "Web redesign",
+        "Local preview of the new React homepage and illustrated topic picker."
+      ],
+      [
+        "ios-details",
+        "iOS · Activity",
+        "iPhone simulator · An event page with the time, age range and saved activity option."
+      ],
+      [
+        "android-opportunities",
+        "Android · Search",
+        "Searching for a library activity in the Android emulator."
+      ],
+      [
+        "web-live",
+        "Live website",
+        "The public GTA Free STEM directory with city and age filters."
+      ],
+      [
+        "ios-home",
+        "iOS · Topics",
+        "Native topic browsing in the iPhone simulator."
+      ],
+      [
+        "android-home",
+        "Android · Home",
+        "Native shortcuts and program listings in the Android emulator."
+      ]
+    ]
+  },
+  {
     "title": "MealMirror",
     "images": [
       [
-        "meal-light",
-        "MealMirror’s iPhone welcome screen in light mode."
+        "meal-prototype-markers",
+        "Mark foods",
+        "Tablet prototype · Point out individual foods in a practice breakfast."
       ],
       [
-        "meal-dark",
-        "MealMirror’s iPhone welcome screen in dark mode."
+        "meal-native-sample",
+        "Meal photo",
+        "iPhone simulator · Choose a practice meal photo."
+      ],
+      [
+        "meal-native-names",
+        "Review foods",
+        "iPhone simulator · Check and edit food names."
+      ],
+      [
+        "meal-native-source",
+        "Example label",
+        "iPhone simulator · Enter an amount from a fictional nutrition label."
+      ],
+      [
+        "meal-prototype-label",
+        "Label exercise",
+        "Tablet prototype · Practice reading a sample toast label."
+      ],
+      [
+        "meal-native-welcome",
+        "Welcome",
+        "iPhone simulator · Choose a photo or try a practice meal."
       ]
     ]
   },
@@ -17,12 +74,24 @@ const catalog = [
     "title": "PipHackLup",
     "images": [
       [
-        "bot-home",
-        "PipHackLup’s public site with its penguin mascot."
+        "pip-home",
+        "Home",
+        "Local preview of PipHackLup’s new bot website."
       ],
       [
-        "bot-dashboard",
-        "Organizer dashboard showing the public demo server."
+        "pip-queues",
+        "Mentor desk",
+        "A sample team requests a mentor in the local dashboard demo."
+      ],
+      [
+        "pip-accepted-dark",
+        "Handoff",
+        "A mentor accepts a request in the local demo’s dark theme."
+      ],
+      [
+        "pip-teams",
+        "Find a teammate",
+        "The local team browser suggests teammates who can fill an open spot."
       ]
     ]
   },
@@ -30,21 +99,24 @@ const catalog = [
     "title": "Arduino Blocks Lab",
     "images": [
       [
-        "arduino-test",
-        "The Arduino Blocks Lab simulator running Blink on its virtual Uno."
+        "lab-beacon",
+        "Blink debugger",
+        "Local preview of the timing challenge with an LED trace and the block editor."
       ],
       [
-        "arduino",
-        "The four blocks of the Blink sketch in Arduino Blocks Lab."
-      ]
-    ]
-  },
-  {
-    "title": "GTA Free STEM",
-    "images": [
+        "lab-virtual-uno",
+        "Virtual Uno",
+        "The simulator shows the LED on the virtual board."
+      ],
       [
-        "gta",
-        "The public GTA Free STEM homepage with city and age filters."
+        "lab-switch-off",
+        "Step through",
+        "The local debugger highlights the block that switches the LED off."
+      ],
+      [
+        "lab-sketch",
+        "Generated C++",
+        "The same sketch in the Arduino code view."
       ]
     ]
   },
@@ -52,73 +124,108 @@ const catalog = [
     "title": "WeekZer0",
     "images": [
       [
-        "week",
-        "WeekZer0’s public Northfield University orientation demo."
-      ]
-    ]
-  },
-  {
-    "title": "Lassonde Frosh",
-    "images": []
-  },
-  {
-    "title": "Job Assist",
-    "images": [
-      [
-        "jobs",
-        "The job tracker on the public Job Assist website."
+        "york-home-web",
+        "York homepage",
+        "Local WeekZer0 preview for Lassonde at York. The events are fictional."
       ],
       [
-        "jobs-extension",
-        "The Chrome job-saving extension page on Job Assist."
+        "york-home-phone",
+        "Phone layout",
+        "The York sample on a phone-sized browser."
+      ],
+      [
+        "york-schedule-phone",
+        "Event schedule",
+        "Sample events and day filters in the mobile web preview."
       ]
     ]
   },
   {
-    "title": "Schematics",
-    "images": [
-      [
-        "schematics-detail",
-        "The parts-list template in the Schematics repository."
-      ]
-    ]
+    "title": "Research & Field Work",
+    "images": []
   }
 ];
-const byId = name => document.getElementById(name);
+const byId = id => document.getElementById(id);
 const viewer = byId('viewer');
 const image = byId('full-image');
-let selected;
-let shot = 0;
+const pan = byId('pan');
+const strip = byId('shots');
+const magnify = byId('magnify');
+let selected, shot = 0, enlarged = false;
+const source = file => 'assets/projects/' + file + '.webp';
+
+function scaleImage(zoom) {
+  enlarged = zoom;
+  pan.classList.toggle('inspect',zoom);
+  magnify.setAttribute('aria-pressed',String(zoom));
+  magnify.textContent = zoom ? 'Fit image' : 'Zoom in';
+  pan.scrollTo(0,0);
+}
 function showShot(index) {
-  const { images, title } = selected;
+  const {images, title} = selected;
   shot = (index + images.length) % images.length;
-  const [file, description] = images[shot];
-  image.src = 'assets/projects/' + file + '.webp';
-  image.alt = description;
+  scaleImage(false);
+  const [file, label, caption] = images[shot];
+  image.alt = caption;
+  image.src = source(file);
   byId('viewer-title').textContent = title;
-  byId('shot-caption').textContent = description;
-  byId('page-no').textContent = (shot + 1) + ' / ' + images.length;
-  byId('pager').hidden = images.length < 2;
+  byId('shot-caption').textContent = caption;
+  byId('page-no').textContent = (shot+1) + ' / ' + images.length;
+  for (const button of strip.children) {
+    if (Number(button.dataset.shot)===shot) {
+      button.setAttribute('aria-current','true');
+      if (viewer.open) button.scrollIntoView({block:'nearest',inline:'nearest'});
+    } else button.removeAttribute('aria-current');
+  }
+}
+function openShots(opener) {
+  selected = catalog[Number(opener.dataset.zoom)-1];
+  strip.replaceChildren(...selected.images.map(([file,label], i) => {
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.dataset.shot = i;
+    button.setAttribute('aria-label', 'Show '+label);
+    const thumb = new Image();
+    thumb.alt = '';
+    thumb.src = source(file);
+    const name = document.createElement('span');
+    name.textContent = label;
+    button.append(thumb,name);
+    button.addEventListener('click',()=>showShot(i));
+    return button;
+  }));
+  opener.focus({preventScroll:true});
+  showShot(0);
+  viewer.showModal();
+  strip.scrollTo(0,0);
 }
 if (viewer.showModal) {
-  for (const button of document.querySelectorAll('[data-zoom]')) {
+  for (const button of document.querySelectorAll('button[data-zoom]')) {
     button.hidden = false;
-    button.addEventListener('click', () => {
-      selected = catalog[Number(button.dataset.zoom) - 1];
-      showShot(0);
-      button.focus({preventScroll:true});
-      viewer.showModal();
-    });
+    button.addEventListener('click', () => openShots(button));
   }
   byId('close-viewer').addEventListener('click', () => viewer.close());
   byId('back-shot').addEventListener('click', () => showShot(shot - 1));
   byId('next-shot').addEventListener('click', () => showShot(shot + 1));
+  magnify.addEventListener('click', () => scaleImage(!enlarged));
+  image.addEventListener('click', () => scaleImage(!enlarged));
   viewer.addEventListener('click', event => {
     if (event.target !== viewer) return;
     const r = viewer.getBoundingClientRect();
     if (event.clientX < r.left || event.clientX > r.right ||
         event.clientY < r.top || event.clientY > r.bottom) viewer.close();
   });
+  let finger;
+  pan.addEventListener('touchstart', e => {
+    finger = !enlarged && e.touches.length===1 ? e.touches[0] : null;
+  },{passive:true});
+  pan.addEventListener('touchend', e => {
+    if (!finger) return;
+    const dx=e.changedTouches[0].clientX-finger.clientX,dy=e.changedTouches[0].clientY-finger.clientY;
+    finger=null;
+    if (Math.abs(dx)>Math.max(45, Math.abs(dy)*1.5)) showShot(shot+(dx<0?1:-1));
+  },{passive:true});
+  pan.addEventListener('touchcancel', () => {finger = null;});
 }
 
 const rig = document.querySelector('.rig');
@@ -134,7 +241,8 @@ document.addEventListener('keydown', event => {
     }
     return;
   }
-  if (!rig || event.target.matches('input,textarea,select,[contenteditable]')) return;
+  if (!rig || event.target.matches('textarea,select,[contenteditable],input:not([type=checkbox])')) return;
+  if (event.target.closest('.profile-team') && !active) return;
   if (entryLayout.matches && active && event.key === 'Escape') {
     event.preventDefault();
     jump(0, true);
@@ -152,7 +260,7 @@ const feed = stage.querySelector('.feed');
 const entries = Array.from(feed.querySelectorAll('.entry'));
 const rail = Array.from(rig.querySelectorAll('.rail a'));
 const scenes = Array.from(rig.querySelectorAll('.scene'));
-const hint = byId('scroll-hint');
+const hint = byId('screen-prompt');
 const arrows = rig.querySelector('.selectors');
 const short = matchMedia('(max-height:490px)');
 arrows.hidden = false;
@@ -163,14 +271,24 @@ let slide;
 let reveal;
 
 function updateHint() {
-  const wide = entryLayout.matches;
-  const next = wide && active ? 0 : (active + 1) % rail.length;
-  hint.dataset.goto = String(next);
-  hint.href = rail[next].hash;
-  hint.firstElementChild.textContent = wide ? (active ? '←' : '→') : (next ? '↓' : '↑');
-  hint.lastChild.textContent = wide ? (active ? ' Back to profile' : ' Next project')
-    : !next ? ' Back to the top' : active ? ' Next project' : ' Scroll through projects';
+  const current = catalog[active-1];
+  const total = current?.images.length;
+  hint.textContent = !active ? 'Press screen to view entries' : total ? 'View ' + total + ' screens' : 'Open field notes';
+  if (active) {
+    hint.removeAttribute('data-goto');
+    hint.href = total ? '#viewer' : 'research.html';
+  } else {
+    hint.dataset.goto = '1';
+    hint.href = rail[1].hash;
+  }
 }
+hint.addEventListener('click', event => {
+  if (active && catalog[active-1].images.length && !event.metaKey && !event.ctrlKey) {
+    event.preventDefault();
+    const target = scenes[active].querySelector('[data-zoom]');
+    if (target) openShots(target);
+  }
+});
 
 function select(index) {
   if (active === index) return;
@@ -191,7 +309,13 @@ function select(index) {
     ? scenes[index].dataset.name + ' | Rupayon Haldar · Project Dex'
     : landingTitle;
   byId('current-number').textContent = String(index).padStart(2,'0');
-  byId('next-entry').firstChild.nodeValue = index === entries.length ? 'Profile ' : 'Next project ';
+  stage.dataset.entry = index ? entries[index-1].id : 'profile';
+  if (index && !entryLayout.matches && !reduced.matches && rig.animate) {
+    const panel = entries[index-1].querySelector('.entry-copy');
+    panel.getAnimations().forEach(a => a.cancel());
+    panel.animate([{transform:'translateY(-24px)',opacity:0.15},{transform:'none',opacity:1}],
+      {duration:280,easing:'ease-out'});
+  }
   updateHint();
 }
 
@@ -214,10 +338,13 @@ function openEntry(index, animate) {
     slide = rig.animate([{transform:delta}, {transform:'none'}],
       {duration:480, easing:'cubic-bezier(.22,.85,.28,1)'});
   }
-  const target = index ? (swap ? feed : entries[index - 1]) : intro;
-  const origin = index ? (swap ? '32px' : '8px') : '-28px';
-  reveal = target.animate([{opacity:0, transform:'translateX(' + origin + ')'}, {opacity:1, transform:'none'}],
-    {duration:swap ? 320 : 170, delay:swap ? 165 : 0, fill:'backwards', easing:'ease-out'});
+  const target = index ? entries[index-1] : intro;
+  const frames = index ? [
+    {opacity:0, transform:'translateX(-64%) scale(.66,.22)', clipPath:'inset(0 0 0 65%)'},
+    {opacity:1, transform:'translateX(-16%) scale(.94,.96)', clipPath:'inset(0 0 0 14%)', offset:.58},
+    {opacity:1, transform:'none', clipPath:'inset(-15%)'}
+  ] : [{opacity:0,transform:'translateX(24px)'},{opacity:1,transform:'none'}];
+  reveal = target.animate(frames,{duration:swap?410:340,delay:swap?195:0,fill:'backwards',easing:'cubic-bezier(.2,.75,.25,1)'});
 }
 
 // Only the stacked mobile layout tracks the natural document scroll.
@@ -263,13 +390,35 @@ function jump(index, focusEntry = false, record = true) {
   if (focusEntry) (entries[index - 1] || byId('profile')).focus({preventScroll:true});
 }
 function move(delta) {
-  jump((active + delta + scenes.length) % scenes.length);
+  const count = entries.length;
+  const next = active === 0 ? (delta < 0 ? count : 1) : (active-1+delta+count)%count+1;
+  jump(next);
 }
 for (const button of arrows.querySelectorAll('button')) {
   button.addEventListener('click', () => move(Number(button.dataset.step)));
 }
-byId('prev-entry').addEventListener('click', () => move(-1));
-byId('next-entry').addEventListener('click', () => move(1));
+// A wheel gesture on the desktop display advances one entry. Elsewhere the
+// page scrolls normally. Native touch scrolling drives the stacked layout.
+let wheelSum = 0, lastWheel = -Infinity, lockedUntil = 0;
+byId('main').addEventListener('wheel', event => {
+  if (!entryLayout.matches || viewer.open || event.ctrlKey || event.metaKey ||
+      !event.target.closest('.rig, .entry.is-current') ||
+      Math.abs(event.deltaX) > Math.abs(event.deltaY) || !event.deltaY) return;
+  if (!event.cancelable) return;
+  event.preventDefault();
+  const now = performance.now();
+  const delta = event.deltaY * (event.deltaMode === 1 ? 16 : event.deltaMode === 2 ? innerHeight : 1);
+  const gap = now - lastWheel;
+  lastWheel = now;
+  if (gap > 160 || delta * wheelSum < 0) wheelSum = 0;
+  if (now < lockedUntil || (gap < 80 && now - lockedUntil < 250 && Math.abs(delta)<8)) return;
+  wheelSum += delta;
+  if (Math.abs(wheelSum) < 45) return;
+  move(Math.sign(wheelSum));
+  lockedUntil = now + (reduced.matches ? 150 : 500);
+  wheelSum = 0;
+}, {passive:false});
+
 document.addEventListener('click', event => {
   const link = event.target.closest('a[href][data-goto]');
   if (!link || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
@@ -291,6 +440,7 @@ display.addEventListener('touchend', event => {
 display.addEventListener('touchcancel', () => { touch = null; });
 
 function initialIndex() {
+  if (location.hash === '#lassonde') return 5;
   if (location.hash === '#projects' || location.hash === '#project-list') return 1;
   return Math.max(0, rail.findIndex(a => a.hash === location.hash));
 }
@@ -338,4 +488,67 @@ if (!entryLayout.matches && active) {
 }
 new ResizeObserver(measure).observe(rig);
 measure();
+
+// Team slots are manual selectors. Keep the original GIFs and their reduced-
+// motion sources intact. Other stages use the original still sprite sheets.
+const stages = [
+  ['Gible','Gabite','Garchomp'],
+  ['Luxray','Shinx','Luxio'],
+  ['Piplup'],
+  ['Pikachu'],
+  ['Glaceon','Eevee'],
+  ['Metagross','Beldum','Metang']
+];
+const artSize = {Shinx:1.93, Luxio:1.5, Gabite:1.28, Garchomp:1.05, Eevee:1.95, Beldum:1.75, Metang:1.22};
+const team = document.querySelector('.profile-team');
+team.querySelectorAll('li').forEach((slot,i) => {
+  const names = stages[i];
+  const original = slot.querySelector('picture');
+  const button = document.createElement('button');
+  button.type = 'button';
+  button.className = 'slot';
+  const name = document.createElement('span');
+  name.className = 'slot-label';
+  const spark = document.createElement('span');
+  spark.setAttribute('aria-hidden','true');
+  spark.className = 'slot-spark';
+  const change = document.createElement('span');
+  change.className = 'cycle';
+  change.setAttribute('aria-hidden','true');
+  change.textContent = names.length>1 ? '↻' : '★';
+  const preview = document.createElement('picture');
+  const still = new Image();
+  still.alt = '';
+  preview.append(still);
+  preview.hidden = true;
+  button.append(original,preview,name,spark,change);
+  slot.append(button);
+  let at=0;
+  function updateName() {
+    const current=names[at],next=names[(at+1)%names.length];
+    name.textContent = current;
+    button.setAttribute('aria-label', names.length>1 ? current+' · Show '+next : 'Cheer for '+current);
+    button.title = button.getAttribute('aria-label');
+  }
+  updateName();
+  button.addEventListener('click', () => {
+    at=(at+1)%names.length;
+    if (at) {
+      still.src='assets/pokemon/'+names[at].toLowerCase()+'.png';
+      still.alt=names[at];
+      still.style.width=still.style.height=(artSize[names[at]]*76)+'%';
+    }
+    original.hidden = at!==0;
+    preview.hidden = !at;
+    updateName();
+    team.querySelector('.chosen')?.classList.remove('chosen');
+    button.classList.add('chosen');
+    byId('team-status').textContent = names.length>1 ? names[at]+' selected' : 'Go, '+names[at]+'!';
+    if (!reduced.matches && spark.animate) {
+      spark.animate([{opacity:0,transform:'scale(.4)'},{opacity:1,transform:'scale(.9)',offset:.36},{opacity:0,transform:'scale(1.3)'}],{duration:480,easing:'ease-out'});
+      change.animate([{transform:'rotate(0)'},{transform:'rotate(1turn)'}],{duration:385,easing:'ease-out'});
+    }
+  });
+});
+
 })();
