@@ -1,3 +1,85 @@
+// One cached pixel backdrop for each palette. Only the original workbench moves.
+const rooms = new Map();
+function room(night) {
+  if (rooms.has(night)) return rooms.get(night);
+  const scene = document.createElement('canvas');
+  scene.width = 260;
+  scene.height = 148;
+  const ctx = scene.getContext('2d');
+  const box = (x,y,w,h,colour) => {
+    ctx.fillStyle = colour;
+    ctx.fillRect(x,y,w,h);
+  };
+  const sky = night
+    ? ['#232550','#39316d','#53447f','#825492','#d47e96','#ffa48a']
+    : ['#68b9e0','#84cfec','#9addee','#b6e5e2','#ffdeb0','#ffbb92'];
+  const frame = night ? '#262640' : '#41506a';
+  const edge = night ? '#52416a' : '#857290';
+  const glass = night ? '#674579' : '#f5bb83';
+  let seed = 139;
+  const choose = n => (seed = seed * 16807 % 2147483647) % n;
+  sky.forEach((color,i) => box(0,i*13,260,14,color));
+  const sun = night ? '#fff4cc' : '#fff5b3';
+  for(let y=-14;y<=14;y++){
+    const w=Math.round(Math.sqrt(196-y*y));
+    box(164-w,26+y,2*w,1,sun);
+    if(night && y<9){
+      const cut=Math.floor(Math.sqrt(Math.max(0,13*13-(y+4)**2)));
+      box(170-cut,26+y,2*cut,1,sky[Math.floor((26+y)/13)]);
+    }
+  }
+  if(night) for(let i=0;i<56;i++){
+    const x=choose(260),y=choose(45);
+    box(x,y,1,1,'#fffacd');
+    if(i%12===0){box(x-1,y,3,1,sun);box(x,y-1,1,3,sun);}
+  }
+  for(const [x,y,size] of [[-8,13,4],[43,27,3],[79,8,2],[126,37,4],[208,20,3],[239,9,3]]){
+    const cloud = night ? '#735489' : '#fff9df';
+    box(x,y,15*size,2,cloud);box(x+4,y-3,9*size,3,cloud);
+    box(x+9,y-5,4*size,2,cloud);box(x+13,y-7,2*size,2,cloud);
+    box(x+8*size,y-2,4*size,2,cloud);
+    box(x-5,y+4,9*size,1,night?'#88609b':'#f9edd9');
+  }
+  // The skyline is intentionally offset so the tower clears the monitor.
+  for(let layer=0;layer<2;layer++){
+    const shades = night ? ['#574977','#3d375d','#2a2b4b'] : ['#81b6c0','#6999ad','#527c96'];
+    for(let x=0;x<260;){
+      const w=6+choose(11),y=40+choose(18)+layer*11;
+      box(x,y,w,77-y,shades[layer]);box(x+2,y-2,w-5,2,shades[layer]);
+      box(x+w-3,y,3,77-y,shades[layer+1]);
+      if(choose(3)===0)box(x+2,y-7,1,6,shades[layer]);
+      for(let xx=x+2;xx<x+w-3;xx+=3)for(let yy=y+2;yy<75;yy+=4){
+        if(choose(4))box(xx,yy,1,2,night?['#9e779e','#ffd790','#ffeeae'][choose(3)]:'#bcdee0');
+      }
+      x+=w+choose(4);
+    }
+  }
+  const tower=night?'#403859':'#596f87';
+  box(196,5,1,30,tower);box(196,5,1,2,'#e3475a');box(195,16,3,21,tower);
+  box(194,25,5,2,glass);box(192,27,9,2,tower);box(189,29,15,5,tower);
+  box(190,29,13,1,glass);box(190,31,13,1,night?'#fff8c8':'#d4e9ea');
+  box(191,34,11,2,tower);box(193,36,7,2,tower);
+  for(let y=38;y<76;y++){
+    const w=1+Math.floor((y-34)/7);
+    box(196-w,y,2*w+1,1,tower);box(196-w,y,2,1,night?'#f5a8be':'#f9e0b6');
+  }
+  box(0,75,260,11,frame);box(0,76,260,2,glass);box(0,79,260,3,edge);
+  for(const x of [8,88,226,252]){
+    box(x,0,5,76,frame);box(x+1,0,1,75,edge);box(x+4,0,1,75,glass);
+  }
+  box(0,0,260,3,frame);box(0,3,260,1,edge);
+  box(0,85,260,22,night?'#4f405c':'#9d847e');
+  for(let x=0;x<260;x+=9)box(x,85,1,22,edge);
+  box(0,105,260,3,frame);
+  for(let y=108;y<148;y+=8){
+    box(0,y,260,8,night?'#665069':'#d6a179');
+    box(0,y,260,1,night?'#473651':'#b3806a');
+    for(let x=0;x<260;x+=28)box(x+choose(8),y+3,choose(20)+4,1,night?'#775c73':'#ebba88');
+  }
+  rooms.set(night,scene);
+  return scene;
+}
+
 // The rover rolls to the test board, the CRT samples its signal, then the rover
 // backs away before the next test. The midpoint also serves as the still frame.
 const cycle = 7200;
@@ -24,12 +106,13 @@ function workbench(canvas, elapsed = 3200) {
  };
  const line=(x,y,X,Y,col,size=1)=>{const n=Math.max(Math.abs(X-x),Math.abs(Y-y));for(let i=0;i<=n;i++)box(Math.round(x+(X-x)*i/n),Math.round(y+(Y-y)*i/n),size,size,col)};
  const iso=(x,y,w,d,h,top,front,side)=>{poly([[x,y],[x+w,y],[x+w+d,y-d*.5],[x+d,y-d*.5]],top);poly([[x,y],[x+w,y],[x+w,y+h],[x,y+h]],front);poly([[x+w,y],[x+w+d,y-d*.5],[x+w+d,y+h-d*.5],[x+w,y+h]],side)};
- c.clearRect(0,0,260,148);
+ const night = document.documentElement.dataset.theme === "dark";
+ c.drawImage(room(night),0,0);
  c.save();
- c.translate(0,-9);
+ c.translate(0,4);
  // Cast shadow, feet, and a maple work surface with a dark routed edge.
- const dark = document.documentElement.dataset.theme === "dark";
- poly([[28,131],[208,131],[243,114],[63,114]], dark ? "#213b3e" : "#bdd3c9");
+
+ poly([[28,131],[208,131],[243,114],[63,114]], night ? "#3d354c" : "#996755");
  for (const [x,y] of [[55,104],[220,104],[33,114],[197,114]])
    iso(x,y,6,4,15,"#af8a69","#8c6652","#644d43");
  box(39,114,158,4,"#ab795b");
@@ -155,7 +238,7 @@ function syncMotion() {
   let lastDraw = started - 50;
   function draw(now) {
     if (now - lastDraw >= 50) {
-      workbench(display,(now-started) % cycle);
+      workbench(display,(now-started+3200) % cycle);
       lastDraw = now;
     }
     frame = requestAnimationFrame(draw);
@@ -165,7 +248,7 @@ function syncMotion() {
 
 reducedMotion.addEventListener("change",syncMotion);
 document.addEventListener("visibilitychange",syncMotion);
-document.addEventListener("dexthemechange", () => { if (!frame) workbench(display); });
+document.addEventListener("dexthemechange", () => workbench(display));
 
 const artworkView = new IntersectionObserver(([entry]) => {
   visible = entry.intersectionRatio >= 0.45;
@@ -173,3 +256,18 @@ const artworkView = new IntersectionObserver(([entry]) => {
 }, { threshold:0.45 });
 artworkView.observe(display);
 syncMotion();
+
+// Each control advances one view. Keep only the active link in the tab order.
+const controls = document.querySelector('.selectors');
+const scenes = document.querySelectorAll('.screen > canvas, .screen > img');
+const captions = document.querySelector('.readout').children;
+let currentView = 0;
+controls.hidden = false;
+for (const button of controls.querySelectorAll('button')) {
+  button.addEventListener('click', () => {
+    currentView = (currentView + Number(button.dataset.step) + scenes.length) % scenes.length;
+    scenes.forEach((scene, i) => {
+      scene.hidden = captions[i].hidden = i !== currentView;
+    });
+  });
+}
