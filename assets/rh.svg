@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="76" height="56" viewBox="0 0 76 56" stroke-linejoin="bevel">
+  <title>RH · Rupayon Haldar</title>
+  <defs>
+    <path id="r" fill-rule="evenodd" d="M5 42 9 8 12 5H29L36 12V24L30 30 37 40 35 43H25L18 31H17L16 42 14 44H7ZM19 15 18 22H25L26 21V16L25 15Z"/>
+    <path id="h" d="M38 43 39 8 41 6H49L50 8V19H58L57 8 59 6H66L68 8 72 42 70 44H61L60 42 59 30H50V42L48 44H40Z"/>
+    <linearGradient id="jade" x2="0" y2="1">
+      <stop stop-color="#25ffad"/><stop offset=".48" stop-color="#00db92"/><stop offset="1" stop-color="#00935b"/>
+    </linearGradient>
+    <linearGradient id="cherry" x2="0" y2="1">
+      <stop stop-color="#ff7a50"/><stop offset=".48" stop-color="#ff363e"/><stop offset="1" stop-color="#d71135"/>
+    </linearGradient>
+    <g id="rh"><use href="#r"/><use href="#h"/></g>
+  </defs>
+  <g fill="#211435" stroke="#211435">
+    <path stroke="none" d="M3 43H18V49L14 53H7L3 49ZM20 43H53V49L49 53H39L37 52 35 53H25L20 48ZM58 43H74V49L70 53H62L58 49Z"/>
+    <use href="#rh" y="3" stroke-width="8" stroke="#fffbea"/>
+    <use href="#rh" stroke-width="8" stroke="#fffbea"/>
+    <path stroke="none" d="M30 29H41V42H34Z"/>
+    <use href="#rh" y="4" stroke-width="4"/>
+    <use href="#rh" stroke-width="4"/>
+  </g>
+  <g shape-rendering="crispEdges">
+    <use href="#r" y="3" fill="#00573e"/>
+    <use href="#h" y="3" fill="#850b2f"/>
+    <use href="#r" fill="url(#jade)"/>
+    <path fill="#a2ffde" d="M5 42 9 8 12 5H29L27 8H13L12 9 8 40Z"/>
+    <path fill="#00794e" d="M29 5 36 12V24L30 30 37 40H33L26 29 33 23V13L27 8Z"/>
+    <path fill="#005337" d="M13 40 15 27H20L27 40H37L35 43H25L18 31H17L16 42 14 44H7L5 42 8 40Z"/>
+    <path fill="#008355" d="M16 12H26L29 15V24L26 21V16L25 15H19L18 22 15 25Z"/>
+    <path fill="#64ffc3" d="M15 25 18 22H25L26 21 29 24 27 25ZM20 27 24 28 31 40H27Z"/>
+    <use href="#h" fill="url(#cherry)"/>
+    <path fill="#ffc3a3" d="M38 43 39 8 41 6H49L47 9H42L41 40ZM47 22 50 19H58L57 8 59 6H66L64 9H60L61 22Z"/>
+    <path fill="#ba092d" d="M49 6 50 8V19L47 22V9ZM66 6 68 8 72 42 68 40 64 9Z"/>
+    <path fill="#9b092b" d="M38 43 41 40H47V27H62L59 30H50V42L48 44H40ZM60 42 63 40H68L72 42 70 44H61Z"/>
+    <path fill="#ff9785" d="M62 27 63 40 60 42 59 30Z"/>
+    <path fill="#4df6af" d="M20 8 17 12H14L17 8ZM24 8 21 12H19L22 8Z"/>
+    <path fill="#ff9582" d="M47 9 42 14V11L44 9ZM64 9 60 13V11L62 9Z"/>
+    <path fill="#fffee7" d="M12 6H22V8H12ZM10 9H12V14H10ZM41 7H47V9H41ZM59 7H64V9H59ZM51 20H57V21H51Z"/>
+  </g>
+</svg>

@@ -311,71 +311,146 @@ hint.addEventListener('click', event => {
   }
 });
 
-// The screen emits a short sweep of light. It stays attached to the console
-// while the console slides, and never intercepts input.
+// Both the light and the reveal use one clock. Read the lens in viewport
+// coordinates on every paint because the device can still be sliding or sticky.
+const lens = rig.querySelector('.lens');
 let beam;
 let outgoing;
 function clearProjection() {
   reveal?.cancel();
   outgoing?.cancel();
-  beam?.remove();
+  if (!beam) return;
+  cancelAnimationFrame(beam.frame);
+  beam.entry.style.removeProperty('clip-path');
+  beam.remove();
   beam = null;
 }
+function aim(entry) {
+  beam.entry?.style.removeProperty('clip-path');
+  beam.entry = entry;
+  beam.tint = getComputedStyle(entry).getPropertyValue('--foil').trim();
+}
 function project(entry,wide,previous=null) {
-  if (reduced.matches || !rig.animate) return;
-  const opening = wide && !previous;
-  const duration = opening ? 555 : wide ? 490 : 405;
-  const delay = opening ? 140 : 0;
-  const device = rig.getBoundingClientRect();
-  const screen = byId('project-display').getBoundingClientRect();
-  const x = screen.left+screen.width/2;
-  const y = screen.top+screen.height/2;
-  const panel = entry.getBoundingClientRect();
-  const dx = panel.left-x;
-  const dy = panel.top+panel.height/2-y;
-  const light = document.createElement('div');
-  light.className = 'projection';
-  light.setAttribute('aria-hidden','true');
-  light.style.setProperty('--light',getComputedStyle(entry).getPropertyValue('--foil'));
-  const height = wide ? Math.min(panel.height*.87,screen.height*1.55) : device.bottom-y+50;
-  Object.assign(light.style, {
-    left:(wide ? x-device.left : screen.left-device.left)+'px',
-    top:(wide ? y-device.top-height/2 : y-device.top)+'px',
-    width:(wide ? dx+3 : screen.width)+'px',height:height+'px'
-  });
-  rig.append(light);
-  beam = light;
-  const timing = {duration,delay,fill:'backwards'};
-  const wave = light.animate([
-    {transform:wide ? 'scale(.04,.01)' : 'scale(.01,.04)',opacity:0,easing:'ease-out'},
-    {transform:'scale(1)',opacity:wide ? .67 : .44,offset:.43,easing:'ease-in-out'},
-    {transform:wide ? 'scale(1,.36)' : 'scale(.36,1)',opacity:0}
-  ],{...timing,fill:'both'});
-  wave.onfinish = () => {
-    light.remove();
-    if (beam===light) beam = null;
-  };
-
-  // Carry the old sheet through the beginning of the handoff. Both sheets
-  // share a grid cell, so a taller description cannot shift the arrow keys.
+  if (reduced.matches || !rig.animate || !lens) return;
+  const layer = document.createElement('canvas');
+  const ctx = layer.getContext('2d');
+  if (!ctx) return;
+  layer.className = 'projection';
+  layer.setAttribute('aria-hidden','true');
+  stage.append(layer);
+  beam = layer;
+  aim(entry);
   if (previous) {
     outgoing = previous.animate([
       {opacity:1,transform:'none',visibility:'visible'},
-      {opacity:0,transform:'scale(.965)',visibility:'visible'}
-    ], {duration:215,easing:'ease-out'});
+      {opacity:0,transform:'translateY(9px) scale(.985)',visibility:'visible'}
+    ], {duration:210,easing:'ease-in-out'});
   }
-  const origin = 'translate('+(-dx)+'px,'+(-dy)+'px) scale(.22)';
-  const frames = wide ? [
-    {transform:origin,opacity:0,pointerEvents:'none'},
-    {transform:'translate(0px,0px) scale(1)',opacity:1,pointerEvents:'none'}
-  ] : [
-    {transform:'translateY(-25px) scale(.97)',opacity:.35},
-    {transform:'none',opacity:1}
-  ];
-  // The mobile article itself is the scroll marker. Animate its contents
-  // so its measured position remains stable throughout the reveal.
+  const duration = wide ? 560 : 470;
+  const delay = wide && !previous ? 145 : 0;
+  // On mobile the article itself is a scroll marker. Only move its contents.
   const surface = wide ? entry : entry.querySelector('.entry-copy');
-  reveal = surface.animate(frames,{...timing,easing:'cubic-bezier(.25,.62,.24,1)'});
+  const start = wide ? {transform:'translateX(-14px) scale(.91)',opacity:0}
+                     : {transform:'translateY(-14px)',opacity:.44};
+  reveal = surface.animate([
+    start, {...start,offset:.23,easing:'cubic-bezier(.22,.74,.22,1)'},
+    {transform:'none',opacity:1}
+  ],{duration,delay,fill:'backwards'});
+  const clamp = n => Math.max(0,Math.min(n,1));
+  const smooth = n => clamp(n)**2*(3-2*clamp(n));
+  function glow(x,y,r,color) {
+    const halo = ctx.createRadialGradient(x,y,0,x,y,r);
+    halo.addColorStop(0,'white');
+    halo.addColorStop(.21,color);
+    halo.addColorStop(1,color+'00');
+    ctx.fillStyle = halo;
+    ctx.fillRect(x-r,y-r,r*2,r*2);
+  }
+  function draw() {
+    const t = (reveal.currentTime-delay)/duration;
+    if (t>=1 || reveal.playState==='finished') return clearProjection();
+    layer.frame = requestAnimationFrame(draw);
+    if (t<=0) return;
+    const lensBox = lens.getBoundingClientRect();
+    const x = lensBox.left+lensBox.width/2, y = lensBox.top+lensBox.height/2;
+    const panel = (wide ? layer.entry : layer.entry.querySelector('.entry-band')).getBoundingClientRect();
+    const width = layer.clientWidth, height = layer.clientHeight;
+    const ratio = Math.min(1.5,devicePixelRatio,1920/width);
+    if (layer.width!==Math.round(width*ratio) || layer.height!==Math.round(height*ratio)) {
+      layer.width = Math.round(width*ratio);
+      layer.height = Math.round(height*ratio);
+      ctx.setTransform(ratio,0,0,ratio,0,0);
+    }
+    ctx.clearRect(0,0,width,height);
+    const charge = smooth(t/.18)*(1-smooth((t-.52)/.42));
+    const shoot = smooth((t-.09)/.15);
+    const progress = clamp((t-.235)/.715);
+    const sweep = 1-(1-progress)**2.15;
+    const spread = smooth(progress*(wide ? 8 : 4));
+    const fade = 1-smooth((progress-.61)/.39);
+    // The top edge reaches the title first, then scans down the card.
+    // On a narrow screen keep the shaft beside the artwork and light the title.
+    const endY = wide ? panel.top + (panel.height+12)*sweep
+                      : Math.max(panel.bottom-2,rig.getBoundingClientRect().bottom+12);
+    const endX = wide ? panel.left+Math.min(26,panel.width*.08) : Math.min(panel.right-4,x+27);
+    const tipX = x+(endX-x)*shoot, tipY = y+(endY-y)*shoot;
+    if (wide) {
+      const bottom = 100 - 100*sweep*(1+12/panel.height);
+      layer.entry.style.clipPath = 'inset(-36px -36px '+bottom+'% -36px)';
+    }
+    if (shoot>0 && fade>0) {
+      ctx.save();
+      ctx.translate(x,y);
+      const length = Math.hypot(tipX-x,tipY-y);
+      ctx.rotate(Math.atan2(tipY-y,tipX-x));
+      const light = ctx.createLinearGradient(0,0,length,0);
+      light.addColorStop(0,'#ffffff');
+      light.addColorStop(.28,'#4fe8ff');
+      light.addColorStop(.76,'#21caff');
+      light.addColorStop(.92,layer.tint);
+      light.addColorStop(1,layer.tint+'00');
+      // Nested translucent cones keep the bright core narrow at the lens.
+      ctx.fillStyle = light;
+      for (let i=1;i<=9;i++) {
+        const half = (1+i*i*.38)*(wide ? 1 : .5)*shoot;
+        ctx.globalAlpha = fade*(i===1 ? .95 : .16);
+        ctx.beginPath();
+        ctx.moveTo(0,0);
+        ctx.lineTo(length,-half);
+        ctx.lineTo(length,half);
+        ctx.closePath();
+        ctx.fill();
+      }
+      ctx.restore();
+      ctx.globalAlpha = fade*shoot;
+      glow(tipX,tipY,23,layer.tint);
+      if (spread) {
+        const a = wide ? panel.left : endX-(endX-panel.left)*spread;
+        const b = panel.right;
+        const edge = ctx.createLinearGradient(0,endY-24,0,endY+10);
+        edge.addColorStop(0,layer.tint+'00');
+        edge.addColorStop(.56,layer.tint+'80');
+        edge.addColorStop(.68,'#fff');
+        edge.addColorStop(.75,'#33dfff');
+        edge.addColorStop(1,'#33dfff00');
+        ctx.globalAlpha = fade*spread*(wide ? .94 : .68);
+        ctx.fillStyle = edge;
+        ctx.fillRect(a,endY-24,b-a,34);
+        for(let i=0;i<19;i++) {
+          const u = (i*.618)%1;
+          const age = (t*3+i*.39)%1;
+          const size = 1+3*Math.sin(Math.PI*age);
+          ctx.fillStyle = i%2 ? layer.tint : '#30d4fb';
+          ctx.fillRect(a+(b-a)*u,endY-5-age*32,size,size);
+        }
+      }
+    }
+    ctx.globalAlpha = charge;
+    glow(x,y,lensBox.width*.84,'#52eaff');
+    glow(x,y,lensBox.width*.37,'#efffff');
+    ctx.globalAlpha = 1;
+  }
+  draw();
 }
 reduced.addEventListener('change', () => {
   clearProjection();
@@ -398,6 +473,12 @@ function select(index) {
     rail[i].classList.toggle('past', i < index);
     if (i) entries[i - 1].classList.toggle('is-current', i === index);
   });
+  // Prepare the next LCD images before a tap, without delaying this entry.
+  for (const neighbor of [index<=1 ? entries.length : index-1, index===entries.length ? 1 : index+1]) {
+    for (const image of scenes[neighbor].querySelectorAll('img[decoding]')) {
+      image.decode?.().catch(()=>{});
+    }
+  }
   const lcd = byId('current-title');
   lcd.textContent = scenes[index].dataset.name;
   if (!reduced.matches && lcd.animate) {
@@ -427,7 +508,7 @@ function openEntry(index, animate) {
   const fromCard = previous?.contains(document.activeElement);
   // On rapid presses pass the current motion to the new sheet, keeping
   // its exact position and velocity. Never jump the console to its end.
-  const continuing = animate && index && !swap && reveal?.playState==='running';
+  const continuing = animate && index && !swap && beam && reveal.playState==='running';
   if (swap) slide?.cancel();
   if (!continuing) clearProjection();
   select(index);
@@ -438,7 +519,7 @@ function openEntry(index, animate) {
   if (continuing) {
     outgoing?.cancel();
     reveal.effect.target = entries[index-1];
-    beam?.style.setProperty('--light',getComputedStyle(entries[index-1]).getPropertyValue('--foil'));
+    aim(entries[index-1]);
     return;
   }
   if (index) project(entries[index-1],true,previous);

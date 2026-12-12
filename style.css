@@ -29,6 +29,7 @@ header,footer {background:var(--header)}
 header {border-bottom:2px solid var(--rim)}
 header .page,footer .page,.brand,nav,footer .page>div,.links,.section,.intro .over,.lamps,.selectors,.console figcaption {display:flex;align-items:center}
 header .page {gap:clamp(20px,3vw,48px);min-height:82px}
+.brand .dex-mark {height:auto}
 .brand {gap:10px;font:400 36px/.9 var(--pixel);text-decoration:none;white-space:nowrap;margin-right:auto}
 nav {gap:clamp(20px,3vw,42px)}
 nav a,footer .page>div a {font-size:16px;text-decoration:none;display:flex;min-height:44px;align-items:center;gap:5px}
@@ -188,7 +189,7 @@ footer .page>div {margin-left:auto;gap:24px}
   .page {width:min(90%,590px)}
   header .page {min-height:70px;padding-block:12px;flex-wrap:wrap;gap:12px}
   .brand {font-size:30px;gap:7px}
-  .dex-mark {width:36px}
+  .dex-mark {width:49px}
   .theme-switch {margin-left:auto}
   nav {width:100%;flex-wrap:wrap;gap:4px;justify-content:space-between;border-top:1px solid var(--rule);padding-top:8px}
   nav a {font-size:15px}
@@ -219,9 +220,9 @@ footer .page>div {margin-left:auto;gap:24px}
   .readout {font-size:20px}
 }
 @media(max-width:360px) {
-  .brand {font-size:26px}
-  .dex-mark {width:30px}
-  header .page {gap:8px}
+  .brand {font-size:24px;gap:5px}
+  .dex-mark {width:39px}
+  .menu-switch {padding-inline:7px}
   .links {gap:10px}
   .links a {font-size:14px;gap:8px;padding:0 12px}
   .console {border-width:3px}
@@ -530,9 +531,11 @@ html:has(dialog[open]) {overflow:hidden}
 /* Device controls live on the shell. The display itself is the hit target. */
 /* The project name is always above the display. Tint the LCD with the entry. */
 .home .rig .lamps {gap:clamp(6px,.72vw,11px)}
-.rig .lamps .home-key {margin:0;display:flex;align-items:center;justify-content:center;transform:none}
+/* Keep the projector at the edge nearest the entry, including on narrow screens. */
+.rig .lamps .lens {order:1;flex:none;margin:0 0 0 3px}
+.rig .lamps .home-key {order:-2;margin:0;display:flex;align-items:center;justify-content:center;transform:none}
 .rig .lamps .readout {
-  --phosphor:#9cfbe0;
+  order:-1;--phosphor:#9cfbe0;
   container-type:inline-size;flex:1;min-width:0;max-width:333px;margin-inline:auto;
   padding:1px 5px;min-height:0;height:66%;max-height:43px;justify-content:center;
   border:3px solid #211e37;border-radius:7px;overflow:hidden;color:var(--phosphor);
@@ -571,23 +574,9 @@ html:has(dialog[open]) {overflow:hidden}
 .home-key {background:#ffedb7;box-shadow:0 0 13px #ffe07a,0 3px #971935,inset 0 2px white;border:3px solid #25213b;border-radius:10px;width:44px;aspect-ratio:1;flex:none}
 .home-key:hover {background:white;box-shadow:0 0 20px #fff4a3,0 3px #971935}
 .home-key:focus-visible,#screen-prompt:focus-visible {outline-color:white;outline-offset:3px}
-/* The emitter is anchored to the physical screen. The entry unfolds from it. */
+/* The short-lived projection shares viewport coordinates with the moving lens. */
 .projection {
-  --from:to right;--stripes:0deg;
-  position:absolute;pointer-events:none;z-index:4;transform-origin:0 50%;
-  clip-path:polygon(0 50%,100% 0,100% 100%);
-  mask-image:linear-gradient(var(--from),#000 0 68%,transparent 100%);
-  background:
-    repeating-linear-gradient(var(--stripes),#fff6 0 1px,transparent 1px 5px),
-    linear-gradient(var(--from),#fff 0%,var(--light) 24%,color-mix(in srgb,var(--light),transparent 50%) 94%,#fff);
-}
-.journey:not(.wide) .projection {
-  --from:to bottom;--stripes:90deg;
-  transform-origin:50% 0;clip-path:polygon(50% 0,100% 100%,0 100%);
-}
-.projection::before {
-  content:'';position:absolute;inset:0;
-  background:linear-gradient(var(--from),#fff,transparent 35%,#fff5 54%,transparent 76%);
+  position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:5;
 }
 .scene,.capture {container-type:inline-size}
 .screen-hit {position:absolute;inset:0;width:100%;height:100%;border:0;padding:0;cursor:zoom-in;z-index:1;border-radius:2px}
@@ -732,7 +721,7 @@ html:has(dialog[open]) {overflow:hidden}
 .wide .entry.research .actions {margin-top:auto}
 .wide .rig {z-index:3}
 .wide.reading .feed {position:relative;z-index:4}
-.wide .feed .entry {isolation:isolate;transform-origin:left center}
+.wide .feed .entry {isolation:isolate;transform-origin:left top}
 .platforms {display:grid;grid-template-columns:1.8fr 1fr 1fr;gap:24px;align-items:start;margin-top:32px}
 .platforms .shot img {max-height:480px;object-fit:contain}
 .journey:not(.wide) .entry-band {font-size:24px;padding:9px 12px;border-radius:8px;gap:7px;margin-bottom:18px}
@@ -832,7 +821,7 @@ html:has(dialog[open]) {overflow:hidden}
  .home-key {width:38px;border-width:2px;border-radius:8px}
  .home-key svg {width:22px}
  .rig .lamps i:nth-child(4) {display:none}
- .rig .lamps i:first-child {margin-right:2px}
+ .rig .lamps .lens {margin-left:0}
  .journey:not(.wide) .profile-team {margin-top:28px}
  .slot .slot-label {font-size:17px}
 }
@@ -958,13 +947,13 @@ nav .key-icon {width:23px;height:23px;flex:none;overflow:visible}
 @media(min-width:751px) and (max-width:960px) {
  header .page {gap:11px}
  header .brand {font-size:29px;gap:6px}
- header .dex-mark {width:33px}
+ header .dex-mark {width:44px}
  header nav {gap:7px}
  nav a {font-size:14px;gap:5px;padding-inline:9px}
  nav .key-icon {width:19px;height:19px}
 }
 @media(max-width:750px) {
-  header .page {gap:10px}
+  header .page {gap:clamp(6px,7vw - 16px,10px)}
   header nav {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px 12px;padding:13px 0 6px}
   header nav a {padding-inline:5px;font-size:15px}
   header nav .key-icon {width:20px;height:20px}

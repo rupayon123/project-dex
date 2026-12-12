@@ -4,11 +4,11 @@
 
 ## Browse
 
-The top LCD shows the current entry. Press the screen or the gold forward key to see GTA Free STEM. The blue key goes back. The crown, sparkle and diamond markers match the Ace, Shiny and Legendary headers. Hover over or focus a bottom marker to preview the entry name. On desktop, scroll over the device or entry, use the arrows or select a marker. On phones, scroll down the page or swipe across the screen. Previous from the workbench opens the last entry. The arrows wrap between entries 01 and 06. The illuminated house returns to the workbench.
+The top LCD shows the current entry. The blue lens on the right projects the next entry as you navigate. Press the screen or the gold forward key to see GTA Free STEM. The blue key goes back. The crown, sparkle and diamond markers match the Ace, Shiny and Legendary headers. Hover over or focus a bottom marker to preview the entry name. On desktop, scroll over the device or entry, use the arrows or select a marker. On phones, scroll down the page or swipe across the screen. Previous from the workbench opens the last entry. The arrows wrap between entries 01 and 06. The illuminated house returns to the workbench.
 
 Press a project screen to open the image viewer. Select a thumbnail, swipe or use the arrow keys to change pictures. Select Zoom in to inspect a detail and Fit image to restore the overview. Escape closes the viewer or returns from a desktop entry to the workbench.
 
-Select a team slot to cycle through its stages. The final slot cycles through shiny Metagross, shiny Beldum and shiny Metang. Piplup, [Ditto](https://pokemondb.net/sprites/ditto) and Pikachu stay in place and light up blue, purple and pink. Each stage has a themed selection effect. Piplup trails bubbles, Pikachu combines pink cherry blossoms with sparks and Ditto mixes bubbles with purple flowers. Reduced motion uses matching stills and disables the effects.
+Select a team slot to cycle through its stages. The final slot cycles through shiny Metagross, shiny Beldum and shiny Metang. Piplup, [Ditto](https://pokemondb.net/sprites/ditto) and Pikachu stay in place and light up blue, purple and pink. A circular pulse and themed particles radiate from the selected slot. Piplup trails bubbles, Pikachu combines pink cherry blossoms with sparks and Ditto mixes bubbles with purple flowers. Reduced motion uses matching stills and disables the effects.
 
 ## Projects and images
 

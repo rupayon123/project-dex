@@ -156,50 +156,78 @@ function burst(button) {
     }
   }
 
-  const sparks = Array.from({length:12},(_,i)=>({
-    angle:(i+.2+Math.random()*.42)*Math.PI/6,
-    delay:Math.random()*.105, speed:.74+Math.random()*.15,
-    spin:(Math.random()-.5)*1.9, drift:Math.random()*5,
-    size:.7+Math.random()*.34
+  // One luminous wave, centered on the button even when the tile is wide.
+  // Keep the light in an annulus so the middle stays transparent.
+  function wave(t,glow) {
+    const progress = t/.62;
+    if (progress>=1) return;
+    const radius = round*(.22+.72*(1-(1-progress)**2));
+    const width = 3*(1-progress)+.5;
+    const spread = Math.min(radius*.8,round*.24);
+    const light = ctx.createRadialGradient(0,0,radius-spread,0,0,radius+spread);
+    light.addColorStop(0,glow+'00');
+    light.addColorStop(.48,glow);
+    light.addColorStop(1,glow+'00');
+    ctx.globalAlpha = 1-progress;
+    circle(0,0,radius+spread,light);
+    ctx.beginPath();
+    ctx.arc(0,0,radius,0,Math.PI*2);
+    ctx.lineWidth = width;
+    ctx.strokeStyle = '#fff';
+    ctx.stroke();
+  }
+
+  // Alternate the twelve themed symbols with smaller, staggered glints.
+  const sparks = Array.from({length:24},(_,i)=>({
+    angle:(i+.2+Math.random()*.36)*Math.PI/12,
+    delay:(i%4)*.033, speed:.77+Math.random()*.13,
+    spin:(Math.random()-.5)*1.9, drift:Math.random()*6,
+    size:.73+Math.random()*.3
   }));
   function draw(now) {
     const t = limit((now-start+24)/850);
     if (t>=1 || !button.getClientRects().length) return clearRipple();
     ctx.clearRect(-w/2-pad,-h/2-pad,w+pad*2,h+pad*2);
     const {glow,motifs} = effects[button.dataset.effect];
-    // A brief soft light replaces the opaque star and hard perimeter line.
-    if (t<.38) {
-      const radius = round*(.34+easeOut(t/.38));
-      const mist = ctx.createRadialGradient(0,0,0,0,0,radius);
-      mist.addColorStop(0,'#fff7');
-      mist.addColorStop(.42,glow+'80');
-      mist.addColorStop(1,glow+'00');
-      ctx.globalAlpha = Math.sin(Math.PI*t/.38);
-      circle(0,0,radius,mist);
-    }
+    wave(t,glow);
+    const colors = [glow,'#fff','#ffec79','#85faff'];
     for (const [i,s] of sparks.entries()) {
       const age=limit((t-s.delay)/s.speed);
       if (!age || age===1) continue;
-      const reach = 1-(1-age)**2;
-      const angle = s.angle+s.spin*.45*age+.055*Math.sin(age*7+s.angle);
+      const reach = easeOut(age);
+      const angle = s.angle+.35*age+s.spin*.11*age;
       const u = Math.cos(angle), v = Math.sin(angle);
-      const curve = (u**4+v**4)**.25;
-      const x = u*(w/2+9+s.drift)*reach/curve;
-      const y = v*(h/2+9+s.drift)*reach/curve-3*age;
-      const fade = limit(age*6)*limit((1-age)*3.4);
-      ctx.globalAlpha=fade;
-      // Tiny, staggered flecks follow the motifs, never a solid stroke.
-      for (let j=1;j<=3;j++) {
-        const lag=1-(1-age+j*.046)**2;
-        if (lag<=0) continue;
-        circle(x*lag/reach,y*lag/reach,1.75-j*.32,j===2?'#fff':glow);
+      // Leave the glints in the wake of the symbols. The two depths keep
+      // the sparks from coalescing into a border on the smallest controls.
+      const inner = round*.67+s.drift;
+      const x = u*(i%2 ? inner : w/2+8+s.drift)*reach;
+      const y = v*(i%2 ? inner : h/2+8+s.drift)*reach;
+      const fade = limit(age*6)*limit((1-age)*3);
+      const ink = colors[i%4];
+      // Taper each radial trail into discrete pixel flecks.
+      const length = Math.min(Math.hypot(x,y)-round*.22,round*.55*(1-age)**1.6);
+      ctx.fillStyle = ink;
+      for (let j=2;j<length;j+=2.5) {
+        ctx.globalAlpha = fade*(1-.8*j/length);
+        const size = j<8 ? 2 : 1.5;
+        ctx.fillRect(Math.round(x-u*j)-size/2,Math.round(y-v*j)-size/2,size,size);
       }
       ctx.save();
+      ctx.globalAlpha=fade;
       ctx.translate(x,y);
-      ctx.rotate(s.spin*(age+.16));
-      const size = s.size*Math.min(1,round/35)*Math.sin(Math.PI*age)**.48;
+      const size = s.size*Math.min(1,round/35)*Math.sin(Math.PI*age**.75)**.48;
       ctx.scale(size,size);
-      symbol(motifs[i%motifs.length]);
+      if (i%2) {
+        ctx.scale(.68,.68);
+        ctx.strokeStyle=glow;
+        ctx.lineWidth=1.5;
+        ctx.stroke(shapes.glint);
+        ctx.fillStyle=ink;
+        ctx.fill(shapes.glint);
+      } else {
+        ctx.rotate(s.spin*(age+.16));
+        symbol(motifs[(i/2)%motifs.length]);
+      }
       ctx.restore();
     }
     ripple.frame = requestAnimationFrame(draw);
