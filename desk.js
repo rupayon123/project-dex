@@ -256,18 +256,3 @@ const artworkView = new IntersectionObserver(([entry]) => {
 }, { threshold:0.45 });
 artworkView.observe(display);
 syncMotion();
-
-// Each control advances one view. Keep only the active link in the tab order.
-const controls = document.querySelector('.selectors');
-const scenes = document.querySelectorAll('.screen > canvas, .screen > img');
-const captions = document.querySelector('.readout').children;
-let currentView = 0;
-controls.hidden = false;
-for (const button of controls.querySelectorAll('button')) {
-  button.addEventListener('click', () => {
-    currentView = (currentView + Number(button.dataset.step) + scenes.length) % scenes.length;
-    scenes.forEach((scene, i) => {
-      scene.hidden = captions[i].hidden = i !== currentView;
-    });
-  });
-}
