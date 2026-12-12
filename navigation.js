@@ -1,6 +1,9 @@
 const menu = document.querySelector('.menu-switch');
 const navigation = document.querySelector('#primary-navigation');
 const narrow = window.matchMedia('(max-width: 750px)');
+const settings = document.createElement('div');
+settings.className = 'settings';
+settings.append(document.querySelector('.theme-switch'));
 
 function setMenu(open) {
   menu.setAttribute('aria-expanded', String(open));
@@ -9,9 +12,8 @@ function setMenu(open) {
 }
 
 function syncMenu() {
-  const themeSwitch = document.querySelector('.theme-switch');
-  if (narrow.matches) menu.before(themeSwitch);
-  else navigation.after(themeSwitch);
+  if (narrow.matches) menu.before(settings);
+  else navigation.after(settings);
   menu.hidden = !narrow.matches;
   setMenu(false);
 }
@@ -27,6 +29,7 @@ navigation.addEventListener('click', event => {
 });
 document.addEventListener('keydown', event => {
   if (event.key === 'Escape' && menu.getAttribute('aria-expanded') === 'true') {
+    event.preventDefault();
     setMenu(false);
     menu.focus();
   }

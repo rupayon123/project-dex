@@ -8,6 +8,8 @@ The top LCD shows the current entry. The blue lens on the right projects the nex
 
 Press a project screen to open the image viewer. Select a thumbnail, swipe or use the arrow keys to change pictures. Select Zoom in to inspect a detail and Fit image to restore the overview. Escape closes the viewer or returns from a desktop entry to the workbench.
 
+Pressing a control plays a quiet bubble sound. The speaker beside dark mode switches sounds off or on across the site. Your browser remembers that choice locally. Hovering and scrolling are silent.
+
 Select a team slot to cycle through its stages. The final slot cycles through shiny Metagross, shiny Beldum and shiny Metang. Piplup, [Ditto](https://pokemondb.net/sprites/ditto) and Pikachu stay in place and light up blue, purple and pink. A circular pulse and themed particles radiate from the selected slot. Piplup trails bubbles, Pikachu combines pink cherry blossoms with sparks and Ditto mixes bubbles with purple flowers. Reduced motion uses matching stills and disables the effects.
 
 ## Projects and images

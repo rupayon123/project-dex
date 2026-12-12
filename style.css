@@ -33,13 +33,17 @@ header .page {gap:clamp(20px,3vw,48px);min-height:82px}
 .brand {gap:10px;font:400 36px/.9 var(--pixel);text-decoration:none;white-space:nowrap;margin-right:auto}
 nav {gap:clamp(20px,3vw,42px)}
 nav a,footer .page>div a {font-size:16px;text-decoration:none;display:flex;min-height:44px;align-items:center;gap:5px}
-.theme-switch,.menu-switch,.links a,.button {
+.theme-switch,.sound-switch,.menu-switch,.links a,.button {
   display:inline-flex;align-items:center;justify-content:center;gap:12px;
   min-height:44px;padding:0 16px;border:2px solid var(--rim);border-radius:8px;
   background:var(--header);box-shadow:3px 3px 0 var(--shadow);text-decoration:none;
   font-size:16px;font-weight:730;cursor:pointer;
 }
-.theme-switch {width:44px;padding:0;position:relative;background:var(--sheet)}
+.settings {display:flex;gap:10px}
+.theme-switch,.sound-switch {width:44px;padding:0;position:relative;background:var(--sheet)}
+.sound-switch[aria-checked=true] {background:var(--display);color:var(--signal)}
+.sound-switch[aria-checked=true] .silent,.sound-switch[aria-checked=false] .waves {display:none}
+.sound-switch[aria-checked=false] .silent {fill:var(--accent)}
 .theme-switch input {position:absolute;inset:0;width:100%;height:100%;opacity:0;margin:0;cursor:pointer}
 .sun,input:checked+svg .moon {display:none}
 input:checked+svg .sun {display:block}
@@ -48,8 +52,8 @@ input:checked+svg .sun {display:block}
 .links a,.button {padding:0 22px;min-height:52px;gap:16px}
 .links .primary {background:var(--action);color:var(--on-action);border-color:var(--shadow)}
 .links a span {font:700 1.2em/1 system-ui}
-:is(.links a,.button,.theme-switch,.menu-switch):hover {transform:translate(-1px,-1px);box-shadow:4px 4px var(--shadow)}
-:is(.links a,.button,.theme-switch,.menu-switch):active {transform:translate(2px,2px);box-shadow:1px 1px var(--shadow)}
+:is(.links a,.button,.theme-switch,.sound-switch,.menu-switch):hover {transform:translate(-1px,-1px);box-shadow:4px 4px var(--shadow)}
+:is(.links a,.button,.theme-switch,.sound-switch,.menu-switch):active {transform:translate(2px,2px);box-shadow:1px 1px var(--shadow)}
 h1,h2,h3 {font:400 1em/.95 var(--pixel);text-wrap:balance}
 h1 {font-size:clamp(62px,8vw,112px)}
 h2 {font-size:clamp(42px,4.9vw,68px)}
@@ -190,7 +194,7 @@ footer .page>div {margin-left:auto;gap:24px}
   header .page {min-height:70px;padding-block:12px;flex-wrap:wrap;gap:12px}
   .brand {font-size:30px;gap:7px}
   .dex-mark {width:49px}
-  .theme-switch {margin-left:auto}
+  .settings {margin-left:auto}
   nav {width:100%;flex-wrap:wrap;gap:4px;justify-content:space-between;border-top:1px solid var(--rule);padding-top:8px}
   nav a {font-size:15px}
   .hero {grid-template-columns:minmax(0,1fr);gap:35px;padding-top:36px}
@@ -229,7 +233,7 @@ footer .page>div {margin-left:auto;gap:24px}
   .readout {padding:5px;font-size:18px}
 }
 @media(prefers-reduced-motion:no-preference) {
-  .button,.links a,.theme-switch,.menu-switch {transition:box-shadow .14s,transform .14s}
+  .button,.links a,.theme-switch,.sound-switch,.menu-switch {transition:box-shadow .14s,transform .14s}
 }
 
 /* Shared project viewer and vertically scrolling mobile index. */
@@ -945,7 +949,7 @@ nav .key-icon {width:23px;height:23px;flex:none;overflow:visible}
   @keyframes gem-light {50% {transform:scale(1.1);filter:drop-shadow(0 0 3px #ffba28)}}
   @keyframes letter-lift {22%,72% {transform:translateY(0)} 42%,54% {transform:translateY(-3px)}}
 }
-@media(min-width:751px) and (max-width:960px) {
+@media(min-width:751px) and (max-width:1050px) {
  header .page {gap:11px}
  header .brand {font-size:29px;gap:6px}
  header .dex-mark {width:44px}
@@ -1015,11 +1019,28 @@ header nav a[href="contact.html"] {--lag:-3.6s}
     @keyframes key-reflection {to {offset-distance:100%}}
   }
 }
-@media(min-width:751px) and (max-width:960px) {
+@media(min-width:751px) and (max-width:1050px) {
   header nav a {grid-template-columns:32px auto;gap:6px;padding-right:9px}
+}
+@media(min-width:751px) and (max-width:840px) {
+  header .page {gap:9px}
+  header .brand {font-size:24px;gap:5px}
+  header .dex-mark {width:38px}
+  header nav a {grid-template-columns:28px auto;gap:5px;padding-right:5px}
 }
 @media(max-width:750px) {
   header nav a {grid-template-columns:40px 1fr;gap:0;text-align:center;padding:0}
+}
+@media(max-width:440px) {
+  header .brand {font-size:clamp(22px,14vw - 29px,30px);gap:5px}
+  header .dex-mark {width:10vw}
+  .settings {gap:8px}
+  .menu-switch {padding-inline:7px;gap:5px}
+}
+@media(max-width:370px) {
+  .menu-switch {width:44px;font-size:0;gap:0}
+  .menu-switch .menu-symbol {font-size:24px;line-height:1}
+  .menu-switch[aria-expanded=false] .menu-symbol {font-size:0;width:20px;height:3px;background:currentColor;box-shadow:0 -7px,0 7px}
 }
 
 .challenge {
