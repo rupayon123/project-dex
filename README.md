@@ -1,10 +1,12 @@
 # Project Dex
 
-Rupayon Haldar’s personal portfolio. The [landing page](https://rupayon123.github.io/project-dex/) pairs a scrolling index with a project viewer. A separate [gallery](https://rupayon123.github.io/project-dex/projects.html) shows all eight projects together.
+Rupayon Haldar’s personal portfolio. The [landing page](https://rupayon123.github.io/project-dex/) opens with a profile, a six-member team and a project viewer. A separate [gallery](https://rupayon123.github.io/project-dex/projects.html) shows all eight projects together.
 
 ## Use the viewer
 
-Scroll down the homepage, select a marker below the screen, use the previous and next buttons or swipe horizontally on the display. When the viewer has keyboard focus, the arrow keys also change projects. Open a screenshot using the expand button. Escape closes the enlarged image.
+On desktop, choose Explore my work or the right arrow. The device moves left to reveal the selected project entry. Choose another entry with the arrow keys, the panel controls or the markers below the display. Escape or Back to profile restores the landing page. Each desktop entry has a direct link such as [MealMirror](https://rupayon123.github.io/project-dex/#meal).
+
+On phones the screen follows the scrolling project list. Swipe across it to change entries. The expand button opens full-size project screens. Escape closes the preview first. Reduced motion skips the transition and selects the original still sprites.
 
 ## Run locally
 
@@ -22,6 +24,6 @@ Keep the entries in `index.html`, `projects.html` and the image catalog in `proj
 
 ## Credits
 
-The team uses sprites from [Pokémon Database](https://pokemondb.net/sprites). The [female Pikachu GIF](https://img.pokemondb.net/sprites/black-white/anim/normal/pikachu-f.gif) and [matching PNG](https://img.pokemondb.net/sprites/black-white/normal/pikachu-f.png) are served unchanged. [Sylveon](https://pokemondb.net/sprites/sylveon) uses the original Bank PNG. The six animated sprites switch to still images when reduced motion is requested.
+The team uses sprites from [Pokémon Database](https://pokemondb.net/sprites). The [female Pikachu GIF](https://img.pokemondb.net/sprites/black-white/anim/normal/pikachu-f.gif) and [matching PNG](https://img.pokemondb.net/sprites/black-white/normal/pikachu-f.png) are served unchanged. The six animated sprites switch to still images when reduced motion is requested.
 
 Jersey 10 by the Soft Type Project Authors is bundled under the [SIL Open Font License](assets/type/OFL.txt). Pokémon and the Pokémon sprites belong to their respective owners. This independent portfolio has no affiliation with Pokémon.

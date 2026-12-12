@@ -208,30 +208,25 @@ footer .page>div {margin-left:auto;gap:24px}
   .button,.links a,.theme-switch,.menu-switch {transition:box-shadow .14s,transform .14s}
 }
 
-/* The viewer stays beside the index. The document owns all vertical scrolling. */
+/* Shared project viewer and vertically scrolling mobile index. */
 .journey {
   display:grid;grid-template-columns:minmax(0, .91fr) minmax(0,1.09fr);
   column-gap:clamp(32px,4.8vw,72px);align-items:start;
   padding-top:clamp(46px,7svh,96px);
 }
-.journey .intro {padding-bottom:clamp(58px,11svh,136px)}
 .journey h1 {font-size:clamp(88px,10.1vw,134px);letter-spacing:-.015em}
 .journey .links a {padding-inline:clamp(10px,1.1vw,17px);gap:9px}
 .journey .links {gap:13px}
-.profile-team {margin-top:clamp(24px,4vh,42px)}
-.profile-team ul {display:grid;grid-template-columns:repeat(7,minmax(0,1fr));padding:0;gap:clamp(4px,.52vw,9px);list-style:none}
-.profile-team picture {
-  display:grid;place-items:center;aspect-ratio:.92;
-  background:radial-gradient(ellipse 34% 5% at 50% 85%,#26334739 97%,transparent),var(--slot);
-  border:2px solid var(--team);box-shadow:inset 0 4px #282d4618,2px 2px var(--shadow);
-  border-radius:9px;position:relative;overflow:hidden;
-}
-.profile-team img {position:absolute;width:93%;height:80%;object-fit:contain;object-position:50% 72%}
-.profile-team li:nth-child(3) img {height:65%;top:18%}
-.profile-team li:nth-child(4) img {width:85%;top:12%}
-.profile-team li:nth-child(5) img {transform:scale(1.48)}
-@media(prefers-reduced-motion:reduce){.profile-team img[src$="pikachu-f.gif"] {transform:scale(1.86)}}
-.rig {position:sticky;top:clamp(12px,calc(50svh - 276px),24svh);grid-area:1/2/3/3;z-index:2}
+.profile-team {grid-column:1/-1;display:flex;align-items:center;gap:clamp(20px,3vw,42px);padding:15px 22px 15px 30px;background:var(--team);border:3px solid var(--rim);box-shadow:4px 4px var(--shadow),inset 0 3px #ffffff24;border-radius:16px}
+.profile-team h2 {display:flex;align-items:center;color:#fff5d7;font-size:36px;white-space:nowrap;gap:13px}
+.profile-team h2 span,.ball {width:23px;height:23px;border-radius:50%;background:linear-gradient(#ff6976 42%,#27253e 42% 58%,#fff4dc 58%);display:grid;place-items:center}
+.profile-team h2 span:after,.ball:after {content:"";width:6px;height:6px;background:#fff4dc;border:3px solid #27253e;border-radius:50%}
+.profile-team ul {list-style:none;padding:0;flex:1;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:clamp(6px,1vw,16px)}
+.profile-team picture {display:flex;align-items:center;justify-content:center;background:radial-gradient(ellipse 33% 6% at 50% 84%,#282d463d 98%,transparent 100%),var(--slot);border-radius:8px;box-shadow:inset 0 4px #282d462b;height:86px;overflow:hidden}
+.profile-team img {width:84%;height:76%;object-fit:contain;object-position:50% 70%}
+@media(prefers-reduced-motion:reduce){.profile-team img[src$="pikachu-f.gif"] {transform:scale(1.88)}}
+
+.rig {position:sticky;top:clamp(12px,calc(50svh - 276px),24svh);grid-area:1/2;z-index:2}
 .rig .console {padding-bottom:10px}
 .rig .lamps {height:clamp(55px,5.2vw,72px)}
 .scene,.capture {background:#182037;overflow:hidden}
@@ -264,7 +259,7 @@ footer .page>div {margin-left:auto;gap:24px}
 .console-help a:hover,.patch:hover strong {text-decoration:underline}
 .console-help a:first-child {color:var(--signal)}
 .console-help span {font:bold 24px var(--mono)}
-.feed {grid-area:2/1;padding-bottom:clamp(65px,18svh,220px)}
+.feed {grid-area:3/1/4/-1;padding-top:42px}
 .feed h2 {font-size:clamp(42px,4vw,58px)}
 .entry {padding:clamp(26px,3.3vw,48px) 0;border-top:2px solid var(--rule);scroll-margin-top:20vh;position:relative}
 .entry:last-child {border-bottom:2px solid var(--rule)}
@@ -281,7 +276,6 @@ footer .page>div {margin-left:auto;gap:24px}
 .actions a:first-child {color:var(--accent)}
 .actions a:hover {text-decoration-style:double}
 .beyond,.outro {border-top:3px solid var(--rim);padding-top:clamp(34px,4.2vw,58px);margin-top:clamp(48px,6vw,90px)}
-.journey+.beyond {margin-top:12px}
 .beyond h2,.outro h2 {margin-top:10px}
 .field-notes,.patches,.directory,.proof-images {display:grid;gap:var(--gap)}
 .field-notes,.patches {margin-top:30px}
@@ -337,9 +331,6 @@ html:has(dialog[open]) {overflow:hidden}
   .journey .intro p {font-size:clamp(16px,3.8vw,18px);line-height:1.45;max-width:52ch}
   .journey .links {gap:10px;margin-top:18px}
   .journey .links a {font-size:14px;padding-inline:10px;min-height:44px}
-  .profile-team {margin-top:24px;max-width:490px}
-  .profile-team ul {gap:5px}
-  .profile-team picture {border-radius:7px}
   .rig {padding-top:6px;top:0;background:var(--paper);box-shadow:0 8px 8px var(--paper);margin-inline:-1px}
   .rig .console {max-width:min(100%,470px);margin-inline:auto;padding:0 4% 6px}
   .rig .lamps {height:48px;gap:6px}
@@ -372,7 +363,6 @@ html:has(dialog[open]) {overflow:hidden}
   .journey .links a {gap:5px;padding-inline:8px}
   .journey .links a:not(.primary) span {display:none}
   .journey .links a:not(.primary) {flex-grow:1}
-  .profile-team picture {border-width:1.5px}
 }
 @media(max-width:360px){
   .journey .links a {font-size:13px;padding-inline:6px}
@@ -380,7 +370,6 @@ html:has(dialog[open]) {overflow:hidden}
   .readout {font-size:18px;padding-inline:4px}
   .count {font-size:12px}
   .console-help {font-size:13px}
-  .profile-team ul {gap:4px}
 }
 @media(max-width:800px) and (max-height:680px){
   .rig .lamps {height:37px}
@@ -407,7 +396,7 @@ html:has(dialog[open]) {overflow:hidden}
 }
 /* Short, wide screens still have space for the display beside the text. */
 @media (min-width:640px) and (max-height:490px) {
-  .journey {display:grid;grid-template-columns:minmax(0,.93fr) minmax(0,1.07fr);gap:0 25px}
+  .journey {display:grid;grid-template-columns:minmax(0,.93fr) minmax(0,1.07fr);column-gap:25px}
   .journey h1 {font-size:clamp(57px,8vw,80px)}
   .journey h1 em {display:block}
   .journey .intro .over {font-size:11px}
@@ -434,4 +423,131 @@ html:has(dialog[open]) {overflow:hidden}
   .rig .screen {aspect-ratio:1.98}
   .rig .console-help {display:none}
   .rig .console {border-width:3px}
+}
+/* A full-width party tray, independent of the project screen. */
+.home {padding-bottom:0}
+.entry-heading {display:none}
+.wide.reading .entry-heading {display:block}
+.journey {row-gap:clamp(22px,3.4vh,42px);padding-block:clamp(30px,5.4svh,78px)}
+.profile-team {align-self:center}
+.entry-band,.entry-nav,.built {display:none}
+.entry .stack span+span:not(:nth-child(2))::before {content:" · "}
+.journey:not(.wide) .rig {align-self:start}
+.journey:not(.wide) .profile-team {margin-top:18px}
+@media(max-width:1024px){
+  .profile-team {padding:14px;gap:18px}
+  .profile-team h2 {font-size:30px;gap:8px}
+  .profile-team picture {height:76px}
+}
+@media(max-width:800px){
+  .profile-team {display:block}
+  .profile-team h2 {margin-bottom:12px}
+  .profile-team picture {height:70px}
+  .profile-team ul {gap:8px}
+  .journey {padding:30px 0 28px}
+  .journey:not(.wide) .feed {padding:38px 0 10vh}
+}
+@media(max-width:590px){
+  .profile-team {padding:12px}
+  .profile-team ul {grid-template-columns:repeat(3,minmax(0,1fr))}
+  .profile-team picture {height:clamp(60px,16vw,78px)}
+}
+@media(min-width:801px),(min-width:640px) and (max-height:490px) {
+  .home {display:grid;align-items:center;min-height:calc(100svh - 84px)}
+  .journey {align-items:center}
+  .journey .intro {padding-bottom:0}
+  .journey .rig {position:relative;top:auto;align-self:center}
+  .journey:not(.wide) .feed {width:100%}
+  .journey:not(.wide) .rig {align-self:center}
+}
+
+/* Wide screens have two distinct views. Without JS the full index remains. */
+.wide {--copy:minmax(0,.91fr);--device:minmax(0,1.09fr);grid-template-columns:var(--copy) var(--device);width:100%;overflow-anchor:none}
+.wide.reading {grid-template-columns:var(--device) var(--copy)}
+.wide:not(.reading) .feed,.wide.reading :is(.intro,.profile-team),.wide .entry:not(.is-current),.wide .serial {display:none}
+.wide .profile-team {grid-row:2}
+.wide.reading .rig {grid-area:1/1}
+.wide .feed {grid-area:1/2;align-self:stretch;padding:0;min-width:0;display:flex;flex-direction:column}
+.wide .feed .section {position:absolute;width:1px;height:1px;clip-path:inset(50%);overflow:hidden}
+.wide .feed .section a {display:none}
+.wide .entry {
+  display:flex;flex-direction:column;flex:1;border:3px solid var(--rim);border-radius:18px;overflow:hidden;
+  box-shadow:5px 6px var(--shadow);background:var(--header);padding:0;
+}
+.wide .entry.is-current::before {display:none}
+.wide .entry-band {
+  display:flex;align-items:center;gap:12px;padding:13px clamp(18px,2vw,30px);
+  font:400 30px/1 var(--pixel);background:var(--team);color:#fff6db;
+  border-bottom:3px solid var(--rim);box-shadow:inset 0 3px #ffffff1a
+}
+.wide .entry-number {margin-left:auto;color:#ffdf73;font:700 17px/1.45 var(--mono);white-space:nowrap}
+.wide .entry-copy {display:flex;flex-direction:column;justify-content:center;flex:1;padding:clamp(21px,2.3vw,34px)}
+.wide .entry .meta {font-size:13px;letter-spacing:.09em;gap:9px}
+.wide .entry .meta:before {content:'';width:11px;height:11px;background:var(--signal);box-shadow:inset 0 -3px #0003;border-radius:2px}
+.wide .entry h3 {font-size:clamp(42px,4.7vw,68px);margin:8px 0 18px;line-height:.88;letter-spacing:-.012em}
+.wide .entry h3 a:hover {color:inherit}
+.wide .entry p {font-size:clamp(16px,1.32vw,18px);line-height:1.52;max-width:49ch}
+.wide .entry .stack {display:flex;align-items:center;flex-wrap:wrap;gap:7px;margin:22px 0 18px;color:var(--ink);font-size:14px}
+.wide .stack .built {display:inline-block;margin-right:5px;color:var(--muted);font-size:13px}
+.wide .stack span:not(.built) {background:var(--display);padding:4px 10px;border-radius:5px}
+.wide .entry .stack span::before {display:none}
+.wide .actions {margin-top:auto;border-top:2px dashed var(--rule);padding-top:20px;gap:4px 16px}
+.wide .actions a:first-child {border:2px solid var(--shadow);background:var(--action);color:var(--on-action);padding:0 14px;box-shadow:3px 3px var(--shadow);border-radius:7px;text-decoration:none;gap:9px}
+.wide .actions a:first-child:hover {transform:translateY(-1px);box-shadow:3px 4px var(--shadow)}
+.wide .entry-nav {display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:10px}
+.entry-nav button {display:flex;align-items:center;gap:10px;padding:0;min-height:44px;font-size:15px;font-weight:700;border:0}
+.entry-nav button span {font:700 23px/1 var(--mono)}
+.entry-nav button:hover {text-decoration:underline;text-underline-offset:5px}
+#next-entry {color:var(--signal)}
+.wide .console-help {margin-top:10px}
+.wide .readout {min-width:0}
+.wide .rail a {min-height:39px}
+.wide .intro .links a.primary {min-width:0}
+@media(max-width:1050px){
+  .wide {column-gap:clamp(24px,3.6vw,40px)}
+  .wide .entry-band {font-size:26px;padding:12px 16px}
+  .wide .entry-number {font-size:15px}
+  .wide .entry-copy {padding:20px}
+  .wide .entry .stack {margin:16px 0;font-size:13px}
+  .wide .actions {font-size:14px;gap:0 12px;padding-top:15px}
+  .wide .actions a:first-child {padding:0 11px}
+  .wide .stack .built {display:none}
+}
+@media(max-height:820px) and (min-width:801px){
+  .wide {padding-block:clamp(20px,3svh,38px);row-gap:clamp(12px,2svh,26px)}
+  .wide .rig {max-width:min(100%,max(380px,71svh));width:100%;justify-self:center}
+  .wide .lamps {height:clamp(52px,7.5svh,65px)}
+  .wide .lamps i:first-child {width:41px}
+  .wide .rig .console {padding-bottom:7px}
+  .wide .rail a {min-height:33px}
+  .wide .console-help {margin-top:6px}
+  .wide .profile-team {padding-block:11px}
+  .wide .profile-team picture {height:clamp(61px,9.6svh,80px)}
+}
+@media(max-width:800px) and (max-height:490px) {
+  .wide {padding-block:18px}
+  .wide .entry-band {font-size:22px;padding:8px 12px;gap:8px}
+  .wide .entry-number {font-size:13px}
+  .wide .entry-copy {padding:14px}
+  .wide .entry h3 {font-size:36px;margin-block:8px 12px}
+  .wide .entry p {font-size:15px;line-height:1.38}
+  .wide .entry .stack {margin:12px 0}
+  .wide .actions {margin-top:10px;padding-top:10px}
+}
+
+@media(min-width:1051px) {
+  .wide .actions {font-size:14px;column-gap:13px}
+  .wide .actions a:first-child {padding-inline:12px}
+}
+@media(prefers-reduced-motion:no-preference) {
+  .wide .entry.is-current::after {
+    content:'';position:absolute;inset:0 0 auto;height:2px;opacity:0;pointer-events:none;
+    background:var(--signal);box-shadow:0 -6px 8px var(--display);
+    animation:scan .5s .12s ease-out;
+  }
+  @keyframes scan {
+    0% {top:58px;opacity:0}
+    15% {opacity:.32}
+    100% {top:100%;opacity:0}
+  }
 }
