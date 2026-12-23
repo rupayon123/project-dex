@@ -16,7 +16,7 @@ Select a team slot to cycle through its stages. The final slot cycles through sh
 
 ## Projects and images
 
-1. [GTA Free STEM](https://gta-free-stem.pages.dev/) combines the web directory, native [iOS](https://github.com/rupayon123/gta-free-stem-ios) and [Android](https://github.com/rupayon123/gta-free-stem-android) apps. The gallery shows the public homepage, current web search and dark mode map alongside iPhone Simulator and December 23 Android Emulator captures of the bundled preview.
+1. [GTA Free STEM](https://gta-free-stem.pages.dev/) combines a web directory and native [iOS app](https://github.com/rupayon123/gta-free-stem-ios). The gallery shows the public homepage, the web app’s 3D map and Browse on an iPhone simulator.
 2. [Local GTA & Ontario Event Hunter](https://local-gta-event-scraper.pages.dev/) brings Ontario festivals, markets and expos into a searchable directory and calendar. The gallery shows the public homepage, attendance estimates and their sources, the calendar and mobile event details. [Source code](https://github.com/rupayon123/local-gta-event-scraper).
 3. [Research and field work](https://rupayon123.github.io/project-dex/research.html) links to York University’s conference abstracts and the public field project log.
 4. [MealMirror](https://github.com/rupayon123/MealMirror) is my planned submission for [Apple’s Swift Student Challenge](https://developer.apple.com/swift-student-challenge/) in February 2027. The gallery shows the welcome screen and a frame from the opening animation of the Build 59 SwiftUI prototype, captured in phone-sized Mac Catalyst windows.

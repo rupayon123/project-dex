@@ -4,47 +4,19 @@ const catalog = [
     "title": "GTA Free STEM",
     "images": [
       [
-        "gta-web-home",
-        "Web · Home",
-        "Public website · Pick one of eight illustrated topics or find activities by city and age.",
-        [
-          0.28,
-          0.29
-        ]
+        "gta-free-stem-live-landing.jpg",
+        "Web Home",
+        "The GTA Free STEM homepage with topic icons and an Explore activities button."
       ],
       [
-        "gta-ios-home",
-        "iOS · Home",
-        "iPhone Simulator · Find free STEM activities by topic or location on the GTA Free STEM home screen."
+        "gta-free-stem-live-3d-map.jpg",
+        "3D Map",
+        "The website’s dark-mode 3D map with raised buildings and a cluster of program locations."
       ],
       [
-        "gta-android-browse-dec23",
-        "Android · Browse",
-        "Android Emulator · Browse the bundled preview and switch between list and map."
-      ],
-      [
-        "gta-web-opportunities",
-        "Web · Browse",
-        "The live search lists free activities with filters and a map toggle."
-      ],
-      [
-        "gta-web-browse-dark",
-        "Web · Map",
-        "Public website · Explore the map in dark mode and save a search in this browser.",
-        [
-          0.63,
-          0.82
-        ]
-      ],
-      [
-        "ios-details",
-        "iOS · Activity",
-        "iPhone simulator · An event page with the time, age range and saved activity option."
-      ],
-      [
-        "gta-android-home-dec23",
-        "Android · Home",
-        "Android Emulator · Search the bundled preview by city, age or category."
+        "gta-free-stem-ios-browse.jpg",
+        "iOS Browse",
+        "GTA Free STEM on an iPhone simulator, showing search, filters and a Toronto Public Library robotics activity."
       ]
     ]
   },
@@ -165,7 +137,7 @@ const pan = byId('pan');
 const strip = byId('shots');
 const magnify = byId('magnify');
 let selected, shot = 0, enlarged = false;
-const source = file => 'assets/projects/' + file + '.webp';
+const source = file => 'assets/projects/' + (file.endsWith('.jpg') ? file : file + '.webp');
 
 // The fourth field optionally centres the Zoom button on the subject.
 // A direct tap chooses its own point inside the fitted image, excluding margins.
