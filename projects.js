@@ -52,6 +52,11 @@ const catalog = [
     "title": "Local GTA & Ontario Event Hunter",
     "images": [
       [
+        "event-home-desktop",
+        "Homepage",
+        "The live homepage introduces the Ontario event directory and links to the agent skill."
+      ],
+      [
         "event-attendance-desktop",
         "Attendance and sources",
         "Festival cards show published figures and attendance estimates alongside their sources."
@@ -77,13 +82,8 @@ const catalog = [
     "images": [
       [
         "meal-build59-welcome-light",
-        "Welcome · Light",
+        "Welcome",
         "Build 59, Mac Catalyst preview · Choose a photo, type a food name or try a practice meal."
-      ],
-      [
-        "meal-build59-welcome-dark",
-        "Welcome · Dark",
-        "Build 59, Mac Catalyst preview · The same welcome screen in dark appearance."
       ],
       [
         "meal-build59-startup-dark",
