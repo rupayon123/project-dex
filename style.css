@@ -594,6 +594,9 @@ html:has(dialog[open]) {overflow:hidden}
 :is(.stem,.mark-stem,[data-entry=stem]) {
   --band:#104955;--foil:#82f6df;--rim-light:#46efef;--icon:'♛';
 }
+:is(.event-hunter,.mark-event-hunter,[data-entry=event-hunter]) {
+  --band:#194955;--foil:#dbfcf4;--rim-light:#74ebc6;
+}
 :is(.meal,.mark-meal,[data-entry=meal]) {
   --band:#572e6e;--foil:#ffcff4;--rim-light:#ff9eef;--icon:'✦';
 }
@@ -612,20 +615,21 @@ html:has(dialog[open]) {overflow:hidden}
   .rail .start::before,.rail .start.past::before {height:16px}
   .rail .start svg {width:13px;height:13px}
 }
-.rail a:is(.mark-stem,.mark-meal,.mark-research)::before {
+.rail a:is(.mark-stem,.mark-event-hunter,.mark-meal,.mark-research)::before {
   height:18px;
   background:linear-gradient(112deg,transparent 31%,var(--glint) 48%,transparent 62%) 110% 0/260% 100%,var(--band);
   border-color:#221e35;
   box-shadow:inset 0 2px #fffa,0 0 7px var(--rim-light);
 }
 .mark-stem {--glint:#22c9c79c}
+.mark-event-hunter {--glint:#74ebc69c}
 .mark-meal {--glint:#e975c59c}
 .mark-research {--glint:#eeaf509c}
 .rail a:is(.mark-stem,.mark-meal,.mark-research)::after {
   content:var(--icon);color:var(--foil);position:absolute;pointer-events:none;
   font:700 15px/1 var(--mono);text-shadow:0 0 5px var(--rim-light);
 }
-.rail a:is(.mark-stem,.mark-meal,.mark-research)[aria-current]::before {
+.rail a:is(.mark-stem,.mark-event-hunter,.mark-meal,.mark-research)[aria-current]::before {
   height:21px;border-color:white;box-shadow:0 0 0 2px #272138,0 0 11px 3px var(--rim-light);
 }
 .rail a[aria-current] {z-index:1}
@@ -633,27 +637,27 @@ html:has(dialog[open]) {overflow:hidden}
   .rail a:hover::before {border-color:white;box-shadow:0 0 8px #fff7c1}
 }
 @media(max-width:800px),(max-height:490px) {
-  .rail a:is(.mark-stem,.mark-meal,.mark-research)::before {height:15px}
+  .rail a:is(.mark-stem,.mark-event-hunter,.mark-meal,.mark-research)::before {height:15px}
   .rail a:is(.mark-stem,.mark-meal,.mark-research)::after {font-size:13px}
-  .rail a:is(.mark-stem,.mark-meal,.mark-research)[aria-current]::before {height:18px}
+  .rail a:is(.mark-stem,.mark-event-hunter,.mark-meal,.mark-research)[aria-current]::before {height:18px}
 }
-:is([data-entry=stem],[data-entry=meal],[data-entry=research]) .deck-action {
+:is([data-entry=stem],[data-entry=event-hunter],[data-entry=meal],[data-entry=research]) .deck-action {
   color:var(--foil);overflow:hidden;
   background:linear-gradient(108deg,transparent 56%,#ffffff15 56% 60%,transparent 60% 62%,#ffffff12 62% 64%,transparent 64%),var(--band);
   box-shadow:inset 0 2px #ffffff38,inset 0 -3px #090e253b,0 3px #981e3b;
 }
-:is([data-entry=stem],[data-entry=meal],[data-entry=research]) .deck-action:is(:hover,:focus-visible) {
+:is([data-entry=stem],[data-entry=event-hunter],[data-entry=meal],[data-entry=research]) .deck-action:is(:hover,:focus-visible) {
   color:white;background:var(--band);box-shadow:inset 0 0 0 2px var(--foil),0 0 9px var(--rim-light);
 }
-:is([data-entry=stem],[data-entry=meal],[data-entry=research]) .deck-action :is(.count,b) {color:inherit}
-:is([data-entry=stem],[data-entry=meal],[data-entry=research]) .deck-action::before {
+:is([data-entry=stem],[data-entry=event-hunter],[data-entry=meal],[data-entry=research]) .deck-action :is(.count,b) {color:inherit}
+:is([data-entry=stem],[data-entry=event-hunter],[data-entry=meal],[data-entry=research]) .deck-action::before {
   content:'';position:absolute;inset:0;
   background:linear-gradient(115deg,transparent 39%,#ffffff26 49%,transparent 57%) 120% 0/260% 100%;
   pointer-events:none;
 }
 @media(prefers-reduced-motion:no-preference) {
-  .rail :is(.mark-stem,.mark-meal,.mark-research)::before,
-  :is([data-entry=stem],[data-entry=meal],[data-entry=research]) .deck-action::before {
+  .rail :is(.mark-stem,.mark-meal,.mark-research,.mark-event-hunter[aria-current])::before,
+  :is([data-entry=stem],[data-entry=event-hunter],[data-entry=meal],[data-entry=research]) .deck-action::before {
     animation:foil-pass 3.6s ease-in-out infinite;
   }
   .rail .mark-stem::after {animation:ace-crown 3.6s ease-in-out infinite}
@@ -685,7 +689,6 @@ html:has(dialog[open]) {overflow:hidden}
 .archive em {color:#261e33;background:#ffdb72;border-radius:1cqw;padding:.9cqw 2.4cqw;font:400 5cqw/1 var(--pixel)}
 /* Each special entry is also named so its distinction survives monochrome. */
 :where(.entry,.listing) {--band:#302e48;--foil:#fff3cd}
-.event-hunter {--band:#194955;--foil:#dbfcf4}
 .entry-band,.wide .entry-band {
   background:linear-gradient(104deg,var(--band) 0 66%,#ffffff18 66% 69%,transparent 69% 70%,#ffffff13 70% 72%,transparent 72%),var(--band);
   color:var(--foil)
@@ -734,15 +737,31 @@ html:has(dialog[open]) {overflow:hidden}
 .journey:not(.wide) .entry .actions {margin-top:4px}
 .journey:not(.wide) .entry .meta {font-size:13px}
 /* Each special band repeats its marker’s motif. */
-:is(.entry,.listing):is(.stem,.meal,.research) .entry-band {position:relative;overflow:hidden;isolation:isolate}
-:is(.entry,.listing):is(.stem,.meal,.research) .ball {position:relative;flex:none}
-:is(.entry,.listing):is(.stem,.meal,.research) .entry-band::before {
+:is(.entry,.listing):is(.stem,.event-hunter,.meal,.research) .entry-band {position:relative;overflow:hidden;isolation:isolate}
+:is(.entry,.listing):is(.stem,.event-hunter,.meal,.research) .ball {position:relative;flex:none}
+:is(.entry,.listing):is(.stem,.event-hunter,.meal,.research) .entry-band::before {
   content:'';position:absolute;opacity:0;pointer-events:none;z-index:-1;
 }
 :is(.entry,.listing).stem .entry-band::before {
   height:48%;width:44px;left:50%;top:26%;
   background:repeating-linear-gradient(90deg,#73fff2 0 6px,transparent 6px 14px);
   transform:skew(-23deg);
+}
+.rail .mark-event-hunter::after,
+:is(.entry,.listing).event-hunter .ball {
+  background:url("assets/event-hunter-dragon.png") 0 0 / 200% 100% no-repeat;
+  image-rendering:pixelated;
+}
+.rail .mark-event-hunter::after {
+  content:'';position:absolute;width:16px;height:16px;pointer-events:none;
+}
+:is(.entry,.listing).event-hunter .ball {
+  width:28px;height:28px;border-radius:0;
+}
+:is(.entry,.listing).event-hunter .ball::after {content:none}
+:is(.entry,.listing).event-hunter .entry-band::before {
+  top:60%;left:34px;height:3px;width:3px;
+  background:#b9ffec;box-shadow:9px 6px #ffda89,16px -7px #84f9d0;
 }
 :is(.entry,.listing).meal .entry-band::before {
   content:'✦';left:50%;top:50%;font:22px/1 var(--mono);color:white;
@@ -755,6 +774,11 @@ html:has(dialog[open]) {overflow:hidden}
 @media(prefers-reduced-motion:no-preference) {
   :is(.entry.is-current,.listing).stem .ball {animation:ace-crown 3.6s ease-in-out infinite}
   :is(.entry.is-current,.listing).stem .entry-band::before {animation:ace-trail 3.6s ease-in-out infinite}
+  .rail .mark-event-hunter[aria-current]::after,
+  :is(.entry.is-current,.listing).event-hunter .ball {
+    animation:dragon-flight 3.6s ease-in-out infinite,dragon-wings 3.6s steps(1,end) infinite;
+  }
+  :is(.entry.is-current,.listing).event-hunter .entry-band::before {animation:dragon-sparks 3.6s ease-out infinite}
   :is(.entry.is-current,.listing).meal .ball {animation:shiny-twirl 3.6s ease-in-out infinite}
   :is(.entry.is-current,.listing).meal .entry-band::before {animation:shiny-stars 3.6s ease-in-out infinite}
   :is(.entry.is-current,.listing).research .ball {animation:legendary-star 3.6s ease-in-out infinite}
@@ -768,6 +792,20 @@ html:has(dialog[open]) {overflow:hidden}
     from {transform:translateX(-230%) skew(-23deg)}
     42% {opacity:.43}
     88%,to {transform:translateX(230%) skew(-23deg);opacity:0}
+  }
+  @keyframes dragon-flight {
+    0%,22%,76%,to {transform:none}
+    39% {transform:translate(1px,-3px) rotate(-10deg)}
+    53% {transform:translate(2px,-4px) rotate(5deg);filter:drop-shadow(0 0 4px #74ebc6)}
+  }
+  @keyframes dragon-wings {
+    0%,36%,51%,to {background-position:0 0}
+    29%,45% {background-position:100% 0}
+  }
+  @keyframes dragon-sparks {
+    0%,27% {opacity:0;transform:translate(0,0) scale(.65)}
+    43% {opacity:.85}
+    66%,to {opacity:0;transform:translate(23px,-12px) scale(.85)}
   }
   @keyframes shiny-twirl {
     20% {transform:rotate(0)}
