@@ -2,6 +2,8 @@
 
 [Rupayon Haldar’s portfolio](https://rupayon123.github.io/project-dex/) has six entries. The [project gallery](https://rupayon123.github.io/project-dex/projects.html) shows all six together.
 
+![Project Dex gallery with GTA Free STEM and Local GTA & Ontario Event Hunter side by side](assets/project-gallery.webp)
+
 ## Browse
 
 The top LCD shows the current entry. The blue lens on the right projects the next entry as you navigate. Press the screen or the gold forward key to see GTA Free STEM. The blue key goes back. The crown, sparkle and diamond markers match the Ace, Shiny and Legendary headers. Hover over or focus a bottom marker to preview the entry name. On desktop, scroll over the device or entry, use the arrows or select a marker. On phones, scroll down the page or swipe across the screen. Previous from the workbench opens the last entry. The arrows wrap between entries 01 and 06. The illuminated house returns to the workbench.
@@ -14,12 +16,12 @@ Select a team slot to cycle through its stages. The final slot cycles through sh
 
 ## Projects and images
 
-1. [GTA Free STEM](https://gta-free-stem.pages.dev/) combines the web directory, native [iOS](https://github.com/rupayon123/gta-free-stem-ios) and [Android](https://github.com/rupayon123/gta-free-stem-android) apps. The gallery shows the public homepage and dark mode map alongside iPhone Simulator and Android Emulator captures.
-2. [MealMirror](https://github.com/rupayon123/MealMirror) is my planned submission for [Apple’s Swift Student Challenge](https://developer.apple.com/swift-student-challenge/) in February 2027. The first three images are iPad and iPhone design previews. The next three are iPhone Simulator captures from an earlier build. All label exercises use fictional practice data.
-3. [PipHackLup](https://piphacklup.vercel.app/) includes the local demo of its new website, mentor queue and team browser.
-4. [Arduino Blocks Lab](https://rupayon123.github.io/arduino-blocks-lab/) shows the local Blink debugger, simulator and generated C++.
-5. [RallyRibbon](https://github.com/rupayon123/weekzer0/tree/pilot/weekzer0-school-guide) is an open-source event platform for orientations, proms, graduations and community events. The [pilot tour](https://github.com/rupayon123/weekzer0/blob/pilot/weekzer0-school-guide/docs/TOUR.md) covers invitation design, schedules and QR ticket check-in. Screens show fictional examples from the public pilot.
-6. [Research and field work](https://rupayon123.github.io/project-dex/research.html) links to York University’s conference abstracts and the public field project log.
+1. [GTA Free STEM](https://gta-free-stem.pages.dev/) combines the web directory, native [iOS](https://github.com/rupayon123/gta-free-stem-ios) and [Android](https://github.com/rupayon123/gta-free-stem-android) apps. The gallery shows the public homepage, current web search and dark mode map alongside iPhone Simulator and Android Emulator captures.
+2. [Local GTA & Ontario Event Hunter](https://local-gta-event-scraper.pages.dev/) brings Ontario festivals, markets and expos into a searchable directory and calendar. The gallery shows attendance estimates and their sources, the calendar and mobile event details. [Source code](https://github.com/rupayon123/local-gta-event-scraper).
+3. [Research and field work](https://rupayon123.github.io/project-dex/research.html) links to York University’s conference abstracts and the public field project log.
+4. [MealMirror](https://github.com/rupayon123/MealMirror) is my planned submission for [Apple’s Swift Student Challenge](https://developer.apple.com/swift-student-challenge/) in February 2027. The first three images are iPad and iPhone design previews. The other four are iPhone Simulator prototype captures, including the light and dark welcome screens. All label exercises use fictional practice data.
+5. [PipHackLup](https://piphacklup.vercel.app/) shows the public site and its fictional dashboard demo alongside the mentor queue and team browser previews.
+6. [Arduino Blocks Lab](https://rupayon123.github.io/arduino-blocks-lab/) shows the public blocks workspace and Uno circuit alongside the local Blink debugger, simulator and generated C++.
 
 ## Website privacy
 
@@ -33,6 +35,6 @@ Keep the entries in `index.html`, `projects.html` and the image catalog in `proj
 
 ## Credits
 
-[Pokémon Database](https://pokemondb.net/sprites) supplies the Black and White GIFs and still images for all 14 team stages and [Lickilicky](https://pokemondb.net/sprites/lickilicky). The final slot uses [shiny Metagross](https://img.pokemondb.net/sprites/black-white/anim/shiny/metagross.gif), [shiny Beldum](https://img.pokemondb.net/sprites/black-white/anim/shiny/beldum.gif) and [shiny Metang](https://img.pokemondb.net/sprites/black-white/anim/shiny/metang.gif). [Pikachu](https://img.pokemondb.net/sprites/black-white/anim/normal/pikachu-f.gif) uses the female Black and White sprite.
+[Pokémon Database](https://pokemondb.net/sprites) supplies the Black and White GIFs and still images for all 14 team stages. The final slot uses [shiny Metagross](https://img.pokemondb.net/sprites/black-white/anim/shiny/metagross.gif), [shiny Beldum](https://img.pokemondb.net/sprites/black-white/anim/shiny/beldum.gif) and [shiny Metang](https://img.pokemondb.net/sprites/black-white/anim/shiny/metang.gif). [Pikachu](https://img.pokemondb.net/sprites/black-white/anim/normal/pikachu-f.gif) uses the female Black and White sprite.
 
 Jersey 10 by the Soft Type Project Authors is bundled under the [SIL Open Font License](assets/type/OFL.txt). Pokémon and the sprites belong to their respective owners. This independent portfolio has no affiliation with Pokémon.

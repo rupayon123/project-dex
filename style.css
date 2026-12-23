@@ -667,17 +667,15 @@ html:has(dialog[open]) {overflow:hidden}
 .trio b {color:#103e4b;font:800 2.9cqw/1 var(--mono);letter-spacing:.02em}
 .trio img,.meal-pics img {width:100%;border:2px solid #242239;border-radius:1cqw;box-shadow:.6cqw .7cqw #1924444d;max-height:41cqw;object-fit:contain;background:white}
 .trio>div:not(:first-child) img {border-radius:1.8cqw}
+.event-pics {display:grid;grid-template-columns:minmax(0,3.4fr) minmax(0,1fr);align-items:center;gap:3.5%;height:100%;padding:4%;background:linear-gradient(120deg,#dff7f1,#81bccc)}
+.event-pics img {width:100%;max-height:43cqw;object-fit:contain;border:2px solid #242239;border-radius:1cqw;background:white;box-shadow:.6cqw .7cqw #1924444d}
+.event-pics img+img {border-radius:2cqw}
 .meal-pics {gap:2%;background:linear-gradient(132deg,#c2aff8,#ffe0f0 48%,#ff99c4)}
 .meal-pics img {width:auto;height:min(49cqw,93%);max-height:none;border-radius:1.7cqw}
 .meal-pics img+img {border-radius:2cqw}
 .scene.pip>img,.capture.pip>img,.scene.arduino>img,.capture.arduino>img {object-fit:cover;object-position:center top}
-.wip,.archive {display:flex;flex-direction:column;justify-content:center;align-items:center;height:100%;text-align:center}
-.wip {background:radial-gradient(#dc99a752 .8px,transparent 1.1px) 0 0 / 10px 10px,#fff0dc;color:#411e42;gap:1%}
-.wip picture {height:55%}
-.wip picture img {height:100%;width:auto;object-fit:contain;image-rendering:pixelated}
-.wip span,.archive span {font:750 2.8cqw/1.35 var(--mono);text-transform:uppercase;letter-spacing:.1em}
-.wip span {background:#632d55;color:#ffedf3;font-size:2.6cqw;padding:.6cqw 2.4cqw;border-radius:1cqw}
-.wip strong {font:400 6.4cqw/1 var(--pixel)}
+.archive {display:flex;flex-direction:column;justify-content:center;align-items:center;height:100%;text-align:center}
+.archive span {font:750 2.8cqw/1.35 var(--mono);text-transform:uppercase;letter-spacing:.1em}
 .archive {gap:5%;background:radial-gradient(ellipse at 50% 120%,#855414,transparent 63%),radial-gradient(ellipse at 45% 40%,#373465,#161930 88%);color:#fff2b3}
 .archive strong {font:400 14cqw/.88 var(--pixel);letter-spacing:.045em;color:#ffe287;text-shadow:0 .7cqw #9d5d2c,0 0 4cqw #ffc43d62}
 .archive strong::before,.archive strong::after {content:'✦';font:5cqw/1 var(--mono);vertical-align:middle;color:#fff1ad}
@@ -687,7 +685,7 @@ html:has(dialog[open]) {overflow:hidden}
 .archive em {color:#261e33;background:#ffdb72;border-radius:1cqw;padding:.9cqw 2.4cqw;font:400 5cqw/1 var(--pixel)}
 /* Each special entry is also named so its distinction survives monochrome. */
 :where(.entry,.listing) {--band:#302e48;--foil:#fff3cd}
-.week {--band:#67274b;--foil:#ffdcac}
+.event-hunter {--band:#194955;--foil:#dbfcf4}
 .entry-band,.wide .entry-band {
   background:linear-gradient(104deg,var(--band) 0 66%,#ffffff18 66% 69%,transparent 69% 70%,#ffffff13 70% 72%,transparent 72%),var(--band);
   color:var(--foil)
@@ -803,7 +801,6 @@ html:has(dialog[open]) {overflow:hidden}
 .slot-burst {position:absolute;inset:-18px;width:calc(100% + 36px);height:calc(100% + 36px);max-width:none;image-rendering:auto;pointer-events:none;z-index:2}
 @media(prefers-reduced-motion:reduce) {
   .slot img {max-width:none;flex:none;width:calc(84% * 96 / var(--frame-w));height:calc(76% * 96 / var(--frame-h))}
-  .wip picture img {transform:scale(1.22)}
   .slot-burst {display:none}
 }
 @media(prefers-reduced-motion:no-preference){

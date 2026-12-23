@@ -7,7 +7,34 @@ const catalog = [
         "gta-web-home",
         "Web · Home",
         "Public website · Pick one of eight illustrated topics or find activities by city and age.",
-        [0.28, 0.29]
+        [
+          0.28,
+          0.29
+        ]
+      ],
+      [
+        "gta-ios-home",
+        "iOS · Home",
+        "iPhone Simulator · Find free STEM activities by topic or location on the GTA Free STEM home screen."
+      ],
+      [
+        "gta-android-browse",
+        "Android · Browse",
+        "Android Emulator · Browse free opportunities and switch between list and map."
+      ],
+      [
+        "gta-web-opportunities",
+        "Web · Browse",
+        "The live search lists free activities with filters and a map toggle."
+      ],
+      [
+        "gta-web-browse-dark",
+        "Web · Map",
+        "Public website · Explore the map in dark mode and save a search in this browser.",
+        [
+          0.63,
+          0.82
+        ]
       ],
       [
         "ios-details",
@@ -15,27 +42,35 @@ const catalog = [
         "iPhone simulator · An event page with the time, age range and saved activity option."
       ],
       [
-        "android-opportunities",
-        "Android · Search",
-        "Searching for a library activity in the Android emulator."
-      ],
-      [
-        "gta-web-browse-dark",
-        "Web · Map",
-        "Public website · Explore the map in dark mode and save a search in this browser.",
-        [0.63, 0.82]
-      ],
-      [
-        "ios-home",
-        "iOS · Topics",
-        "Native topic browsing in the iPhone simulator."
-      ],
-      [
-        "android-home",
+        "gta-android-home",
         "Android · Home",
-        "Native shortcuts and program listings in the Android emulator."
+        "Android Emulator · Search by city, age or category from the home screen."
       ]
     ]
+  },
+  {
+    "title": "Local GTA & Ontario Event Hunter",
+    "images": [
+      [
+        "event-attendance-desktop",
+        "Attendance and sources",
+        "Festival cards show published figures and attendance estimates alongside their sources."
+      ],
+      [
+        "event-calendar-desktop",
+        "Calendar",
+        "Use the monthly calendar to view upcoming events by date."
+      ],
+      [
+        "event-attendance-mobile",
+        "Mobile event details",
+        "A festival card with its date, admission and attendance context on a phone-sized screen."
+      ]
+    ]
+  },
+  {
+    "title": "Research & Field Work",
+    "images": []
   },
   {
     "title": "MealMirror",
@@ -44,13 +79,19 @@ const catalog = [
         "meal-design-ipad-practice",
         "Point out foods",
         "iPad design preview · Marking toast and berries in the practice meal leaves carb amounts unchanged.",
-        [0.30, 0.54]
+        [
+          0.3,
+          0.54
+        ]
       ],
       [
         "meal-design-day-night",
         "Day & night",
         "iPhone design preview · The light and dark kitchens offer a photo, a typed name or a practice meal.",
-        [0.26, 0.30]
+        [
+          0.26,
+          0.3
+        ]
       ],
       [
         "meal-design-iphone-home",
@@ -58,9 +99,14 @@ const catalog = [
         "iPhone design preview · Start with the camera, choose from Photos or enter a food name on the Home screen."
       ],
       [
-        "meal-native-sample",
-        "Meal photo",
-        "Earlier build · iPhone Simulator · Choose a practice meal photo."
+        "meal-welcome-light",
+        "Native welcome",
+        "iPhone Simulator prototype · The welcome screen introduces the meal workflow."
+      ],
+      [
+        "meal-welcome-dark",
+        "Native welcome, dark",
+        "iPhone Simulator prototype · The same welcome screen with the night palette."
       ],
       [
         "meal-native-names",
@@ -78,9 +124,14 @@ const catalog = [
     "title": "PipHackLup",
     "images": [
       [
-        "pip-home",
-        "Home",
-        "Local preview of PipHackLup’s new bot website."
+        "pip-public-home",
+        "Live website",
+        "The public PipHackLup website links to the bot and dashboard."
+      ],
+      [
+        "pip-public-demo",
+        "Demo dashboard",
+        "The dashboard demo uses fictional servers and teams."
       ],
       [
         "pip-queues",
@@ -103,6 +154,16 @@ const catalog = [
     "title": "Arduino Blocks Lab",
     "images": [
       [
+        "lab-public-blocks",
+        "Live blocks workspace",
+        "The public Blink project shows blocks and a guided exercise."
+      ],
+      [
+        "lab-public-circuit",
+        "Live circuit view",
+        "The public circuit view maps the Uno and its connections for Blink."
+      ],
+      [
         "lab-beacon",
         "Blink debugger",
         "Local preview of the timing challenge with an LED trace and the block editor."
@@ -123,40 +184,6 @@ const catalog = [
         "The same sketch in the Arduino code view."
       ]
     ]
-  },
-  {
-    "title": "RallyRibbon",
-    "images": [
-      [
-        "rally-web",
-        "Prom guide",
-        "Midnight Bloom, a fictional prom at Juniper High School, with the evening’s schedule and ticket options."
-      ],
-      [
-        "rally-studio",
-        "Invitation studio",
-        "Edit the event details and see the sample prom invitation update beside them."
-      ],
-      [
-        "rally-graduation",
-        "Graduation",
-        "The graduation template changes the invitation artwork, colours and schedule."
-      ],
-      [
-        "rally-phone",
-        "Phone guide",
-        "The prom guide in a phone-sized browser, with shortcuts to the schedule and tickets."
-      ],
-      [
-        "rally-schedule",
-        "Schedule",
-        "A guest can bookmark activities from doors and portraits through the last dance and pickup."
-      ]
-    ]
-  },
-  {
-    "title": "Research & Field Work",
-    "images": []
   }
 ];
 const byId = id => document.getElementById(id);
@@ -667,7 +694,6 @@ display.addEventListener('touchend', event => {
 display.addEventListener('touchcancel', () => { touch = null; });
 
 function initialIndex() {
-  if (['#lassonde','#week','#weekzer0'].includes(location.hash.toLowerCase())) return 5;
   if (location.hash === '#projects' || location.hash === '#project-list') return 1;
   return Math.max(0, rail.findIndex(a => a.hash === location.hash));
 }
