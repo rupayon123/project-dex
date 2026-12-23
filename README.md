@@ -21,6 +21,10 @@ Select a team slot to cycle through its stages. The final slot cycles through sh
 5. [RallyRibbon](https://github.com/rupayon123/weekzer0/tree/pilot/weekzer0-school-guide) is an open-source event platform for orientations, proms, graduations and community events. The [pilot tour](https://github.com/rupayon123/weekzer0/blob/pilot/weekzer0-school-guide/docs/TOUR.md) covers invitation design, schedules and QR ticket check-in. Screens show fictional examples from the public pilot.
 6. [Research and field work](https://rupayon123.github.io/project-dex/research.html) links to York University’s conference abstracts and the public field project log.
 
+## Website privacy
+
+On the [public portfolio](https://rupayon123.github.io/project-dex/), Rupayon’s Mission Control counts page loads and ticket form opens. It keeps anonymous totals for each site in five-minute intervals for 30 days. The counters use no cookies or visitor profiles and send no page URLs or form data. They skip browsers with Do Not Track or Global Privacy Control enabled. Submitting a ticket is separate. [How the counters work](https://rupayon-mission-control.rupayon123.chatgpt.site/traffic-privacy.html)
+
 ## Local use
 
 Open `index.html` or run `python3 -m http.server 8000` in this directory. The site has no build step. Project descriptions, research, links and the project gallery remain available without JavaScript.
