@@ -18,9 +18,9 @@ const catalog = [
         "iPhone Simulator · Find free STEM activities by topic or location on the GTA Free STEM home screen."
       ],
       [
-        "gta-android-browse",
+        "gta-android-browse-dec23",
         "Android · Browse",
-        "Android Emulator · Browse free opportunities and switch between list and map."
+        "Android Emulator · Browse the bundled preview and switch between list and map."
       ],
       [
         "gta-web-opportunities",
@@ -42,9 +42,9 @@ const catalog = [
         "iPhone simulator · An event page with the time, age range and saved activity option."
       ],
       [
-        "gta-android-home",
+        "gta-android-home-dec23",
         "Android · Home",
-        "Android Emulator · Search by city, age or category from the home screen."
+        "Android Emulator · Search the bundled preview by city, age or category."
       ]
     ]
   },
@@ -76,47 +76,19 @@ const catalog = [
     "title": "MealMirror",
     "images": [
       [
-        "meal-design-ipad-practice",
-        "Point out foods",
-        "iPad design preview · Marking toast and berries in the practice meal leaves carb amounts unchanged.",
-        [
-          0.3,
-          0.54
-        ]
+        "meal-build59-welcome-light",
+        "Welcome · Light",
+        "Build 59, Mac Catalyst preview · Choose a photo, type a food name or try a practice meal."
       ],
       [
-        "meal-design-day-night",
-        "Day & night",
-        "iPhone design preview · The light and dark kitchens offer a photo, a typed name or a practice meal.",
-        [
-          0.26,
-          0.3
-        ]
+        "meal-build59-welcome-dark",
+        "Welcome · Dark",
+        "Build 59, Mac Catalyst preview · The same welcome screen in dark appearance."
       ],
       [
-        "meal-design-iphone-home",
-        "Photo first",
-        "iPhone design preview · Start with the camera, choose from Photos or enter a food name on the Home screen."
-      ],
-      [
-        "meal-welcome-light",
-        "Native welcome",
-        "iPhone Simulator prototype · The welcome screen introduces the meal workflow."
-      ],
-      [
-        "meal-welcome-dark",
-        "Native welcome, dark",
-        "iPhone Simulator prototype · The same welcome screen with the night palette."
-      ],
-      [
-        "meal-native-names",
-        "Review foods",
-        "Earlier build · iPhone Simulator · Check and edit food names."
-      ],
-      [
-        "meal-native-source",
-        "Example label",
-        "Earlier build · iPhone Simulator · Enter an amount from a fictional nutrition label."
+        "meal-build59-startup-dark",
+        "Opening animation",
+        "Build 59, Mac Catalyst preview · Pixel-art food orbits the MealMirror logo."
       ]
     ]
   },
